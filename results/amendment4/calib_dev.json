@@ -1,0 +1,5568 @@
+{
+ "time|mocap_3d|Ex1": {
+  "exercise": "arm abduction",
+  "rule": "keep_body_still",
+  "n_eval": 43,
+  "n_incorrect": 30,
+  "n_videos": 7,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 21,
+  "thr_fixed": 4.198,
+  "thr_shifted": 1.787,
+  "sens_before": 0.933,
+  "spec_before": 0.769,
+  "sens_after": 0.8,
+  "spec_after": 1.0,
+  "J_before": 0.703,
+  "J_after": 0.8,
+  "d_J": 0.097,
+  "auroc_before": 0.954,
+  "auroc_after": 0.938,
+  "ci": {
+   "sens_before": [
+    0.9,
+    1.0
+   ],
+   "spec_before": [
+    0.6,
+    1.0
+   ],
+   "sens_after": [
+    0.6,
+    1.0
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.3,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.4
+   ],
+   "d_J": [
+    -0.3,
+    0.3
+   ],
+   "auroc_before": [
+    0.88,
+    1.0
+   ],
+   "auroc_after": [
+    0.9,
+    1.0
+   ],
+   "d_auroc": [
+    -0.1,
+    0.04
+   ]
+  }
+ },
+ "time|mocap_3d|Ex2": {
+  "exercise": "arm VW",
+  "rule": "full_arm_raise",
+  "n_eval": 55,
+  "n_incorrect": 35,
+  "n_videos": 6,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 2,
+  "n_cal_reps": 18,
+  "thr_fixed": -0.865,
+  "thr_shifted": 0.008,
+  "sens_before": 0.829,
+  "spec_before": 0.8,
+  "sens_after": 0.943,
+  "spec_after": 0.95,
+  "J_before": 0.629,
+  "J_after": 0.893,
+  "d_J": 0.264,
+  "auroc_before": 0.948,
+  "auroc_after": 0.927,
+  "ci": {
+   "sens_before": [
+    0.545,
+    1.0
+   ],
+   "spec_before": [
+    0.625,
+    1.0
+   ],
+   "sens_after": [
+    0.909,
+    1.0
+   ],
+   "spec_after": [
+    0.875,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.364
+   ],
+   "d_spec": [
+    0.0,
+    0.375
+   ],
+   "d_J": [
+    0.0,
+    0.375
+   ],
+   "auroc_before": [
+    0.909,
+    1.0
+   ],
+   "auroc_after": [
+    0.875,
+    1.0
+   ],
+   "d_auroc": [
+    -0.034,
+    0.0
+   ]
+  }
+ },
+ "time|mocap_3d|Ex3": {
+  "exercise": "push-up",
+  "rule": "straight_body_line",
+  "n_eval": 28,
+  "n_incorrect": 15,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 1,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.0,
+  "thr_shifted": 2.061,
+  "sens_before": 1.0,
+  "spec_before": 0.692,
+  "sens_after": 0.933,
+  "spec_after": 0.923,
+  "J_before": 0.692,
+  "J_after": 0.856,
+  "d_J": 0.164,
+  "auroc_before": 0.94,
+  "auroc_after": 0.94,
+  "ci": {
+   "sens_before": [
+    1.0,
+    1.0
+   ],
+   "spec_before": [
+    0.5,
+    0.75
+   ],
+   "sens_after": [
+    0.8,
+    1.0
+   ],
+   "spec_after": [
+    0.875,
+    1.0
+   ],
+   "d_sens": [
+    -0.2,
+    0.0
+   ],
+   "d_spec": [
+    0.125,
+    0.5
+   ],
+   "d_J": [
+    -0.075,
+    0.5
+   ],
+   "auroc_before": [
+    0.9,
+    1.0
+   ],
+   "auroc_after": [
+    0.9,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mocap_3d|Ex4": {
+  "exercise": "leg abduction",
+  "rule": "no_trunk_lean",
+  "n_eval": 63,
+  "n_incorrect": 38,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 3,
+  "n_cal_reps": 15,
+  "thr_fixed": 12.566,
+  "thr_shifted": 7.183,
+  "sens_before": 0.816,
+  "spec_before": 0.8,
+  "sens_after": 0.816,
+  "spec_after": 0.92,
+  "J_before": 0.616,
+  "J_after": 0.736,
+  "d_J": 0.12,
+  "auroc_before": 0.902,
+  "auroc_after": 0.893,
+  "ci": {
+   "sens_before": [
+    0.733,
+    0.9
+   ],
+   "spec_before": [
+    0.545,
+    1.0
+   ],
+   "sens_after": [
+    0.733,
+    0.9
+   ],
+   "spec_after": [
+    0.818,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.273
+   ],
+   "d_J": [
+    0.0,
+    0.273
+   ],
+   "auroc_before": [
+    0.881,
+    0.96
+   ],
+   "auroc_after": [
+    0.859,
+    0.96
+   ],
+   "d_auroc": [
+    -0.022,
+    0.0
+   ]
+  }
+ },
+ "time|mocap_3d|Ex5": {
+  "exercise": "lunge",
+  "rule": "rear_knee_90",
+  "n_eval": 35,
+  "n_incorrect": 28,
+  "n_videos": 2,
+  "n_persons": 2,
+  "n_cal_reps_incorrect": 3,
+  "n_cal_reps": 6,
+  "thr_fixed": 0.0,
+  "thr_shifted": -6.614,
+  "sens_before": 0.536,
+  "spec_before": 1.0,
+  "sens_after": 0.821,
+  "spec_after": 1.0,
+  "J_before": 0.536,
+  "J_after": 0.821,
+  "d_J": 0.286,
+  "auroc_before": 0.943,
+  "auroc_after": 0.943,
+  "ci": {
+   "sens_before": [
+    0.0,
+    0.833
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.8,
+    0.833
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.8
+   ],
+   "d_spec": [
+    0.0,
+    0.0
+   ],
+   "d_J": [
+    0.174,
+    0.8
+   ],
+   "auroc_before": [
+    0.943,
+    0.943
+   ],
+   "auroc_after": [
+    0.943,
+    0.943
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mocap_3d|Ex6": {
+  "exercise": "squat",
+  "rule": "knee_over_ankle",
+  "n_eval": 60,
+  "n_incorrect": 17,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.704,
+  "thr_shifted": 0.063,
+  "sens_before": 0.941,
+  "spec_before": 0.767,
+  "sens_after": 1.0,
+  "spec_after": 0.698,
+  "J_before": 0.709,
+  "J_after": 0.698,
+  "d_J": -0.011,
+  "auroc_before": 0.939,
+  "auroc_after": 0.939,
+  "ci": {
+   "sens_before": [
+    0.833,
+    1.0
+   ],
+   "spec_before": [
+    0.611,
+    1.0
+   ],
+   "sens_after": [
+    1.0,
+    1.0
+   ],
+   "spec_after": [
+    0.444,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.167
+   ],
+   "d_spec": [
+    -0.167,
+    0.0
+   ],
+   "d_J": [
+    -0.167,
+    0.167
+   ],
+   "auroc_before": [
+    0.889,
+    1.0
+   ],
+   "auroc_after": [
+    0.889,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mocap_3d|mean": {
+  "J_before": 0.647,
+  "J_after": 0.801,
+  "d_J": 0.153,
+  "ci": {
+   "J_before": [
+    0.538,
+    0.691
+   ],
+   "J_after": [
+    0.754,
+    0.834
+   ],
+   "d_J": [
+    0.143,
+    0.232
+   ]
+  }
+ },
+ "time|mocap2d_c17|Ex1": {
+  "exercise": "arm abduction",
+  "rule": "keep_body_still",
+  "n_eval": 43,
+  "n_incorrect": 30,
+  "n_videos": 7,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 21,
+  "thr_fixed": 3.583,
+  "thr_shifted": 1.148,
+  "sens_before": 0.967,
+  "spec_before": 0.538,
+  "sens_after": 0.8,
+  "spec_after": 1.0,
+  "J_before": 0.505,
+  "J_after": 0.8,
+  "d_J": 0.295,
+  "auroc_before": 0.815,
+  "auroc_after": 0.962,
+  "ci": {
+   "sens_before": [
+    0.9,
+    1.0
+   ],
+   "spec_before": [
+    0.2,
+    1.0
+   ],
+   "sens_after": [
+    0.7,
+    0.9
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.3,
+    -0.1
+   ],
+   "d_spec": [
+    0.0,
+    0.8
+   ],
+   "d_J": [
+    -0.3,
+    0.7
+   ],
+   "auroc_before": [
+    0.66,
+    1.0
+   ],
+   "auroc_after": [
+    0.95,
+    0.98
+   ],
+   "d_auroc": [
+    -0.05,
+    0.32
+   ]
+  }
+ },
+ "time|mocap2d_c17|Ex2": {
+  "exercise": "arm VW",
+  "rule": "full_arm_raise",
+  "n_eval": 55,
+  "n_incorrect": 35,
+  "n_videos": 6,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 2,
+  "n_cal_reps": 18,
+  "thr_fixed": -0.897,
+  "thr_shifted": 0.001,
+  "sens_before": 0.457,
+  "spec_before": 0.95,
+  "sens_after": 0.714,
+  "spec_after": 0.7,
+  "J_before": 0.407,
+  "J_after": 0.414,
+  "d_J": 0.007,
+  "auroc_before": 0.703,
+  "auroc_after": 0.737,
+  "ci": {
+   "sens_before": [
+    0.273,
+    0.667
+   ],
+   "spec_before": [
+    0.875,
+    1.0
+   ],
+   "sens_after": [
+    0.273,
+    1.0
+   ],
+   "spec_after": [
+    0.375,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.417
+   ],
+   "d_spec": [
+    -0.625,
+    0.0
+   ],
+   "d_J": [
+    -0.208,
+    0.333
+   ],
+   "auroc_before": [
+    0.542,
+    1.0
+   ],
+   "auroc_after": [
+    0.625,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.083
+   ]
+  }
+ },
+ "time|mocap2d_c17|Ex3": {
+  "exercise": "push-up",
+  "rule": "straight_body_line",
+  "n_eval": 28,
+  "n_incorrect": 15,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 1,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.0,
+  "thr_shifted": 5.876,
+  "sens_before": 0.867,
+  "spec_before": 0.769,
+  "sens_after": 0.867,
+  "spec_after": 1.0,
+  "J_before": 0.636,
+  "J_after": 0.867,
+  "d_J": 0.231,
+  "auroc_before": 0.94,
+  "auroc_after": 0.94,
+  "ci": {
+   "sens_before": [
+    0.8,
+    1.0
+   ],
+   "spec_before": [
+    0.5,
+    1.0
+   ],
+   "sens_after": [
+    0.6,
+    1.0
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.2,
+    0.143
+   ],
+   "d_spec": [
+    0.0,
+    0.5
+   ],
+   "d_J": [
+    0.05,
+    0.5
+   ],
+   "auroc_before": [
+    0.9,
+    1.0
+   ],
+   "auroc_after": [
+    0.9,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mocap2d_c17|Ex4": {
+  "exercise": "leg abduction",
+  "rule": "no_trunk_lean",
+  "n_eval": 63,
+  "n_incorrect": 38,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 3,
+  "n_cal_reps": 15,
+  "thr_fixed": 14.035,
+  "thr_shifted": 7.645,
+  "sens_before": 0.711,
+  "spec_before": 0.92,
+  "sens_after": 0.684,
+  "spec_after": 1.0,
+  "J_before": 0.631,
+  "J_after": 0.684,
+  "d_J": 0.054,
+  "auroc_before": 0.942,
+  "auroc_after": 0.924,
+  "ci": {
+   "sens_before": [
+    0.5,
+    0.846
+   ],
+   "spec_before": [
+    0.778,
+    1.0
+   ],
+   "sens_after": [
+    0.5,
+    0.769
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.077,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.222
+   ],
+   "d_J": [
+    -0.077,
+    0.222
+   ],
+   "auroc_before": [
+    0.904,
+    0.979
+   ],
+   "auroc_after": [
+    0.867,
+    0.979
+   ],
+   "d_auroc": [
+    -0.037,
+    0.0
+   ]
+  }
+ },
+ "time|mocap2d_c17|Ex5": {
+  "exercise": "lunge",
+  "rule": "rear_knee_90",
+  "n_eval": 35,
+  "n_incorrect": 28,
+  "n_videos": 2,
+  "n_persons": 2,
+  "n_cal_reps_incorrect": 3,
+  "n_cal_reps": 6,
+  "thr_fixed": 0.0,
+  "thr_shifted": 45.36,
+  "sens_before": 0.25,
+  "spec_before": 1.0,
+  "sens_after": 0.179,
+  "spec_after": 1.0,
+  "J_before": 0.25,
+  "J_after": 0.179,
+  "d_J": -0.071,
+  "auroc_before": 0.529,
+  "auroc_after": 0.529,
+  "ci": {
+   "sens_before": [
+    0.0,
+    0.389
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.0,
+    0.5
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.389,
+    0.5
+   ],
+   "d_spec": [
+    0.0,
+    0.0
+   ],
+   "d_J": [
+    -0.196,
+    0.5
+   ],
+   "auroc_before": [
+    0.529,
+    0.529
+   ],
+   "auroc_after": [
+    0.529,
+    0.529
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mocap2d_c17|Ex6": {
+  "exercise": "squat",
+  "rule": "knee_over_ankle",
+  "n_eval": 60,
+  "n_incorrect": 17,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.555,
+  "thr_shifted": 0.324,
+  "sens_before": 0.824,
+  "spec_before": 0.814,
+  "sens_after": 0.824,
+  "spec_after": 0.837,
+  "J_before": 0.637,
+  "J_after": 0.661,
+  "d_J": 0.023,
+  "auroc_before": 0.862,
+  "auroc_after": 0.862,
+  "ci": {
+   "sens_before": [
+    0.8,
+    1.0
+   ],
+   "spec_before": [
+    0.571,
+    1.0
+   ],
+   "sens_after": [
+    0.8,
+    1.0
+   ],
+   "spec_after": [
+    0.571,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.056
+   ],
+   "d_J": [
+    0.0,
+    0.056
+   ],
+   "auroc_before": [
+    0.786,
+    0.907
+   ],
+   "auroc_after": [
+    0.786,
+    0.907
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mocap2d_c17|mean": {
+  "J_before": 0.511,
+  "J_after": 0.601,
+  "d_J": 0.09,
+  "ci": {
+   "J_before": [
+    0.43,
+    0.56
+   ],
+   "J_after": [
+    0.598,
+    0.629
+   ],
+   "d_J": [
+    0.07,
+    0.182
+   ]
+  }
+ },
+ "time|mocap2d_c18|Ex1": {
+  "exercise": "arm abduction",
+  "rule": "keep_body_still",
+  "n_eval": 43,
+  "n_incorrect": 30,
+  "n_videos": 7,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 21,
+  "thr_fixed": 3.758,
+  "thr_shifted": 0.042,
+  "sens_before": 0.433,
+  "spec_before": 0.923,
+  "sens_after": 0.7,
+  "spec_after": 0.923,
+  "J_before": 0.356,
+  "J_after": 0.623,
+  "d_J": 0.267,
+  "auroc_before": 0.677,
+  "auroc_after": 0.777,
+  "ci": {
+   "sens_before": [
+    0.1,
+    0.8
+   ],
+   "spec_before": [
+    0.75,
+    1.0
+   ],
+   "sens_after": [
+    0.4,
+    1.0
+   ],
+   "spec_after": [
+    0.75,
+    1.0
+   ],
+   "d_sens": [
+    0.2,
+    0.3
+   ],
+   "d_spec": [
+    0.0,
+    0.0
+   ],
+   "d_J": [
+    0.2,
+    0.3
+   ],
+   "auroc_before": [
+    0.275,
+    0.925
+   ],
+   "auroc_after": [
+    0.45,
+    1.0
+   ],
+   "d_auroc": [
+    0.06,
+    0.175
+   ]
+  }
+ },
+ "time|mocap2d_c18|Ex2": {
+  "exercise": "arm VW",
+  "rule": "full_arm_raise",
+  "n_eval": 55,
+  "n_incorrect": 35,
+  "n_videos": 6,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 2,
+  "n_cal_reps": 18,
+  "thr_fixed": -0.955,
+  "thr_shifted": 0.005,
+  "sens_before": 0.743,
+  "spec_before": 0.55,
+  "sens_after": 0.771,
+  "spec_after": 0.7,
+  "J_before": 0.293,
+  "J_after": 0.471,
+  "d_J": 0.179,
+  "auroc_before": 0.746,
+  "auroc_after": 0.763,
+  "ci": {
+   "sens_before": [
+    0.545,
+    0.917
+   ],
+   "spec_before": [
+    0.375,
+    0.75
+   ],
+   "sens_after": [
+    0.417,
+    1.0
+   ],
+   "spec_after": [
+    0.25,
+    1.0
+   ],
+   "d_sens": [
+    -0.333,
+    0.455
+   ],
+   "d_spec": [
+    -0.125,
+    0.5
+   ],
+   "d_J": [
+    0.102,
+    0.33
+   ],
+   "auroc_before": [
+    0.521,
+    0.896
+   ],
+   "auroc_after": [
+    0.521,
+    0.938
+   ],
+   "d_auroc": [
+    0.0,
+    0.042
+   ]
+  }
+ },
+ "time|mocap2d_c18|Ex3": {
+  "exercise": "push-up",
+  "rule": "straight_body_line",
+  "n_eval": 28,
+  "n_incorrect": 15,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 1,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.0,
+  "thr_shifted": 2.603,
+  "sens_before": 0.933,
+  "spec_before": 0.154,
+  "sens_after": 0.867,
+  "spec_after": 0.692,
+  "J_before": 0.087,
+  "J_after": 0.559,
+  "d_J": 0.472,
+  "auroc_before": 0.881,
+  "auroc_after": 0.881,
+  "ci": {
+   "sens_before": [
+    0.667,
+    1.0
+   ],
+   "spec_before": [
+    0.0,
+    1.0
+   ],
+   "sens_after": [
+    0.8,
+    1.0
+   ],
+   "spec_after": [
+    0.5,
+    1.0
+   ],
+   "d_sens": [
+    -0.2,
+    0.333
+   ],
+   "d_spec": [
+    0.0,
+    1.0
+   ],
+   "d_J": [
+    0.3,
+    0.857
+   ],
+   "auroc_before": [
+    0.8,
+    1.0
+   ],
+   "auroc_after": [
+    0.8,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mocap2d_c18|Ex4": {
+  "exercise": "leg abduction",
+  "rule": "no_trunk_lean",
+  "n_eval": 63,
+  "n_incorrect": 38,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 3,
+  "n_cal_reps": 15,
+  "thr_fixed": 5.454,
+  "thr_shifted": 4.258,
+  "sens_before": 0.816,
+  "spec_before": 0.64,
+  "sens_after": 0.711,
+  "spec_after": 0.76,
+  "J_before": 0.456,
+  "J_after": 0.471,
+  "d_J": 0.015,
+  "auroc_before": 0.823,
+  "auroc_after": 0.832,
+  "ci": {
+   "sens_before": [
+    0.769,
+    0.9
+   ],
+   "spec_before": [
+    0.545,
+    0.8
+   ],
+   "sens_after": [
+    0.6,
+    0.8
+   ],
+   "spec_after": [
+    0.545,
+    1.0
+   ],
+   "d_sens": [
+    -0.2,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.222
+   ],
+   "d_J": [
+    -0.009,
+    0.1
+   ],
+   "auroc_before": [
+    0.8,
+    0.9
+   ],
+   "auroc_after": [
+    0.8,
+    0.96
+   ],
+   "d_auroc": [
+    0.0,
+    0.06
+   ]
+  }
+ },
+ "time|mocap2d_c18|Ex5": {
+  "exercise": "lunge",
+  "rule": "rear_knee_90",
+  "n_eval": 35,
+  "n_incorrect": 28,
+  "n_videos": 2,
+  "n_persons": 2,
+  "n_cal_reps_incorrect": 3,
+  "n_cal_reps": 6,
+  "thr_fixed": 0.0,
+  "thr_shifted": -7.422,
+  "sens_before": 0.464,
+  "spec_before": 1.0,
+  "sens_after": 0.571,
+  "spec_after": 1.0,
+  "J_before": 0.464,
+  "J_after": 0.571,
+  "d_J": 0.107,
+  "auroc_before": 0.557,
+  "auroc_after": 0.557,
+  "ci": {
+   "sens_before": [
+    0.0,
+    0.722
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.3,
+    0.722
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.3
+   ],
+   "d_spec": [
+    0.0,
+    0.0
+   ],
+   "d_J": [
+    0.065,
+    0.3
+   ],
+   "auroc_before": [
+    0.557,
+    0.557
+   ],
+   "auroc_after": [
+    0.557,
+    0.557
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mocap2d_c18|Ex6": {
+  "exercise": "squat",
+  "rule": "knee_over_ankle",
+  "n_eval": 60,
+  "n_incorrect": 17,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.633,
+  "thr_shifted": -0.077,
+  "sens_before": 0.647,
+  "spec_before": 0.767,
+  "sens_after": 1.0,
+  "spec_after": 0.558,
+  "J_before": 0.415,
+  "J_after": 0.558,
+  "d_J": 0.144,
+  "auroc_before": 0.806,
+  "auroc_after": 0.806,
+  "ci": {
+   "sens_before": [
+    0.0,
+    0.9
+   ],
+   "spec_before": [
+    0.611,
+    1.0
+   ],
+   "sens_after": [
+    1.0,
+    1.0
+   ],
+   "spec_after": [
+    0.389,
+    0.714
+   ],
+   "d_sens": [
+    0.1,
+    1.0
+   ],
+   "d_spec": [
+    -0.286,
+    -0.167
+   ],
+   "d_J": [
+    -0.186,
+    0.778
+   ],
+   "auroc_before": [
+    0.556,
+    0.971
+   ],
+   "auroc_after": [
+    0.556,
+    0.971
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mocap2d_c18|mean": {
+  "J_before": 0.345,
+  "J_after": 0.542,
+  "d_J": 0.197,
+  "ci": {
+   "J_before": [
+    0.125,
+    0.4
+   ],
+   "J_after": [
+    0.473,
+    0.566
+   ],
+   "d_J": [
+    0.166,
+    0.357
+   ]
+  }
+ },
+ "time|mp_c17|Ex1": {
+  "exercise": "arm abduction",
+  "rule": "keep_body_still",
+  "n_eval": 43,
+  "n_incorrect": 30,
+  "n_videos": 7,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 21,
+  "thr_fixed": 5.242,
+  "thr_shifted": 0.478,
+  "sens_before": 0.367,
+  "spec_before": 0.846,
+  "sens_after": 0.6,
+  "spec_after": 0.769,
+  "J_before": 0.213,
+  "J_after": 0.369,
+  "d_J": 0.156,
+  "auroc_before": 0.531,
+  "auroc_after": 0.577,
+  "ci": {
+   "sens_before": [
+    0.2,
+    0.5
+   ],
+   "spec_before": [
+    0.6,
+    1.0
+   ],
+   "sens_after": [
+    0.6,
+    0.6
+   ],
+   "spec_after": [
+    0.6,
+    1.0
+   ],
+   "d_sens": [
+    0.1,
+    0.4
+   ],
+   "d_spec": [
+    -0.25,
+    0.0
+   ],
+   "d_J": [
+    0.1,
+    0.2
+   ],
+   "auroc_before": [
+    0.5,
+    0.575
+   ],
+   "auroc_after": [
+    0.56,
+    0.6
+   ],
+   "d_auroc": [
+    0.025,
+    0.06
+   ]
+  }
+ },
+ "time|mp_c17|Ex2": {
+  "exercise": "arm VW",
+  "rule": "full_arm_raise",
+  "n_eval": 55,
+  "n_incorrect": 35,
+  "n_videos": 6,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 2,
+  "n_cal_reps": 18,
+  "thr_fixed": -0.901,
+  "thr_shifted": 0.002,
+  "sens_before": 0.314,
+  "spec_before": 0.95,
+  "sens_after": 0.686,
+  "spec_after": 0.7,
+  "J_before": 0.264,
+  "J_after": 0.386,
+  "d_J": 0.121,
+  "auroc_before": 0.694,
+  "auroc_after": 0.72,
+  "ci": {
+   "sens_before": [
+    0.0,
+    0.583
+   ],
+   "spec_before": [
+    0.875,
+    1.0
+   ],
+   "sens_after": [
+    0.182,
+    1.0
+   ],
+   "spec_after": [
+    0.375,
+    1.0
+   ],
+   "d_sens": [
+    0.182,
+    0.5
+   ],
+   "d_spec": [
+    -0.625,
+    0.0
+   ],
+   "d_J": [
+    -0.125,
+    0.417
+   ],
+   "auroc_before": [
+    0.635,
+    0.833
+   ],
+   "auroc_after": [
+    0.615,
+    1.0
+   ],
+   "d_auroc": [
+    -0.021,
+    0.167
+   ]
+  }
+ },
+ "time|mp_c17|Ex3": {
+  "exercise": "push-up",
+  "rule": "straight_body_line",
+  "n_eval": 28,
+  "n_incorrect": 15,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 1,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.0,
+  "thr_shifted": 3.448,
+  "sens_before": 0.933,
+  "spec_before": 0.846,
+  "sens_after": 0.867,
+  "spec_after": 1.0,
+  "J_before": 0.779,
+  "J_after": 0.867,
+  "d_J": 0.087,
+  "auroc_before": 0.881,
+  "auroc_after": 0.881,
+  "ci": {
+   "sens_before": [
+    0.8,
+    1.0
+   ],
+   "spec_before": [
+    0.75,
+    1.0
+   ],
+   "sens_after": [
+    0.6,
+    1.0
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.2,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.25
+   ],
+   "d_J": [
+    0.0,
+    0.093
+   ],
+   "auroc_before": [
+    0.8,
+    1.0
+   ],
+   "auroc_after": [
+    0.8,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mp_c17|Ex4": {
+  "exercise": "leg abduction",
+  "rule": "no_trunk_lean",
+  "n_eval": 63,
+  "n_incorrect": 38,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 3,
+  "n_cal_reps": 15,
+  "thr_fixed": 13.98,
+  "thr_shifted": 3.838,
+  "sens_before": 0.711,
+  "spec_before": 0.88,
+  "sens_after": 0.763,
+  "spec_after": 0.88,
+  "J_before": 0.591,
+  "J_after": 0.643,
+  "d_J": 0.053,
+  "auroc_before": 0.902,
+  "auroc_after": 0.887,
+  "ci": {
+   "sens_before": [
+    0.5,
+    0.846
+   ],
+   "spec_before": [
+    0.778,
+    1.0
+   ],
+   "sens_after": [
+    0.7,
+    0.846
+   ],
+   "spec_after": [
+    0.778,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.2
+   ],
+   "d_spec": [
+    0.0,
+    0.0
+   ],
+   "d_J": [
+    0.0,
+    0.2
+   ],
+   "auroc_before": [
+    0.867,
+    0.94
+   ],
+   "auroc_after": [
+    0.822,
+    0.96
+   ],
+   "d_auroc": [
+    -0.044,
+    0.02
+   ]
+  }
+ },
+ "time|mp_c17|Ex5": {
+  "exercise": "lunge",
+  "rule": "rear_knee_90",
+  "n_eval": 35,
+  "n_incorrect": 28,
+  "n_videos": 2,
+  "n_persons": 2,
+  "n_cal_reps_incorrect": 3,
+  "n_cal_reps": 6,
+  "thr_fixed": 0.0,
+  "thr_shifted": 67.163,
+  "sens_before": 0.357,
+  "spec_before": 1.0,
+  "sens_after": 0.071,
+  "spec_after": 1.0,
+  "J_before": 0.357,
+  "J_after": 0.071,
+  "d_J": -0.286,
+  "auroc_before": 0.529,
+  "auroc_after": 0.529,
+  "ci": {
+   "sens_before": [
+    0.0,
+    0.556
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.0,
+    0.2
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.556,
+    0.2
+   ],
+   "d_spec": [
+    0.0,
+    0.0
+   ],
+   "d_J": [
+    -0.391,
+    0.2
+   ],
+   "auroc_before": [
+    0.529,
+    0.529
+   ],
+   "auroc_after": [
+    0.529,
+    0.529
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mp_c17|Ex6": {
+  "exercise": "squat",
+  "rule": "knee_over_ankle",
+  "n_eval": 60,
+  "n_incorrect": 17,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.457,
+  "thr_shifted": 0.267,
+  "sens_before": 0.824,
+  "spec_before": 0.814,
+  "sens_after": 0.824,
+  "spec_after": 0.86,
+  "J_before": 0.637,
+  "J_after": 0.684,
+  "d_J": 0.047,
+  "auroc_before": 0.893,
+  "auroc_after": 0.893,
+  "ci": {
+   "sens_before": [
+    0.8,
+    1.0
+   ],
+   "spec_before": [
+    0.611,
+    1.0
+   ],
+   "sens_after": [
+    0.8,
+    1.0
+   ],
+   "spec_after": [
+    0.722,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.111
+   ],
+   "d_J": [
+    0.0,
+    0.111
+   ],
+   "auroc_before": [
+    0.871,
+    0.907
+   ],
+   "auroc_after": [
+    0.871,
+    0.907
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mp_c17|mean": {
+  "J_before": 0.474,
+  "J_after": 0.503,
+  "d_J": 0.03,
+  "ci": {
+   "J_before": [
+    0.33,
+    0.573
+   ],
+   "J_after": [
+    0.429,
+    0.604
+   ],
+   "d_J": [
+    0.03,
+    0.14
+   ]
+  }
+ },
+ "time|mp_c18|Ex1": {
+  "exercise": "arm abduction",
+  "rule": "keep_body_still",
+  "n_eval": 43,
+  "n_incorrect": 30,
+  "n_videos": 7,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 21,
+  "thr_fixed": 2.209,
+  "thr_shifted": 0.621,
+  "sens_before": 0.967,
+  "spec_before": 0.231,
+  "sens_after": 0.467,
+  "spec_after": 0.923,
+  "J_before": 0.197,
+  "J_after": 0.39,
+  "d_J": 0.192,
+  "auroc_before": 0.554,
+  "auroc_after": 0.477,
+  "ci": {
+   "sens_before": [
+    0.9,
+    1.0
+   ],
+   "spec_before": [
+    0.0,
+    0.5
+   ],
+   "sens_after": [
+    0.0,
+    0.9
+   ],
+   "spec_after": [
+    0.75,
+    1.0
+   ],
+   "d_sens": [
+    -1.0,
+    -0.1
+   ],
+   "d_spec": [
+    0.5,
+    1.0
+   ],
+   "d_J": [
+    0.0,
+    0.4
+   ],
+   "auroc_before": [
+    0.26,
+    0.975
+   ],
+   "auroc_after": [
+    0.06,
+    0.95
+   ],
+   "d_auroc": [
+    -0.2,
+    0.025
+   ]
+  }
+ },
+ "time|mp_c18|Ex2": {
+  "exercise": "arm VW",
+  "rule": "full_arm_raise",
+  "n_eval": 55,
+  "n_incorrect": 35,
+  "n_videos": 6,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 2,
+  "n_cal_reps": 18,
+  "thr_fixed": -0.944,
+  "thr_shifted": 0.008,
+  "sens_before": 0.514,
+  "spec_before": 0.9,
+  "sens_after": 0.743,
+  "spec_after": 0.7,
+  "J_before": 0.414,
+  "J_after": 0.443,
+  "d_J": 0.029,
+  "auroc_before": 0.733,
+  "auroc_after": 0.746,
+  "ci": {
+   "sens_before": [
+    0.273,
+    0.833
+   ],
+   "spec_before": [
+    0.5,
+    1.0
+   ],
+   "sens_after": [
+    0.417,
+    0.917
+   ],
+   "spec_after": [
+    0.375,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.636
+   ],
+   "d_spec": [
+    -0.625,
+    0.5
+   ],
+   "d_J": [
+    -0.042,
+    0.5
+   ],
+   "auroc_before": [
+    0.479,
+    0.917
+   ],
+   "auroc_after": [
+    0.562,
+    0.906
+   ],
+   "d_auroc": [
+    -0.01,
+    0.083
+   ]
+  }
+ },
+ "time|mp_c18|Ex3": {
+  "exercise": "push-up",
+  "rule": "straight_body_line",
+  "n_eval": 28,
+  "n_incorrect": 15,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 1,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.0,
+  "thr_shifted": 5.862,
+  "sens_before": 0.333,
+  "spec_before": 0.923,
+  "sens_after": 0.4,
+  "spec_after": 1.0,
+  "J_before": 0.256,
+  "J_after": 0.4,
+  "d_J": 0.144,
+  "auroc_before": 0.91,
+  "auroc_after": 0.91,
+  "ci": {
+   "sens_before": [
+    0.0,
+    0.8
+   ],
+   "spec_before": [
+    0.875,
+    1.0
+   ],
+   "sens_after": [
+    0.143,
+    0.8
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.333
+   ],
+   "d_spec": [
+    0.0,
+    0.125
+   ],
+   "d_J": [
+    0.0,
+    0.333
+   ],
+   "auroc_before": [
+    0.875,
+    1.0
+   ],
+   "auroc_after": [
+    0.875,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mp_c18|Ex4": {
+  "exercise": "leg abduction",
+  "rule": "no_trunk_lean",
+  "n_eval": 63,
+  "n_incorrect": 38,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 3,
+  "n_cal_reps": 15,
+  "thr_fixed": 12.101,
+  "thr_shifted": 2.314,
+  "sens_before": 0.579,
+  "spec_before": 0.76,
+  "sens_after": 0.737,
+  "spec_after": 0.72,
+  "J_before": 0.339,
+  "J_after": 0.457,
+  "d_J": 0.118,
+  "auroc_before": 0.735,
+  "auroc_after": 0.771,
+  "ci": {
+   "sens_before": [
+    0.467,
+    0.769
+   ],
+   "spec_before": [
+    0.545,
+    1.0
+   ],
+   "sens_after": [
+    0.6,
+    0.9
+   ],
+   "spec_after": [
+    0.545,
+    0.889
+   ],
+   "d_sens": [
+    0.0,
+    0.4
+   ],
+   "d_spec": [
+    -0.2,
+    0.0
+   ],
+   "d_J": [
+    0.0,
+    0.2
+   ],
+   "auroc_before": [
+    0.692,
+    0.77
+   ],
+   "auroc_after": [
+    0.692,
+    0.88
+   ],
+   "d_auroc": [
+    0.0,
+    0.12
+   ]
+  }
+ },
+ "time|mp_c18|Ex5": {
+  "exercise": "lunge",
+  "rule": "rear_knee_90",
+  "n_eval": 35,
+  "n_incorrect": 28,
+  "n_videos": 2,
+  "n_persons": 2,
+  "n_cal_reps_incorrect": 3,
+  "n_cal_reps": 6,
+  "thr_fixed": 0.0,
+  "thr_shifted": 0.422,
+  "sens_before": 0.75,
+  "spec_before": 1.0,
+  "sens_after": 0.679,
+  "spec_after": 0.714,
+  "J_before": 0.75,
+  "J_after": 0.393,
+  "d_J": -0.357,
+  "auroc_before": 0.557,
+  "auroc_after": 0.557,
+  "ci": {
+   "sens_before": [
+    0.3,
+    1.0
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.6,
+    0.722
+   ],
+   "spec_after": [
+    0.714,
+    0.714
+   ],
+   "d_sens": [
+    -0.278,
+    0.3
+   ],
+   "d_spec": [
+    -0.286,
+    -0.286
+   ],
+   "d_J": [
+    -0.438,
+    0.014
+   ],
+   "auroc_before": [
+    0.557,
+    0.557
+   ],
+   "auroc_after": [
+    0.557,
+    0.557
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mp_c18|Ex6": {
+  "exercise": "squat",
+  "rule": "knee_over_ankle",
+  "n_eval": 60,
+  "n_incorrect": 17,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.559,
+  "thr_shifted": 0.052,
+  "sens_before": 0.706,
+  "spec_before": 0.814,
+  "sens_after": 0.765,
+  "spec_after": 0.744,
+  "J_before": 0.52,
+  "J_after": 0.509,
+  "d_J": -0.011,
+  "auroc_before": 0.816,
+  "auroc_after": 0.816,
+  "ci": {
+   "sens_before": [
+    0.0,
+    0.8
+   ],
+   "spec_before": [
+    0.722,
+    1.0
+   ],
+   "sens_after": [
+    0.667,
+    1.0
+   ],
+   "spec_after": [
+    0.556,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    1.0
+   ],
+   "d_spec": [
+    -0.167,
+    0.0
+   ],
+   "d_J": [
+    -0.046,
+    0.833
+   ],
+   "auroc_before": [
+    0.667,
+    0.914
+   ],
+   "auroc_after": [
+    0.667,
+    0.914
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mp_c18|mean": {
+  "J_before": 0.413,
+  "J_after": 0.432,
+  "d_J": 0.019,
+  "ci": {
+   "J_before": [
+    0.157,
+    0.413
+   ],
+   "J_after": [
+    0.38,
+    0.45
+   ],
+   "d_J": [
+    0.014,
+    0.249
+   ]
+  }
+ },
+ "time|mpworld_c17|Ex1": {
+  "exercise": "arm abduction",
+  "rule": "keep_body_still",
+  "n_eval": 43,
+  "n_incorrect": 30,
+  "n_videos": 7,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 21,
+  "thr_fixed": 9.662,
+  "thr_shifted": 1.344,
+  "sens_before": 0.433,
+  "spec_before": 1.0,
+  "sens_after": 0.467,
+  "spec_after": 0.923,
+  "J_before": 0.433,
+  "J_after": 0.39,
+  "d_J": -0.044,
+  "auroc_before": 0.708,
+  "auroc_after": 0.738,
+  "ci": {
+   "sens_before": [
+    0.4,
+    0.5
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.2,
+    0.7
+   ],
+   "spec_after": [
+    0.8,
+    1.0
+   ],
+   "d_sens": [
+    -0.2,
+    0.3
+   ],
+   "d_spec": [
+    -0.2,
+    0.0
+   ],
+   "d_J": [
+    -0.2,
+    0.1
+   ],
+   "auroc_before": [
+    0.525,
+    0.86
+   ],
+   "auroc_after": [
+    0.6,
+    0.84
+   ],
+   "d_auroc": [
+    -0.02,
+    0.075
+   ]
+  }
+ },
+ "time|mpworld_c17|Ex2": {
+  "exercise": "arm VW",
+  "rule": "full_arm_raise",
+  "n_eval": 55,
+  "n_incorrect": 35,
+  "n_videos": 6,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 2,
+  "n_cal_reps": 18,
+  "thr_fixed": -0.877,
+  "thr_shifted": 0.009,
+  "sens_before": 0.371,
+  "spec_before": 0.95,
+  "sens_after": 0.571,
+  "spec_after": 0.8,
+  "J_before": 0.321,
+  "J_after": 0.371,
+  "d_J": 0.05,
+  "auroc_before": 0.659,
+  "auroc_after": 0.716,
+  "ci": {
+   "sens_before": [
+    0.091,
+    0.667
+   ],
+   "spec_before": [
+    0.875,
+    1.0
+   ],
+   "sens_after": [
+    0.091,
+    1.0
+   ],
+   "spec_after": [
+    0.625,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.333
+   ],
+   "d_spec": [
+    -0.375,
+    0.0
+   ],
+   "d_J": [
+    -0.125,
+    0.333
+   ],
+   "auroc_before": [
+    0.531,
+    0.833
+   ],
+   "auroc_after": [
+    0.583,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.167
+   ]
+  }
+ },
+ "time|mpworld_c17|Ex3": {
+  "exercise": "push-up",
+  "rule": "straight_body_line",
+  "n_eval": 28,
+  "n_incorrect": 15,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 1,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.0,
+  "thr_shifted": 2.687,
+  "sens_before": 0.933,
+  "spec_before": 0.692,
+  "sens_after": 0.8,
+  "spec_after": 1.0,
+  "J_before": 0.626,
+  "J_after": 0.8,
+  "d_J": 0.174,
+  "auroc_before": 0.866,
+  "auroc_after": 0.866,
+  "ci": {
+   "sens_before": [
+    0.8,
+    1.0
+   ],
+   "spec_before": [
+    0.625,
+    1.0
+   ],
+   "sens_after": [
+    0.4,
+    1.0
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.4,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.375
+   ],
+   "d_J": [
+    -0.025,
+    0.333
+   ],
+   "auroc_before": [
+    0.775,
+    1.0
+   ],
+   "auroc_after": [
+    0.775,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mpworld_c17|Ex4": {
+  "exercise": "leg abduction",
+  "rule": "no_trunk_lean",
+  "n_eval": 63,
+  "n_incorrect": 38,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 3,
+  "n_cal_reps": 15,
+  "thr_fixed": 11.595,
+  "thr_shifted": 7.558,
+  "sens_before": 0.737,
+  "spec_before": 0.92,
+  "sens_after": 0.658,
+  "spec_after": 1.0,
+  "J_before": 0.657,
+  "J_after": 0.658,
+  "d_J": 0.001,
+  "auroc_before": 0.851,
+  "auroc_after": 0.869,
+  "ci": {
+   "sens_before": [
+    0.6,
+    0.846
+   ],
+   "spec_before": [
+    0.778,
+    1.0
+   ],
+   "sens_after": [
+    0.3,
+    0.846
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.3,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.222
+   ],
+   "d_J": [
+    -0.3,
+    0.222
+   ],
+   "auroc_before": [
+    0.78,
+    0.909
+   ],
+   "auroc_after": [
+    0.815,
+    0.909
+   ],
+   "d_auroc": [
+    0.0,
+    0.12
+   ]
+  }
+ },
+ "time|mpworld_c17|Ex5": {
+  "exercise": "lunge",
+  "rule": "rear_knee_90",
+  "n_eval": 35,
+  "n_incorrect": 28,
+  "n_videos": 2,
+  "n_persons": 2,
+  "n_cal_reps_incorrect": 3,
+  "n_cal_reps": 6,
+  "thr_fixed": 0.0,
+  "thr_shifted": -3.458,
+  "sens_before": 0.571,
+  "spec_before": 1.0,
+  "sens_after": 0.036,
+  "spec_after": 1.0,
+  "J_before": 0.571,
+  "J_after": 0.036,
+  "d_J": -0.536,
+  "auroc_before": 0.429,
+  "auroc_after": 0.429,
+  "ci": {
+   "sens_before": [
+    0.1,
+    0.833
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.0,
+    0.1
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.833,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.0
+   ],
+   "d_J": [
+    -0.652,
+    0.0
+   ],
+   "auroc_before": [
+    0.429,
+    0.429
+   ],
+   "auroc_after": [
+    0.429,
+    0.429
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mpworld_c17|Ex6": {
+  "exercise": "squat",
+  "rule": "knee_over_ankle",
+  "n_eval": 60,
+  "n_incorrect": 17,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.541,
+  "thr_shifted": -0.048,
+  "sens_before": 0.882,
+  "spec_before": 0.651,
+  "sens_after": 1.0,
+  "spec_after": 0.581,
+  "J_before": 0.534,
+  "J_after": 0.581,
+  "d_J": 0.048,
+  "auroc_before": 0.898,
+  "auroc_after": 0.898,
+  "ci": {
+   "sens_before": [
+    0.667,
+    1.0
+   ],
+   "spec_before": [
+    0.444,
+    0.833
+   ],
+   "sens_after": [
+    1.0,
+    1.0
+   ],
+   "spec_after": [
+    0.389,
+    0.722
+   ],
+   "d_sens": [
+    0.0,
+    0.333
+   ],
+   "d_spec": [
+    -0.111,
+    0.0
+   ],
+   "d_J": [
+    -0.056,
+    0.222
+   ],
+   "auroc_before": [
+    0.861,
+    0.944
+   ],
+   "auroc_after": [
+    0.861,
+    0.944
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mpworld_c17|mean": {
+  "J_before": 0.524,
+  "J_after": 0.473,
+  "d_J": -0.051,
+  "ci": {
+   "J_before": [
+    0.355,
+    0.609
+   ],
+   "J_after": [
+    0.326,
+    0.55
+   ],
+   "d_J": [
+    -0.093,
+    0.042
+   ]
+  }
+ },
+ "time|mpworld_c18|Ex1": {
+  "exercise": "arm abduction",
+  "rule": "keep_body_still",
+  "n_eval": 43,
+  "n_incorrect": 30,
+  "n_videos": 7,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 21,
+  "thr_fixed": 4.974,
+  "thr_shifted": 0.112,
+  "sens_before": 0.9,
+  "spec_before": 0.538,
+  "sens_after": 0.867,
+  "spec_after": 0.769,
+  "J_before": 0.438,
+  "J_after": 0.636,
+  "d_J": 0.197,
+  "auroc_before": 0.777,
+  "auroc_after": 0.785,
+  "ci": {
+   "sens_before": [
+    0.8,
+    1.0
+   ],
+   "spec_before": [
+    0.5,
+    0.6
+   ],
+   "sens_after": [
+    0.8,
+    1.0
+   ],
+   "spec_after": [
+    0.5,
+    1.0
+   ],
+   "d_sens": [
+    -0.2,
+    0.2
+   ],
+   "d_spec": [
+    0.0,
+    0.5
+   ],
+   "d_J": [
+    0.0,
+    0.4
+   ],
+   "auroc_before": [
+    0.65,
+    0.875
+   ],
+   "auroc_after": [
+    0.7,
+    0.825
+   ],
+   "d_auroc": [
+    -0.05,
+    0.05
+   ]
+  }
+ },
+ "time|mpworld_c18|Ex2": {
+  "exercise": "arm VW",
+  "rule": "full_arm_raise",
+  "n_eval": 55,
+  "n_incorrect": 35,
+  "n_videos": 6,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 2,
+  "n_cal_reps": 18,
+  "thr_fixed": -0.898,
+  "thr_shifted": -0.019,
+  "sens_before": 0.8,
+  "spec_before": 0.75,
+  "sens_after": 0.886,
+  "spec_after": 0.65,
+  "J_before": 0.55,
+  "J_after": 0.536,
+  "d_J": -0.014,
+  "auroc_before": 0.797,
+  "auroc_after": 0.806,
+  "ci": {
+   "sens_before": [
+    0.727,
+    0.917
+   ],
+   "spec_before": [
+    0.25,
+    0.875
+   ],
+   "sens_after": [
+    0.727,
+    1.0
+   ],
+   "spec_after": [
+    0.25,
+    0.875
+   ],
+   "d_sens": [
+    0.0,
+    0.25
+   ],
+   "d_spec": [
+    -0.25,
+    0.0
+   ],
+   "d_J": [
+    -0.25,
+    0.25
+   ],
+   "auroc_before": [
+    0.583,
+    0.875
+   ],
+   "auroc_after": [
+    0.521,
+    0.927
+   ],
+   "d_auroc": [
+    -0.062,
+    0.052
+   ]
+  }
+ },
+ "time|mpworld_c18|Ex3": {
+  "exercise": "push-up",
+  "rule": "straight_body_line",
+  "n_eval": 28,
+  "n_incorrect": 15,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 1,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.0,
+  "thr_shifted": 6.804,
+  "sens_before": 0.933,
+  "spec_before": 0.769,
+  "sens_after": 0.8,
+  "spec_after": 1.0,
+  "J_before": 0.703,
+  "J_after": 0.8,
+  "d_J": 0.097,
+  "auroc_before": 0.851,
+  "auroc_after": 0.851,
+  "ci": {
+   "sens_before": [
+    0.8,
+    1.0
+   ],
+   "spec_before": [
+    0.625,
+    1.0
+   ],
+   "sens_after": [
+    0.4,
+    1.0
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.4,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.375
+   ],
+   "d_J": [
+    -0.025,
+    0.109
+   ],
+   "auroc_before": [
+    0.75,
+    1.0
+   ],
+   "auroc_after": [
+    0.75,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mpworld_c18|Ex4": {
+  "exercise": "leg abduction",
+  "rule": "no_trunk_lean",
+  "n_eval": 63,
+  "n_incorrect": 38,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 3,
+  "n_cal_reps": 15,
+  "thr_fixed": 15.676,
+  "thr_shifted": 8.342,
+  "sens_before": 0.447,
+  "spec_before": 0.92,
+  "sens_after": 0.447,
+  "spec_after": 0.88,
+  "J_before": 0.367,
+  "J_after": 0.327,
+  "d_J": -0.04,
+  "auroc_before": 0.771,
+  "auroc_after": 0.741,
+  "ci": {
+   "sens_before": [
+    0.0,
+    0.846
+   ],
+   "spec_before": [
+    0.818,
+    1.0
+   ],
+   "sens_after": [
+    0.133,
+    0.846
+   ],
+   "spec_after": [
+    0.727,
+    1.0
+   ],
+   "d_sens": [
+    -0.267,
+    0.4
+   ],
+   "d_spec": [
+    -0.091,
+    0.0
+   ],
+   "d_J": [
+    -0.267,
+    0.4
+   ],
+   "auroc_before": [
+    0.667,
+    0.867
+   ],
+   "auroc_after": [
+    0.58,
+    0.867
+   ],
+   "d_auroc": [
+    -0.2,
+    0.0
+   ]
+  }
+ },
+ "time|mpworld_c18|Ex5": {
+  "exercise": "lunge",
+  "rule": "rear_knee_90",
+  "n_eval": 35,
+  "n_incorrect": 28,
+  "n_videos": 2,
+  "n_persons": 2,
+  "n_cal_reps_incorrect": 3,
+  "n_cal_reps": 6,
+  "thr_fixed": 0.0,
+  "thr_shifted": -4.658,
+  "sens_before": 0.821,
+  "spec_before": 1.0,
+  "sens_after": 0.393,
+  "spec_after": 1.0,
+  "J_before": 0.821,
+  "J_after": 0.393,
+  "d_J": -0.429,
+  "auroc_before": 0.5,
+  "auroc_after": 0.5,
+  "ci": {
+   "sens_before": [
+    0.5,
+    1.0
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.333,
+    0.5
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.667,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.0
+   ],
+   "d_J": [
+    -0.522,
+    0.0
+   ],
+   "auroc_before": [
+    0.5,
+    0.5
+   ],
+   "auroc_after": [
+    0.5,
+    0.5
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mpworld_c18|Ex6": {
+  "exercise": "squat",
+  "rule": "knee_over_ankle",
+  "n_eval": 60,
+  "n_incorrect": 17,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.577,
+  "thr_shifted": 0.066,
+  "sens_before": 0.882,
+  "spec_before": 0.767,
+  "sens_after": 0.882,
+  "spec_after": 0.767,
+  "J_before": 0.65,
+  "J_after": 0.65,
+  "d_J": 0.0,
+  "auroc_before": 0.929,
+  "auroc_after": 0.929,
+  "ci": {
+   "sens_before": [
+    0.8,
+    1.0
+   ],
+   "spec_before": [
+    0.611,
+    1.0
+   ],
+   "sens_after": [
+    0.8,
+    1.0
+   ],
+   "spec_after": [
+    0.611,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.0
+   ],
+   "d_J": [
+    0.0,
+    0.0
+   ],
+   "auroc_before": [
+    0.833,
+    0.957
+   ],
+   "auroc_after": [
+    0.833,
+    0.957
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "time|mpworld_c18|mean": {
+  "J_before": 0.588,
+  "J_after": 0.557,
+  "d_J": -0.031,
+  "ci": {
+   "J_before": [
+    0.502,
+    0.603
+   ],
+   "J_after": [
+    0.524,
+    0.606
+   ],
+   "d_J": [
+    -0.031,
+    0.1
+   ]
+  }
+ },
+ "time|primary|mean_point": {
+  "J_before": 0.519,
+  "J_after": 0.528
+ },
+ "correct|mocap_3d|Ex1": {
+  "exercise": "arm abduction",
+  "rule": "keep_body_still",
+  "n_eval": 43,
+  "n_incorrect": 30,
+  "n_videos": 7,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 21,
+  "thr_fixed": 4.198,
+  "thr_shifted": 1.787,
+  "sens_before": 0.933,
+  "spec_before": 0.769,
+  "sens_after": 0.8,
+  "spec_after": 1.0,
+  "J_before": 0.703,
+  "J_after": 0.8,
+  "d_J": 0.097,
+  "auroc_before": 0.954,
+  "auroc_after": 0.938,
+  "ci": {
+   "sens_before": [
+    0.9,
+    1.0
+   ],
+   "spec_before": [
+    0.6,
+    1.0
+   ],
+   "sens_after": [
+    0.6,
+    1.0
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.3,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.4
+   ],
+   "d_J": [
+    -0.3,
+    0.3
+   ],
+   "auroc_before": [
+    0.88,
+    1.0
+   ],
+   "auroc_after": [
+    0.9,
+    1.0
+   ],
+   "d_auroc": [
+    -0.1,
+    0.04
+   ]
+  }
+ },
+ "correct|mocap_3d|Ex2": {
+  "exercise": "arm VW",
+  "rule": "full_arm_raise",
+  "n_eval": 54,
+  "n_incorrect": 35,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 15,
+  "thr_fixed": -0.865,
+  "thr_shifted": 0.008,
+  "sens_before": 0.829,
+  "spec_before": 0.842,
+  "sens_after": 0.943,
+  "spec_after": 1.0,
+  "J_before": 0.671,
+  "J_after": 0.943,
+  "d_J": 0.272,
+  "auroc_before": 0.982,
+  "auroc_after": 0.973,
+  "ci": {
+   "sens_before": [
+    0.545,
+    1.0
+   ],
+   "spec_before": [
+    0.625,
+    1.0
+   ],
+   "sens_after": [
+    0.909,
+    1.0
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.364
+   ],
+   "d_spec": [
+    0.0,
+    0.375
+   ],
+   "d_J": [
+    0.0,
+    0.375
+   ],
+   "auroc_before": [
+    0.958,
+    1.0
+   ],
+   "auroc_after": [
+    0.938,
+    1.0
+   ],
+   "d_auroc": [
+    -0.021,
+    0.0
+   ]
+  }
+ },
+ "correct|mocap_3d|Ex3": {
+  "exercise": "push-up",
+  "rule": "straight_body_line",
+  "n_eval": 28,
+  "n_incorrect": 16,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.0,
+  "thr_shifted": 2.061,
+  "sens_before": 1.0,
+  "spec_before": 0.667,
+  "sens_after": 0.938,
+  "spec_after": 0.917,
+  "J_before": 0.667,
+  "J_after": 0.854,
+  "d_J": 0.187,
+  "auroc_before": 0.935,
+  "auroc_after": 0.935,
+  "ci": {
+   "sens_before": [
+    1.0,
+    1.0
+   ],
+   "spec_before": [
+    0.5,
+    0.75
+   ],
+   "sens_after": [
+    0.8,
+    1.0
+   ],
+   "spec_after": [
+    0.875,
+    1.0
+   ],
+   "d_sens": [
+    -0.2,
+    0.0
+   ],
+   "d_spec": [
+    0.125,
+    0.5
+   ],
+   "d_J": [
+    -0.075,
+    0.5
+   ],
+   "auroc_before": [
+    0.9,
+    1.0
+   ],
+   "auroc_after": [
+    0.9,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mocap_3d|Ex4": {
+  "exercise": "leg abduction",
+  "rule": "no_trunk_lean",
+  "n_eval": 63,
+  "n_incorrect": 41,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 15,
+  "thr_fixed": 12.566,
+  "thr_shifted": 7.747,
+  "sens_before": 0.78,
+  "spec_before": 0.773,
+  "sens_after": 0.732,
+  "spec_after": 0.955,
+  "J_before": 0.553,
+  "J_after": 0.686,
+  "d_J": 0.133,
+  "auroc_before": 0.834,
+  "auroc_after": 0.824,
+  "ci": {
+   "sens_before": [
+    0.733,
+    0.9
+   ],
+   "spec_before": [
+    0.375,
+    1.0
+   ],
+   "sens_after": [
+    0.688,
+    0.8
+   ],
+   "spec_after": [
+    0.875,
+    1.0
+   ],
+   "d_sens": [
+    -0.1,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.5
+   ],
+   "d_J": [
+    -0.1,
+    0.438
+   ],
+   "auroc_before": [
+    0.734,
+    0.96
+   ],
+   "auroc_after": [
+    0.734,
+    0.96
+   ],
+   "d_auroc": [
+    -0.022,
+    0.0
+   ]
+  }
+ },
+ "correct|mocap_3d|Ex5": {
+  "exercise": "lunge",
+  "rule": "rear_knee_90",
+  "n_eval": 17,
+  "n_incorrect": 10,
+  "n_videos": 1,
+  "n_persons": 1,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 3,
+  "thr_fixed": 0.0,
+  "thr_shifted": -6.614,
+  "sens_before": 0.0,
+  "spec_before": 1.0,
+  "sens_after": 0.8,
+  "spec_after": 1.0,
+  "J_before": 0.0,
+  "J_after": 0.8,
+  "d_J": 0.8,
+  "auroc_before": 0.943,
+  "auroc_after": 0.943,
+  "ci": {
+   "sens_before": [
+    0.0,
+    0.0
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.8,
+    0.8
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    0.8,
+    0.8
+   ],
+   "d_spec": [
+    0.0,
+    0.0
+   ],
+   "d_J": [
+    0.8,
+    0.8
+   ],
+   "auroc_before": [
+    0.943,
+    0.943
+   ],
+   "auroc_after": [
+    0.943,
+    0.943
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mocap_3d|Ex6": {
+  "exercise": "squat",
+  "rule": "knee_over_ankle",
+  "n_eval": 60,
+  "n_incorrect": 17,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.704,
+  "thr_shifted": 0.063,
+  "sens_before": 0.941,
+  "spec_before": 0.767,
+  "sens_after": 1.0,
+  "spec_after": 0.698,
+  "J_before": 0.709,
+  "J_after": 0.698,
+  "d_J": -0.011,
+  "auroc_before": 0.939,
+  "auroc_after": 0.939,
+  "ci": {
+   "sens_before": [
+    0.833,
+    1.0
+   ],
+   "spec_before": [
+    0.611,
+    1.0
+   ],
+   "sens_after": [
+    1.0,
+    1.0
+   ],
+   "spec_after": [
+    0.444,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.167
+   ],
+   "d_spec": [
+    -0.167,
+    0.0
+   ],
+   "d_J": [
+    -0.167,
+    0.167
+   ],
+   "auroc_before": [
+    0.889,
+    1.0
+   ],
+   "auroc_after": [
+    0.889,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mocap_3d|mean": {
+  "J_before": 0.55,
+  "J_after": 0.797,
+  "d_J": 0.247,
+  "ci": {
+   "J_before": [
+    0.541,
+    0.576
+   ],
+   "J_after": [
+    0.758,
+    0.824
+   ],
+   "d_J": [
+    0.183,
+    0.283
+   ]
+  }
+ },
+ "correct|mocap2d_c17|Ex1": {
+  "exercise": "arm abduction",
+  "rule": "keep_body_still",
+  "n_eval": 43,
+  "n_incorrect": 30,
+  "n_videos": 7,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 21,
+  "thr_fixed": 3.583,
+  "thr_shifted": 1.148,
+  "sens_before": 0.967,
+  "spec_before": 0.538,
+  "sens_after": 0.8,
+  "spec_after": 1.0,
+  "J_before": 0.505,
+  "J_after": 0.8,
+  "d_J": 0.295,
+  "auroc_before": 0.815,
+  "auroc_after": 0.962,
+  "ci": {
+   "sens_before": [
+    0.9,
+    1.0
+   ],
+   "spec_before": [
+    0.2,
+    1.0
+   ],
+   "sens_after": [
+    0.7,
+    0.9
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.3,
+    -0.1
+   ],
+   "d_spec": [
+    0.0,
+    0.8
+   ],
+   "d_J": [
+    -0.3,
+    0.7
+   ],
+   "auroc_before": [
+    0.66,
+    1.0
+   ],
+   "auroc_after": [
+    0.95,
+    0.98
+   ],
+   "d_auroc": [
+    -0.05,
+    0.32
+   ]
+  }
+ },
+ "correct|mocap2d_c17|Ex2": {
+  "exercise": "arm VW",
+  "rule": "full_arm_raise",
+  "n_eval": 54,
+  "n_incorrect": 35,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 15,
+  "thr_fixed": -0.897,
+  "thr_shifted": 0.001,
+  "sens_before": 0.457,
+  "spec_before": 1.0,
+  "sens_after": 0.714,
+  "spec_after": 0.737,
+  "J_before": 0.457,
+  "J_after": 0.451,
+  "d_J": -0.006,
+  "auroc_before": 0.738,
+  "auroc_after": 0.774,
+  "ci": {
+   "sens_before": [
+    0.273,
+    0.667
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.273,
+    1.0
+   ],
+   "spec_after": [
+    0.375,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.417
+   ],
+   "d_spec": [
+    -0.625,
+    0.0
+   ],
+   "d_J": [
+    -0.208,
+    0.333
+   ],
+   "auroc_before": [
+    0.542,
+    1.0
+   ],
+   "auroc_after": [
+    0.625,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.083
+   ]
+  }
+ },
+ "correct|mocap2d_c17|Ex3": {
+  "exercise": "push-up",
+  "rule": "straight_body_line",
+  "n_eval": 28,
+  "n_incorrect": 16,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.0,
+  "thr_shifted": 5.876,
+  "sens_before": 0.812,
+  "spec_before": 0.75,
+  "sens_after": 0.812,
+  "spec_after": 1.0,
+  "J_before": 0.562,
+  "J_after": 0.812,
+  "d_J": 0.25,
+  "auroc_before": 0.919,
+  "auroc_after": 0.919,
+  "ci": {
+   "sens_before": [
+    0.75,
+    1.0
+   ],
+   "spec_before": [
+    0.5,
+    1.0
+   ],
+   "sens_after": [
+    0.6,
+    1.0
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.2,
+    0.125
+   ],
+   "d_spec": [
+    0.0,
+    0.5
+   ],
+   "d_J": [
+    0.05,
+    0.5
+   ],
+   "auroc_before": [
+    0.9,
+    1.0
+   ],
+   "auroc_after": [
+    0.9,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mocap2d_c17|Ex4": {
+  "exercise": "leg abduction",
+  "rule": "no_trunk_lean",
+  "n_eval": 63,
+  "n_incorrect": 41,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 15,
+  "thr_fixed": 14.035,
+  "thr_shifted": 2.924,
+  "sens_before": 0.683,
+  "spec_before": 0.909,
+  "sens_after": 0.732,
+  "spec_after": 0.909,
+  "J_before": 0.592,
+  "J_after": 0.641,
+  "d_J": 0.049,
+  "auroc_before": 0.914,
+  "auroc_after": 0.895,
+  "ci": {
+   "sens_before": [
+    0.5,
+    0.75
+   ],
+   "spec_before": [
+    0.778,
+    1.0
+   ],
+   "sens_after": [
+    0.7,
+    0.75
+   ],
+   "spec_after": [
+    0.778,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.2
+   ],
+   "d_spec": [
+    0.0,
+    0.0
+   ],
+   "d_J": [
+    0.0,
+    0.2
+   ],
+   "auroc_before": [
+    0.904,
+    0.94
+   ],
+   "auroc_after": [
+    0.867,
+    0.92
+   ],
+   "d_auroc": [
+    -0.037,
+    0.0
+   ]
+  }
+ },
+ "correct|mocap2d_c17|Ex5": {
+  "exercise": "lunge",
+  "rule": "rear_knee_90",
+  "n_eval": 17,
+  "n_incorrect": 10,
+  "n_videos": 1,
+  "n_persons": 1,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 3,
+  "thr_fixed": 0.0,
+  "thr_shifted": 45.36,
+  "sens_before": 0.0,
+  "spec_before": 1.0,
+  "sens_after": 0.5,
+  "spec_after": 1.0,
+  "J_before": 0.0,
+  "J_after": 0.5,
+  "d_J": 0.5,
+  "auroc_before": 0.529,
+  "auroc_after": 0.529,
+  "ci": {
+   "sens_before": [
+    0.0,
+    0.0
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.5,
+    0.5
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    0.5,
+    0.5
+   ],
+   "d_spec": [
+    0.0,
+    0.0
+   ],
+   "d_J": [
+    0.5,
+    0.5
+   ],
+   "auroc_before": [
+    0.529,
+    0.529
+   ],
+   "auroc_after": [
+    0.529,
+    0.529
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mocap2d_c17|Ex6": {
+  "exercise": "squat",
+  "rule": "knee_over_ankle",
+  "n_eval": 60,
+  "n_incorrect": 17,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.555,
+  "thr_shifted": 0.324,
+  "sens_before": 0.824,
+  "spec_before": 0.814,
+  "sens_after": 0.824,
+  "spec_after": 0.837,
+  "J_before": 0.637,
+  "J_after": 0.661,
+  "d_J": 0.023,
+  "auroc_before": 0.862,
+  "auroc_after": 0.862,
+  "ci": {
+   "sens_before": [
+    0.8,
+    1.0
+   ],
+   "spec_before": [
+    0.571,
+    1.0
+   ],
+   "sens_after": [
+    0.8,
+    1.0
+   ],
+   "spec_after": [
+    0.571,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.056
+   ],
+   "d_J": [
+    0.0,
+    0.056
+   ],
+   "auroc_before": [
+    0.786,
+    0.907
+   ],
+   "auroc_after": [
+    0.786,
+    0.907
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mocap2d_c17|mean": {
+  "J_before": 0.459,
+  "J_after": 0.644,
+  "d_J": 0.185,
+  "ci": {
+   "J_before": [
+    0.437,
+    0.499
+   ],
+   "J_after": [
+    0.595,
+    0.695
+   ],
+   "d_J": [
+    0.148,
+    0.208
+   ]
+  }
+ },
+ "correct|mocap2d_c18|Ex1": {
+  "exercise": "arm abduction",
+  "rule": "keep_body_still",
+  "n_eval": 43,
+  "n_incorrect": 30,
+  "n_videos": 7,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 21,
+  "thr_fixed": 3.758,
+  "thr_shifted": 0.042,
+  "sens_before": 0.433,
+  "spec_before": 0.923,
+  "sens_after": 0.7,
+  "spec_after": 0.923,
+  "J_before": 0.356,
+  "J_after": 0.623,
+  "d_J": 0.267,
+  "auroc_before": 0.677,
+  "auroc_after": 0.777,
+  "ci": {
+   "sens_before": [
+    0.1,
+    0.8
+   ],
+   "spec_before": [
+    0.75,
+    1.0
+   ],
+   "sens_after": [
+    0.4,
+    1.0
+   ],
+   "spec_after": [
+    0.75,
+    1.0
+   ],
+   "d_sens": [
+    0.2,
+    0.3
+   ],
+   "d_spec": [
+    0.0,
+    0.0
+   ],
+   "d_J": [
+    0.2,
+    0.3
+   ],
+   "auroc_before": [
+    0.275,
+    0.925
+   ],
+   "auroc_after": [
+    0.45,
+    1.0
+   ],
+   "d_auroc": [
+    0.06,
+    0.175
+   ]
+  }
+ },
+ "correct|mocap2d_c18|Ex2": {
+  "exercise": "arm VW",
+  "rule": "full_arm_raise",
+  "n_eval": 54,
+  "n_incorrect": 35,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 15,
+  "thr_fixed": -0.955,
+  "thr_shifted": 0.005,
+  "sens_before": 0.743,
+  "spec_before": 0.526,
+  "sens_after": 0.771,
+  "spec_after": 0.737,
+  "J_before": 0.269,
+  "J_after": 0.508,
+  "d_J": 0.239,
+  "auroc_before": 0.738,
+  "auroc_after": 0.756,
+  "ci": {
+   "sens_before": [
+    0.545,
+    0.917
+   ],
+   "spec_before": [
+    0.286,
+    0.75
+   ],
+   "sens_after": [
+    0.417,
+    1.0
+   ],
+   "spec_after": [
+    0.286,
+    1.0
+   ],
+   "d_sens": [
+    -0.333,
+    0.455
+   ],
+   "d_spec": [
+    0.0,
+    0.5
+   ],
+   "d_J": [
+    0.153,
+    0.455
+   ],
+   "auroc_before": [
+    0.521,
+    0.896
+   ],
+   "auroc_after": [
+    0.521,
+    0.938
+   ],
+   "d_auroc": [
+    0.0,
+    0.042
+   ]
+  }
+ },
+ "correct|mocap2d_c18|Ex3": {
+  "exercise": "push-up",
+  "rule": "straight_body_line",
+  "n_eval": 28,
+  "n_incorrect": 16,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.0,
+  "thr_shifted": 2.603,
+  "sens_before": 0.938,
+  "spec_before": 0.167,
+  "sens_after": 0.875,
+  "spec_after": 0.667,
+  "J_before": 0.104,
+  "J_after": 0.542,
+  "d_J": 0.437,
+  "auroc_before": 0.871,
+  "auroc_after": 0.871,
+  "ci": {
+   "sens_before": [
+    0.667,
+    1.0
+   ],
+   "spec_before": [
+    0.0,
+    1.0
+   ],
+   "sens_after": [
+    0.8,
+    1.0
+   ],
+   "spec_after": [
+    0.5,
+    1.0
+   ],
+   "d_sens": [
+    -0.2,
+    0.333
+   ],
+   "d_spec": [
+    0.0,
+    1.0
+   ],
+   "d_J": [
+    0.3,
+    0.875
+   ],
+   "auroc_before": [
+    0.8,
+    1.0
+   ],
+   "auroc_after": [
+    0.8,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mocap2d_c18|Ex4": {
+  "exercise": "leg abduction",
+  "rule": "no_trunk_lean",
+  "n_eval": 63,
+  "n_incorrect": 41,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 15,
+  "thr_fixed": 5.454,
+  "thr_shifted": 4.258,
+  "sens_before": 0.756,
+  "spec_before": 0.591,
+  "sens_after": 0.659,
+  "spec_after": 0.727,
+  "J_before": 0.347,
+  "J_after": 0.386,
+  "d_J": 0.039,
+  "auroc_before": 0.764,
+  "auroc_after": 0.773,
+  "ci": {
+   "sens_before": [
+    0.625,
+    0.9
+   ],
+   "spec_before": [
+    0.375,
+    0.8
+   ],
+   "sens_after": [
+    0.6,
+    0.8
+   ],
+   "spec_after": [
+    0.375,
+    1.0
+   ],
+   "d_sens": [
+    -0.2,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.222
+   ],
+   "d_J": [
+    0.0,
+    0.1
+   ],
+   "auroc_before": [
+    0.672,
+    0.9
+   ],
+   "auroc_after": [
+    0.672,
+    0.96
+   ],
+   "d_auroc": [
+    0.0,
+    0.06
+   ]
+  }
+ },
+ "correct|mocap2d_c18|Ex5": {
+  "exercise": "lunge",
+  "rule": "rear_knee_90",
+  "n_eval": 17,
+  "n_incorrect": 10,
+  "n_videos": 1,
+  "n_persons": 1,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 3,
+  "thr_fixed": 0.0,
+  "thr_shifted": -7.422,
+  "sens_before": 0.0,
+  "spec_before": 1.0,
+  "sens_after": 0.3,
+  "spec_after": 1.0,
+  "J_before": 0.0,
+  "J_after": 0.3,
+  "d_J": 0.3,
+  "auroc_before": 0.557,
+  "auroc_after": 0.557,
+  "ci": {
+   "sens_before": [
+    0.0,
+    0.0
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.3,
+    0.3
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    0.3,
+    0.3
+   ],
+   "d_spec": [
+    0.0,
+    0.0
+   ],
+   "d_J": [
+    0.3,
+    0.3
+   ],
+   "auroc_before": [
+    0.557,
+    0.557
+   ],
+   "auroc_after": [
+    0.557,
+    0.557
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mocap2d_c18|Ex6": {
+  "exercise": "squat",
+  "rule": "knee_over_ankle",
+  "n_eval": 60,
+  "n_incorrect": 17,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.633,
+  "thr_shifted": -0.077,
+  "sens_before": 0.647,
+  "spec_before": 0.767,
+  "sens_after": 1.0,
+  "spec_after": 0.558,
+  "J_before": 0.415,
+  "J_after": 0.558,
+  "d_J": 0.144,
+  "auroc_before": 0.806,
+  "auroc_after": 0.806,
+  "ci": {
+   "sens_before": [
+    0.0,
+    0.9
+   ],
+   "spec_before": [
+    0.611,
+    1.0
+   ],
+   "sens_after": [
+    1.0,
+    1.0
+   ],
+   "spec_after": [
+    0.389,
+    0.714
+   ],
+   "d_sens": [
+    0.1,
+    1.0
+   ],
+   "d_spec": [
+    -0.286,
+    -0.167
+   ],
+   "d_J": [
+    -0.186,
+    0.778
+   ],
+   "auroc_before": [
+    0.556,
+    0.971
+   ],
+   "auroc_after": [
+    0.556,
+    0.971
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mocap2d_c18|mean": {
+  "J_before": 0.249,
+  "J_after": 0.486,
+  "d_J": 0.238,
+  "ci": {
+   "J_before": [
+    0.11,
+    0.276
+   ],
+   "J_after": [
+    0.464,
+    0.515
+   ],
+   "d_J": [
+    0.207,
+    0.378
+   ]
+  }
+ },
+ "correct|mp_c17|Ex1": {
+  "exercise": "arm abduction",
+  "rule": "keep_body_still",
+  "n_eval": 43,
+  "n_incorrect": 30,
+  "n_videos": 7,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 21,
+  "thr_fixed": 5.242,
+  "thr_shifted": 0.478,
+  "sens_before": 0.367,
+  "spec_before": 0.846,
+  "sens_after": 0.6,
+  "spec_after": 0.769,
+  "J_before": 0.213,
+  "J_after": 0.369,
+  "d_J": 0.156,
+  "auroc_before": 0.531,
+  "auroc_after": 0.577,
+  "ci": {
+   "sens_before": [
+    0.2,
+    0.5
+   ],
+   "spec_before": [
+    0.6,
+    1.0
+   ],
+   "sens_after": [
+    0.6,
+    0.6
+   ],
+   "spec_after": [
+    0.6,
+    1.0
+   ],
+   "d_sens": [
+    0.1,
+    0.4
+   ],
+   "d_spec": [
+    -0.25,
+    0.0
+   ],
+   "d_J": [
+    0.1,
+    0.2
+   ],
+   "auroc_before": [
+    0.5,
+    0.575
+   ],
+   "auroc_after": [
+    0.56,
+    0.6
+   ],
+   "d_auroc": [
+    0.025,
+    0.06
+   ]
+  }
+ },
+ "correct|mp_c17|Ex2": {
+  "exercise": "arm VW",
+  "rule": "full_arm_raise",
+  "n_eval": 54,
+  "n_incorrect": 35,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 15,
+  "thr_fixed": -0.901,
+  "thr_shifted": 0.002,
+  "sens_before": 0.314,
+  "spec_before": 1.0,
+  "sens_after": 0.686,
+  "spec_after": 0.737,
+  "J_before": 0.314,
+  "J_after": 0.423,
+  "d_J": 0.108,
+  "auroc_before": 0.729,
+  "auroc_after": 0.756,
+  "ci": {
+   "sens_before": [
+    0.0,
+    0.583
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.182,
+    1.0
+   ],
+   "spec_after": [
+    0.375,
+    1.0
+   ],
+   "d_sens": [
+    0.182,
+    0.5
+   ],
+   "d_spec": [
+    -0.625,
+    0.0
+   ],
+   "d_J": [
+    -0.125,
+    0.417
+   ],
+   "auroc_before": [
+    0.635,
+    0.833
+   ],
+   "auroc_after": [
+    0.615,
+    1.0
+   ],
+   "d_auroc": [
+    -0.021,
+    0.167
+   ]
+  }
+ },
+ "correct|mp_c17|Ex3": {
+  "exercise": "push-up",
+  "rule": "straight_body_line",
+  "n_eval": 28,
+  "n_incorrect": 16,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.0,
+  "thr_shifted": 5.008,
+  "sens_before": 0.875,
+  "spec_before": 0.833,
+  "sens_after": 0.812,
+  "spec_after": 1.0,
+  "J_before": 0.708,
+  "J_after": 0.812,
+  "d_J": 0.104,
+  "auroc_before": 0.871,
+  "auroc_after": 0.871,
+  "ci": {
+   "sens_before": [
+    0.8,
+    1.0
+   ],
+   "spec_before": [
+    0.75,
+    1.0
+   ],
+   "sens_after": [
+    0.4,
+    1.0
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.4,
+    0.125
+   ],
+   "d_spec": [
+    0.0,
+    0.25
+   ],
+   "d_J": [
+    -0.15,
+    0.167
+   ],
+   "auroc_before": [
+    0.8,
+    1.0
+   ],
+   "auroc_after": [
+    0.8,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mp_c17|Ex4": {
+  "exercise": "leg abduction",
+  "rule": "no_trunk_lean",
+  "n_eval": 63,
+  "n_incorrect": 41,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 15,
+  "thr_fixed": 13.98,
+  "thr_shifted": 1.122,
+  "sens_before": 0.683,
+  "spec_before": 0.864,
+  "sens_after": 0.805,
+  "spec_after": 0.773,
+  "J_before": 0.547,
+  "J_after": 0.578,
+  "d_J": 0.031,
+  "auroc_before": 0.885,
+  "auroc_after": 0.869,
+  "ci": {
+   "sens_before": [
+    0.5,
+    0.75
+   ],
+   "spec_before": [
+    0.778,
+    1.0
+   ],
+   "sens_after": [
+    0.733,
+    1.0
+   ],
+   "spec_after": [
+    0.667,
+    0.875
+   ],
+   "d_sens": [
+    0.0,
+    0.5
+   ],
+   "d_spec": [
+    -0.2,
+    0.0
+   ],
+   "d_J": [
+    -0.111,
+    0.3
+   ],
+   "auroc_before": [
+    0.867,
+    0.94
+   ],
+   "auroc_after": [
+    0.822,
+    0.96
+   ],
+   "d_auroc": [
+    -0.044,
+    0.02
+   ]
+  }
+ },
+ "correct|mp_c17|Ex5": {
+  "exercise": "lunge",
+  "rule": "rear_knee_90",
+  "n_eval": 17,
+  "n_incorrect": 10,
+  "n_videos": 1,
+  "n_persons": 1,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 3,
+  "thr_fixed": 0.0,
+  "thr_shifted": 67.163,
+  "sens_before": 0.0,
+  "spec_before": 1.0,
+  "sens_after": 0.2,
+  "spec_after": 1.0,
+  "J_before": 0.0,
+  "J_after": 0.2,
+  "d_J": 0.2,
+  "auroc_before": 0.529,
+  "auroc_after": 0.529,
+  "ci": {
+   "sens_before": [
+    0.0,
+    0.0
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.2,
+    0.2
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    0.2,
+    0.2
+   ],
+   "d_spec": [
+    0.0,
+    0.0
+   ],
+   "d_J": [
+    0.2,
+    0.2
+   ],
+   "auroc_before": [
+    0.529,
+    0.529
+   ],
+   "auroc_after": [
+    0.529,
+    0.529
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mp_c17|Ex6": {
+  "exercise": "squat",
+  "rule": "knee_over_ankle",
+  "n_eval": 60,
+  "n_incorrect": 17,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.457,
+  "thr_shifted": 0.267,
+  "sens_before": 0.824,
+  "spec_before": 0.814,
+  "sens_after": 0.824,
+  "spec_after": 0.86,
+  "J_before": 0.637,
+  "J_after": 0.684,
+  "d_J": 0.047,
+  "auroc_before": 0.893,
+  "auroc_after": 0.893,
+  "ci": {
+   "sens_before": [
+    0.8,
+    1.0
+   ],
+   "spec_before": [
+    0.611,
+    1.0
+   ],
+   "sens_after": [
+    0.8,
+    1.0
+   ],
+   "spec_after": [
+    0.722,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.111
+   ],
+   "d_J": [
+    0.0,
+    0.111
+   ],
+   "auroc_before": [
+    0.871,
+    0.907
+   ],
+   "auroc_after": [
+    0.871,
+    0.907
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mp_c17|mean": {
+  "J_before": 0.403,
+  "J_after": 0.511,
+  "d_J": 0.108,
+  "ci": {
+   "J_before": [
+    0.344,
+    0.48
+   ],
+   "J_after": [
+    0.398,
+    0.63
+   ],
+   "d_J": [
+    0.051,
+    0.157
+   ]
+  }
+ },
+ "correct|mp_c18|Ex1": {
+  "exercise": "arm abduction",
+  "rule": "keep_body_still",
+  "n_eval": 43,
+  "n_incorrect": 30,
+  "n_videos": 7,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 21,
+  "thr_fixed": 2.209,
+  "thr_shifted": 0.621,
+  "sens_before": 0.967,
+  "spec_before": 0.231,
+  "sens_after": 0.467,
+  "spec_after": 0.923,
+  "J_before": 0.197,
+  "J_after": 0.39,
+  "d_J": 0.192,
+  "auroc_before": 0.554,
+  "auroc_after": 0.477,
+  "ci": {
+   "sens_before": [
+    0.9,
+    1.0
+   ],
+   "spec_before": [
+    0.0,
+    0.5
+   ],
+   "sens_after": [
+    0.0,
+    0.9
+   ],
+   "spec_after": [
+    0.75,
+    1.0
+   ],
+   "d_sens": [
+    -1.0,
+    -0.1
+   ],
+   "d_spec": [
+    0.5,
+    1.0
+   ],
+   "d_J": [
+    0.0,
+    0.4
+   ],
+   "auroc_before": [
+    0.26,
+    0.975
+   ],
+   "auroc_after": [
+    0.06,
+    0.95
+   ],
+   "d_auroc": [
+    -0.2,
+    0.025
+   ]
+  }
+ },
+ "correct|mp_c18|Ex2": {
+  "exercise": "arm VW",
+  "rule": "full_arm_raise",
+  "n_eval": 54,
+  "n_incorrect": 35,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 15,
+  "thr_fixed": -0.944,
+  "thr_shifted": 0.008,
+  "sens_before": 0.514,
+  "spec_before": 0.895,
+  "sens_after": 0.743,
+  "spec_after": 0.684,
+  "J_before": 0.409,
+  "J_after": 0.427,
+  "d_J": 0.018,
+  "auroc_before": 0.719,
+  "auroc_after": 0.733,
+  "ci": {
+   "sens_before": [
+    0.273,
+    0.833
+   ],
+   "spec_before": [
+    0.5,
+    1.0
+   ],
+   "sens_after": [
+    0.417,
+    0.917
+   ],
+   "spec_after": [
+    0.286,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.636
+   ],
+   "d_spec": [
+    -0.714,
+    0.5
+   ],
+   "d_J": [
+    -0.078,
+    0.5
+   ],
+   "auroc_before": [
+    0.479,
+    0.917
+   ],
+   "auroc_after": [
+    0.562,
+    0.906
+   ],
+   "d_auroc": [
+    -0.01,
+    0.083
+   ]
+  }
+ },
+ "correct|mp_c18|Ex3": {
+  "exercise": "push-up",
+  "rule": "straight_body_line",
+  "n_eval": 28,
+  "n_incorrect": 16,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.0,
+  "thr_shifted": 5.862,
+  "sens_before": 0.312,
+  "spec_before": 0.917,
+  "sens_after": 0.375,
+  "spec_after": 1.0,
+  "J_before": 0.229,
+  "J_after": 0.375,
+  "d_J": 0.146,
+  "auroc_before": 0.903,
+  "auroc_after": 0.903,
+  "ci": {
+   "sens_before": [
+    0.0,
+    0.8
+   ],
+   "spec_before": [
+    0.875,
+    1.0
+   ],
+   "sens_after": [
+    0.125,
+    0.8
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.333
+   ],
+   "d_spec": [
+    0.0,
+    0.125
+   ],
+   "d_J": [
+    0.0,
+    0.333
+   ],
+   "auroc_before": [
+    0.875,
+    1.0
+   ],
+   "auroc_after": [
+    0.875,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mp_c18|Ex4": {
+  "exercise": "leg abduction",
+  "rule": "no_trunk_lean",
+  "n_eval": 63,
+  "n_incorrect": 41,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 15,
+  "thr_fixed": 12.101,
+  "thr_shifted": 2.314,
+  "sens_before": 0.537,
+  "spec_before": 0.727,
+  "sens_after": 0.683,
+  "spec_after": 0.682,
+  "J_before": 0.264,
+  "J_after": 0.365,
+  "d_J": 0.101,
+  "auroc_before": 0.674,
+  "auroc_after": 0.712,
+  "ci": {
+   "sens_before": [
+    0.467,
+    0.625
+   ],
+   "spec_before": [
+    0.375,
+    1.0
+   ],
+   "sens_after": [
+    0.6,
+    0.9
+   ],
+   "spec_after": [
+    0.375,
+    0.889
+   ],
+   "d_sens": [
+    0.0,
+    0.4
+   ],
+   "d_spec": [
+    -0.2,
+    0.0
+   ],
+   "d_J": [
+    0.0,
+    0.2
+   ],
+   "auroc_before": [
+    0.539,
+    0.77
+   ],
+   "auroc_after": [
+    0.539,
+    0.88
+   ],
+   "d_auroc": [
+    0.0,
+    0.12
+   ]
+  }
+ },
+ "correct|mp_c18|Ex5": {
+  "exercise": "lunge",
+  "rule": "rear_knee_90",
+  "n_eval": 17,
+  "n_incorrect": 10,
+  "n_videos": 1,
+  "n_persons": 1,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 3,
+  "thr_fixed": 0.0,
+  "thr_shifted": 8.345,
+  "sens_before": 0.3,
+  "spec_before": 1.0,
+  "sens_after": 0.4,
+  "spec_after": 1.0,
+  "J_before": 0.3,
+  "J_after": 0.4,
+  "d_J": 0.1,
+  "auroc_before": 0.557,
+  "auroc_after": 0.557,
+  "ci": {
+   "sens_before": [
+    0.3,
+    0.3
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.4,
+    0.4
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    0.1,
+    0.1
+   ],
+   "d_spec": [
+    0.0,
+    0.0
+   ],
+   "d_J": [
+    0.1,
+    0.1
+   ],
+   "auroc_before": [
+    0.557,
+    0.557
+   ],
+   "auroc_after": [
+    0.557,
+    0.557
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mp_c18|Ex6": {
+  "exercise": "squat",
+  "rule": "knee_over_ankle",
+  "n_eval": 60,
+  "n_incorrect": 17,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.559,
+  "thr_shifted": 0.052,
+  "sens_before": 0.706,
+  "spec_before": 0.814,
+  "sens_after": 0.765,
+  "spec_after": 0.744,
+  "J_before": 0.52,
+  "J_after": 0.509,
+  "d_J": -0.011,
+  "auroc_before": 0.816,
+  "auroc_after": 0.816,
+  "ci": {
+   "sens_before": [
+    0.0,
+    0.8
+   ],
+   "spec_before": [
+    0.722,
+    1.0
+   ],
+   "sens_after": [
+    0.667,
+    1.0
+   ],
+   "spec_after": [
+    0.556,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    1.0
+   ],
+   "d_spec": [
+    -0.167,
+    0.0
+   ],
+   "d_J": [
+    -0.046,
+    0.833
+   ],
+   "auroc_before": [
+    0.667,
+    0.914
+   ],
+   "auroc_after": [
+    0.667,
+    0.914
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mp_c18|mean": {
+  "J_before": 0.32,
+  "J_after": 0.411,
+  "d_J": 0.091,
+  "ci": {
+   "J_before": [
+    0.157,
+    0.383
+   ],
+   "J_after": [
+    0.352,
+    0.463
+   ],
+   "d_J": [
+    0.079,
+    0.248
+   ]
+  }
+ },
+ "correct|mpworld_c17|Ex1": {
+  "exercise": "arm abduction",
+  "rule": "keep_body_still",
+  "n_eval": 43,
+  "n_incorrect": 30,
+  "n_videos": 7,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 21,
+  "thr_fixed": 9.662,
+  "thr_shifted": 1.344,
+  "sens_before": 0.433,
+  "spec_before": 1.0,
+  "sens_after": 0.467,
+  "spec_after": 0.923,
+  "J_before": 0.433,
+  "J_after": 0.39,
+  "d_J": -0.044,
+  "auroc_before": 0.708,
+  "auroc_after": 0.738,
+  "ci": {
+   "sens_before": [
+    0.4,
+    0.5
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.2,
+    0.7
+   ],
+   "spec_after": [
+    0.8,
+    1.0
+   ],
+   "d_sens": [
+    -0.2,
+    0.3
+   ],
+   "d_spec": [
+    -0.2,
+    0.0
+   ],
+   "d_J": [
+    -0.2,
+    0.1
+   ],
+   "auroc_before": [
+    0.525,
+    0.86
+   ],
+   "auroc_after": [
+    0.6,
+    0.84
+   ],
+   "d_auroc": [
+    -0.02,
+    0.075
+   ]
+  }
+ },
+ "correct|mpworld_c17|Ex2": {
+  "exercise": "arm VW",
+  "rule": "full_arm_raise",
+  "n_eval": 54,
+  "n_incorrect": 35,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 15,
+  "thr_fixed": -0.877,
+  "thr_shifted": 0.009,
+  "sens_before": 0.371,
+  "spec_before": 1.0,
+  "sens_after": 0.571,
+  "spec_after": 0.842,
+  "J_before": 0.371,
+  "J_after": 0.414,
+  "d_J": 0.042,
+  "auroc_before": 0.692,
+  "auroc_after": 0.751,
+  "ci": {
+   "sens_before": [
+    0.091,
+    0.667
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.091,
+    1.0
+   ],
+   "spec_after": [
+    0.625,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.333
+   ],
+   "d_spec": [
+    -0.375,
+    0.0
+   ],
+   "d_J": [
+    -0.125,
+    0.333
+   ],
+   "auroc_before": [
+    0.531,
+    0.833
+   ],
+   "auroc_after": [
+    0.583,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.167
+   ]
+  }
+ },
+ "correct|mpworld_c17|Ex3": {
+  "exercise": "push-up",
+  "rule": "straight_body_line",
+  "n_eval": 28,
+  "n_incorrect": 16,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.0,
+  "thr_shifted": 4.259,
+  "sens_before": 0.938,
+  "spec_before": 0.667,
+  "sens_after": 0.812,
+  "spec_after": 1.0,
+  "J_before": 0.604,
+  "J_after": 0.812,
+  "d_J": 0.208,
+  "auroc_before": 0.855,
+  "auroc_after": 0.855,
+  "ci": {
+   "sens_before": [
+    0.8,
+    1.0
+   ],
+   "spec_before": [
+    0.5,
+    1.0
+   ],
+   "sens_after": [
+    0.4,
+    1.0
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.4,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.5
+   ],
+   "d_J": [
+    -0.025,
+    0.5
+   ],
+   "auroc_before": [
+    0.775,
+    1.0
+   ],
+   "auroc_after": [
+    0.775,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mpworld_c17|Ex4": {
+  "exercise": "leg abduction",
+  "rule": "no_trunk_lean",
+  "n_eval": 63,
+  "n_incorrect": 41,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 15,
+  "thr_fixed": 11.595,
+  "thr_shifted": 7.558,
+  "sens_before": 0.683,
+  "spec_before": 0.909,
+  "sens_after": 0.61,
+  "spec_after": 1.0,
+  "J_before": 0.592,
+  "J_after": 0.61,
+  "d_J": 0.018,
+  "auroc_before": 0.792,
+  "auroc_after": 0.812,
+  "ci": {
+   "sens_before": [
+    0.6,
+    0.733
+   ],
+   "spec_before": [
+    0.778,
+    1.0
+   ],
+   "sens_after": [
+    0.3,
+    0.733
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.3,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.222
+   ],
+   "d_J": [
+    -0.3,
+    0.222
+   ],
+   "auroc_before": [
+    0.773,
+    0.815
+   ],
+   "auroc_after": [
+    0.773,
+    0.9
+   ],
+   "d_auroc": [
+    0.0,
+    0.12
+   ]
+  }
+ },
+ "correct|mpworld_c17|Ex5": {
+  "exercise": "lunge",
+  "rule": "rear_knee_90",
+  "n_eval": 17,
+  "n_incorrect": 10,
+  "n_videos": 1,
+  "n_persons": 1,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 3,
+  "thr_fixed": 0.0,
+  "thr_shifted": -21.711,
+  "sens_before": 0.1,
+  "spec_before": 1.0,
+  "sens_after": 0.9,
+  "spec_after": 0.286,
+  "J_before": 0.1,
+  "J_after": 0.186,
+  "d_J": 0.086,
+  "auroc_before": 0.429,
+  "auroc_after": 0.429,
+  "ci": {
+   "sens_before": [
+    0.1,
+    0.1
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.9,
+    0.9
+   ],
+   "spec_after": [
+    0.286,
+    0.286
+   ],
+   "d_sens": [
+    0.8,
+    0.8
+   ],
+   "d_spec": [
+    -0.714,
+    -0.714
+   ],
+   "d_J": [
+    0.086,
+    0.086
+   ],
+   "auroc_before": [
+    0.429,
+    0.429
+   ],
+   "auroc_after": [
+    0.429,
+    0.429
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mpworld_c17|Ex6": {
+  "exercise": "squat",
+  "rule": "knee_over_ankle",
+  "n_eval": 60,
+  "n_incorrect": 17,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.541,
+  "thr_shifted": -0.048,
+  "sens_before": 0.882,
+  "spec_before": 0.651,
+  "sens_after": 1.0,
+  "spec_after": 0.581,
+  "J_before": 0.534,
+  "J_after": 0.581,
+  "d_J": 0.048,
+  "auroc_before": 0.898,
+  "auroc_after": 0.898,
+  "ci": {
+   "sens_before": [
+    0.667,
+    1.0
+   ],
+   "spec_before": [
+    0.444,
+    0.833
+   ],
+   "sens_after": [
+    1.0,
+    1.0
+   ],
+   "spec_after": [
+    0.389,
+    0.722
+   ],
+   "d_sens": [
+    0.0,
+    0.333
+   ],
+   "d_spec": [
+    -0.111,
+    0.0
+   ],
+   "d_J": [
+    -0.056,
+    0.222
+   ],
+   "auroc_before": [
+    0.861,
+    0.944
+   ],
+   "auroc_after": [
+    0.861,
+    0.944
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mpworld_c17|mean": {
+  "J_before": 0.439,
+  "J_after": 0.499,
+  "d_J": 0.06,
+  "ci": {
+   "J_before": [
+    0.365,
+    0.491
+   ],
+   "J_after": [
+    0.361,
+    0.571
+   ],
+   "d_J": [
+    -0.078,
+    0.08
+   ]
+  }
+ },
+ "correct|mpworld_c18|Ex1": {
+  "exercise": "arm abduction",
+  "rule": "keep_body_still",
+  "n_eval": 43,
+  "n_incorrect": 30,
+  "n_videos": 7,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 21,
+  "thr_fixed": 4.974,
+  "thr_shifted": 0.112,
+  "sens_before": 0.9,
+  "spec_before": 0.538,
+  "sens_after": 0.867,
+  "spec_after": 0.769,
+  "J_before": 0.438,
+  "J_after": 0.636,
+  "d_J": 0.197,
+  "auroc_before": 0.777,
+  "auroc_after": 0.785,
+  "ci": {
+   "sens_before": [
+    0.8,
+    1.0
+   ],
+   "spec_before": [
+    0.5,
+    0.6
+   ],
+   "sens_after": [
+    0.8,
+    1.0
+   ],
+   "spec_after": [
+    0.5,
+    1.0
+   ],
+   "d_sens": [
+    -0.2,
+    0.2
+   ],
+   "d_spec": [
+    0.0,
+    0.5
+   ],
+   "d_J": [
+    0.0,
+    0.4
+   ],
+   "auroc_before": [
+    0.65,
+    0.875
+   ],
+   "auroc_after": [
+    0.7,
+    0.825
+   ],
+   "d_auroc": [
+    -0.05,
+    0.05
+   ]
+  }
+ },
+ "correct|mpworld_c18|Ex2": {
+  "exercise": "arm VW",
+  "rule": "full_arm_raise",
+  "n_eval": 54,
+  "n_incorrect": 35,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 15,
+  "thr_fixed": -0.898,
+  "thr_shifted": -0.019,
+  "sens_before": 0.8,
+  "spec_before": 0.737,
+  "sens_after": 0.886,
+  "spec_after": 0.632,
+  "J_before": 0.537,
+  "J_after": 0.517,
+  "d_J": -0.02,
+  "auroc_before": 0.796,
+  "auroc_after": 0.805,
+  "ci": {
+   "sens_before": [
+    0.727,
+    0.917
+   ],
+   "spec_before": [
+    0.25,
+    0.875
+   ],
+   "sens_after": [
+    0.727,
+    1.0
+   ],
+   "spec_after": [
+    0.25,
+    0.857
+   ],
+   "d_sens": [
+    0.0,
+    0.25
+   ],
+   "d_spec": [
+    -0.25,
+    0.0
+   ],
+   "d_J": [
+    -0.25,
+    0.25
+   ],
+   "auroc_before": [
+    0.583,
+    0.875
+   ],
+   "auroc_after": [
+    0.521,
+    0.927
+   ],
+   "d_auroc": [
+    -0.062,
+    0.052
+   ]
+  }
+ },
+ "correct|mpworld_c18|Ex3": {
+  "exercise": "push-up",
+  "rule": "straight_body_line",
+  "n_eval": 28,
+  "n_incorrect": 16,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.0,
+  "thr_shifted": 6.804,
+  "sens_before": 0.938,
+  "spec_before": 0.75,
+  "sens_after": 0.812,
+  "spec_after": 1.0,
+  "J_before": 0.688,
+  "J_after": 0.812,
+  "d_J": 0.125,
+  "auroc_before": 0.839,
+  "auroc_after": 0.839,
+  "ci": {
+   "sens_before": [
+    0.8,
+    1.0
+   ],
+   "spec_before": [
+    0.625,
+    1.0
+   ],
+   "sens_after": [
+    0.4,
+    1.0
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    -0.4,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.375
+   ],
+   "d_J": [
+    -0.025,
+    0.155
+   ],
+   "auroc_before": [
+    0.75,
+    1.0
+   ],
+   "auroc_after": [
+    0.75,
+    1.0
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mpworld_c18|Ex4": {
+  "exercise": "leg abduction",
+  "rule": "no_trunk_lean",
+  "n_eval": 63,
+  "n_incorrect": 41,
+  "n_videos": 5,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 15,
+  "thr_fixed": 15.676,
+  "thr_shifted": 8.473,
+  "sens_before": 0.415,
+  "spec_before": 0.909,
+  "sens_after": 0.415,
+  "spec_after": 0.864,
+  "J_before": 0.324,
+  "J_after": 0.278,
+  "d_J": -0.045,
+  "auroc_before": 0.706,
+  "auroc_after": 0.674,
+  "ci": {
+   "sens_before": [
+    0.0,
+    0.688
+   ],
+   "spec_before": [
+    0.75,
+    1.0
+   ],
+   "sens_after": [
+    0.133,
+    0.688
+   ],
+   "spec_after": [
+    0.625,
+    1.0
+   ],
+   "d_sens": [
+    -0.267,
+    0.4
+   ],
+   "d_spec": [
+    -0.125,
+    0.0
+   ],
+   "d_J": [
+    -0.267,
+    0.4
+   ],
+   "auroc_before": [
+    0.667,
+    0.78
+   ],
+   "auroc_after": [
+    0.58,
+    0.719
+   ],
+   "d_auroc": [
+    -0.2,
+    0.0
+   ]
+  }
+ },
+ "correct|mpworld_c18|Ex5": {
+  "exercise": "lunge",
+  "rule": "rear_knee_90",
+  "n_eval": 17,
+  "n_incorrect": 10,
+  "n_videos": 1,
+  "n_persons": 1,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 3,
+  "thr_fixed": 0.0,
+  "thr_shifted": -4.658,
+  "sens_before": 0.5,
+  "spec_before": 1.0,
+  "sens_after": 0.5,
+  "spec_after": 1.0,
+  "J_before": 0.5,
+  "J_after": 0.5,
+  "d_J": 0.0,
+  "auroc_before": 0.5,
+  "auroc_after": 0.5,
+  "ci": {
+   "sens_before": [
+    0.5,
+    0.5
+   ],
+   "spec_before": [
+    1.0,
+    1.0
+   ],
+   "sens_after": [
+    0.5,
+    0.5
+   ],
+   "spec_after": [
+    1.0,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.0
+   ],
+   "d_J": [
+    0.0,
+    0.0
+   ],
+   "auroc_before": [
+    0.5,
+    0.5
+   ],
+   "auroc_after": [
+    0.5,
+    0.5
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mpworld_c18|Ex6": {
+  "exercise": "squat",
+  "rule": "knee_over_ankle",
+  "n_eval": 60,
+  "n_incorrect": 17,
+  "n_videos": 3,
+  "n_persons": 3,
+  "n_cal_reps_incorrect": 0,
+  "n_cal_reps": 9,
+  "thr_fixed": 0.577,
+  "thr_shifted": 0.066,
+  "sens_before": 0.882,
+  "spec_before": 0.767,
+  "sens_after": 0.882,
+  "spec_after": 0.767,
+  "J_before": 0.65,
+  "J_after": 0.65,
+  "d_J": 0.0,
+  "auroc_before": 0.929,
+  "auroc_after": 0.929,
+  "ci": {
+   "sens_before": [
+    0.8,
+    1.0
+   ],
+   "spec_before": [
+    0.611,
+    1.0
+   ],
+   "sens_after": [
+    0.8,
+    1.0
+   ],
+   "spec_after": [
+    0.611,
+    1.0
+   ],
+   "d_sens": [
+    0.0,
+    0.0
+   ],
+   "d_spec": [
+    0.0,
+    0.0
+   ],
+   "d_J": [
+    0.0,
+    0.0
+   ],
+   "auroc_before": [
+    0.833,
+    0.957
+   ],
+   "auroc_after": [
+    0.833,
+    0.957
+   ],
+   "d_auroc": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "correct|mpworld_c18|mean": {
+  "J_before": 0.523,
+  "J_after": 0.566,
+  "d_J": 0.043,
+  "ci": {
+   "J_before": [
+    0.499,
+    0.551
+   ],
+   "J_after": [
+    0.522,
+    0.599
+   ],
+   "d_J": [
+    -0.029,
+    0.1
+   ]
+  }
+ },
+ "correct|primary|mean_point": {
+  "J_before": 0.434,
+  "J_after": 0.515
+ }
+}

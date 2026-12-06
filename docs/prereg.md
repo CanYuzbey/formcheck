@@ -121,3 +121,83 @@ the calibration procedure and every E1-E3 number are unchanged.
 - **Reproducibility.** The MediaPipe landmarks of all 130 videos are published as a GitHub release asset
   (`landmarks-v1`, `mp_full_landmarks.zip`, SHA-256 `496f624f9d0305ec5765fb8c2aea7feb53027d19d33cefe501c4e85426f3e9d5`,
   derived from REHAB24-6, CC BY-NC 4.0), so E1-E3 can be re-run without the videos and without running MediaPipe.
+
+### Amendment 4 (2026-12-06, exploratory accuracy work, after all original test results were known)
+Everything in this amendment was designed **after** the test-person results of E1-E3 had been computed, seen and
+published in `results/SUMMARY.md`, and with knowledge of them (for example that fixed thresholds have low sensitivity
+and that the lunge rule's odds ratio is below 1 on test persons). It is exploratory. The frozen rules, thresholds and
+every number in `results/SUMMARY.md` and `results/e*.json` are unchanged; new numbers are written to
+`results/amendment4/` and reported next to the frozen ones, never in place of them. Work is on the branch
+`accuracy-exploration`. Form checking stays rule-based (landmarks, joint angles, thresholds); no classifier is added.
+
+Procedure: design uses development persons 1-3 only (scripts load only those persons). Each candidate is specified
+in this file and committed before its test-person run; the test persons are run once per candidate
+(`python eval/a4_calib.py test`, `python eval/a4_lunge.py test`), and the result is appended below whatever it shows.
+The raw dataset was not available on the machine used; all work uses the cached per-rep features in `results/cache/`
+(the frozen numbers were first reproduced exactly from that cache). What this cannot undo: the candidates were chosen
+knowing which frozen rules failed on test persons, so the test persons are no longer an untouched test set for them.
+
+#### 4.1 Candidate A: per-video baseline calibration (specified before the test run)
+- **Hypothesis.** Persons differ in their baseline rule score, so one threshold for everyone loses sensitivity or
+  specificity. Subtracting a baseline measured on the person's own first reps and thresholding the difference
+  improves sensitivity + specificity at the deployed threshold. Within one video the shift cannot change the ranking;
+  within-person AUROC can change only when a person has more than one video.
+- **Definition.** Unit = one video (one person, one camera placement; a 2D score depends on the view, so a baseline
+  must not be carried across videos). Baseline = median frozen rule score of the first k reps of the video. Flag a rep
+  when score - baseline > t; t = Youden threshold on dev persons 1-3, fitted per input on the dev reps that were not
+  used for a baseline. For push-up and lunge this replaces the literature thresholds (160 deg, 90 deg) by a fitted,
+  baseline-relative one. The calibration reps are removed from the evaluation set; "before" is the frozen rule with
+  its frozen deployed threshold recomputed on the same reduced set of reps.
+- **Two arms.** Primary: first k reps in time, no label used (what an app can do). Secondary: first k reps labelled
+  correct (a supervised calibration set; it uses labels and assumes someone confirms the first reps are correct).
+- **Dev evidence (`eval/a4_calib_dev.py`, `results/amendment4/calib_dev_lopo.csv`).** In the dev videos the recording
+  order is usually a block of about 5 correct reps, then incorrect reps; in 4 of 26 dev videos at least one of the
+  first 3 reps is incorrect (in the lunge video of person 3 all reps are). This order limits k to 3 at most: a larger
+  k would leave almost no correct reps to evaluate. k was chosen from {1, 2, 3} by leave-one-dev-person-out (threshold
+  fitted on two dev persons, applied to the third; common evaluation set without the first 3 reps of each video).
+  MediaPipe 2D from the demo's source camera of each exercise, mean Youden J over the 5 exercises that have folds:
+  fixed threshold 0.26; baseline with k = 1: 0.36, k = 2: 0.42, k = 3: 0.46. Per exercise at k = 3 (fixed -> baseline):
+  arm abduction 0.03 -> 0.30, arm VW -0.04 -> 0.09, push-up 0.85 -> 0.82, leg abduction 0.49 -> 0.54, squat
+  -0.05 -> 0.54. The gain is mostly squat. Lunge has no fold (only dev person 2 has both classes). On MediaPipe 3D world
+  landmarks from camera 17 the baseline was worse on dev (0.42 -> 0.38). Three dev persons; these numbers are weak.
+- **Frozen choice.** k = 3, median, shift only (no scaling).
+- **Test run.** All 6 exercises, all 7 inputs. Primary input: MediaPipe 2D from the demo's source camera (camera 17
+  for exercises 1-4, camera 18 for 5-6). Metrics: sensitivity and specificity before and after, the difference in
+  Youden J, within-person AUROC before and after on the same reps. `results/SUMMARY.md` has no CI for sensitivity and
+  specificity; here a person bootstrap (2,000 resamples, seed 0) is added for them and for the paired difference.
+
+#### 4.2 Candidate B: lunge rule `front_knee_over_ankle` (specified before the test run)
+- **Why `rear_knee_90` fails, from dev persons (mocap 3D).** (1) The leg is not the problem: the annotated working
+  side is the front leg (shank about 20 deg from vertical, hip about 85 deg) and the other leg is the rear leg (shank
+  about horizontal), so the rule does read the rear knee. (2) The feature is the problem. Person 2 bends the rear knee
+  below 90 deg in correct and incorrect reps alike (median 63 deg correct, 73 deg incorrect), so the rule fires on
+  neither. What person 2 does in incorrect reps is let the front knee travel forward: front-shin lean 22 deg in correct
+  reps, 50 deg in incorrect reps; within-person AUROC of front-shin lean 1.00 (mocap 3D), 0.99 (mocap 2D camera 18),
+  0.85 (mocap 2D camera 17). (3) The incorrect lunges are not one error. Person 3 (all 21 reps incorrect) alternates
+  two errors: the same front-knee-forward error (shin lean about 37 deg), and a shallow lunge with an upright shin
+  (about 15 deg, front knee about 93 deg, rear knee about 93 deg). `rear_knee_90` catches only part of the second kind.
+- **Dataset documentation.** The Zenodo record (zenodo.org/records/13305826) defines the lunge as "pushing a knee of
+  the back leg down while keeping a right angle on the front knee" and says "the physiotherapist suggested different
+  exercise mistakes for each subject". It does not list the mistakes per exercise. `Segmentation.txt` and the full
+  SISAP 2024 paper were not read (not available here). So no single rule can be expected to cover every incorrect lunge.
+- **Rule.** Score (higher = worse) = front-shin lean: the smaller of the two legs' maximum shank angle from vertical
+  during the rep, in degrees. The rear shank is about horizontal, so the smaller value is the front leg and no
+  left/right label is needed. Direction and feature come from dev person 2 and the documentation, not from the test
+  odds ratio. Threshold: Youden on dev persons 2 and 3, per input ("calibrated"); no source gives a number.
+- **Guideline source.** S6, University Hospitals Bristol NHS Foundation Trust, patient leaflet "Exercises for
+  patellofemoral pain syndrome (PFPS)", lunges: "Do not let your knee go over your toes" (wording read on 2026-12-06 at
+  bpfsoc.com/wp-content/uploads/exercises-for-patellofemoral-pain-syndrome.pdf). S2 gives the same cue but is still
+  not re-checked. The cue is not universal: Kent Community Health NHS FT's "Lower limb strengthening activities" tells
+  the patient to bring the front knee over the toes. No physiotherapist has reviewed the rule.
+- **Dev evidence is one person.** Only person 2 has correct and incorrect lunges (10 and 10); person 1 has no lunge.
+  With MediaPipe the signal is absent on dev: within-person AUROC of front-shin lean for person 2 is 0.58 (camera 17)
+  and 0.57 (camera 18) in 2D, 0.57 in 3D world, against 0.99 for the mocap projection into camera 18. MediaPipe's
+  maximum front-shin lean in person 2's correct reps is about 37-45 deg where mocap 2D gives 13 deg. Expectation
+  before the run: the rule works on mocap and does not work on MediaPipe.
+- **Test run.** Lunge only, all 7 inputs; primary input MediaPipe 2D camera 18 (side view, the demo's source camera).
+  Primary arm: fixed dev-fitted threshold. Metrics: within-person AUROC with CI for the frozen and the new rule on the
+  same reps and their paired difference, sensitivity and specificity, the pre-registered Fisher test and CMH.
+  Secondary arm: the new score with the per-video baseline of 4.1 (k = 3, first reps in time).
+- **Planned next, not run.** A per-frame statistic that is less sensitive to single bad frames than the maximum (for
+  example shin lean at the frame of deepest front-knee flexion) needs the MediaPipe landmarks, which are not in the
+  per-rep cache. This was decided from the dev evidence above, before the test run of candidate B.
