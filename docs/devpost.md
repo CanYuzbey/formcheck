@@ -1,5 +1,7 @@
 # FormCheck: checking home physiotherapy exercise form with a phone camera
 
+**Live demo (no install, runs in the browser):** https://canyuzbey.github.io/formcheck/ · **Code and reproducible evaluation:** https://github.com/CanYuzbey/formcheck
+
 ## Inspiration: the problem and whose problem it is
 In Turkey, a physiotherapy appointment at a public hospital is often weeks to months away. In a 2026 survey of 1,279
 family physicians by the Turkish Medical Association (TTB), 95.7% said they always or sometimes cannot find a hospital

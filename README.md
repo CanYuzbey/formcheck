@@ -6,7 +6,7 @@ product; machine learning appears only as an evaluation baseline.
 
 Built for *AI for Medicine: A Global Student Hackathon on the Future of Care* (Dec 2026). Not a medical device.
 
-- **Live demo (no install):** `demo/index.html`, served as a static page (see [Demo](#demo)).
+- **Live demo (no install):** https://canyuzbey.github.io/formcheck/ (sample clip starts with one click; camera optional). Source: `demo/index.html`.
 - **Evaluation results:** [results/SUMMARY.md](results/SUMMARY.md) (generated), details in `results/*.json`, `results/e1_angles.md`.
 - **Pre-registered protocol:** [docs/prereg.md](docs/prereg.md) (commit `4cb38ae`); rules frozen in commit `3c8b0b1` before any test-person number was computed.
 - **Rule registry and sources:** [docs/rules.md](docs/rules.md), [src/formcheck/rules.py](src/formcheck/rules.py).
