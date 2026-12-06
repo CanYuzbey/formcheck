@@ -122,3 +122,30 @@ Reading: world landmarks did not reliably help squat (interval includes 0). From
 ranking gain over the 6 exercises; from the front camera none, and at the deployed thresholds world landmarks are
 worse there (push-up specificity 0.52 -> 0.04, arm abduction J -0.20). On dev persons no per-frame variant of the
 squat signal beat the frozen feature (`squat_dev.txt`), so no new squat rule was proposed.
+
+## Item 5: rep counting, candidate G (relative threshold for the streaming counter; one test-person run, 2026-12-07)
+
+Candidate: a movement counts as a rep if it exceeds max(frozen threshold, 0.3 x median height of the reps counted so
+far in the set). frozen = the demo's streaming counter with its fixed threshold per exercise; these columns reproduce
+`results/e2_stream.json` ("smoothed, min_depth (b)"). MediaPipe 2D, 38 sets, 7 test persons. docs/prereg.md 4.11,
+4.12; full table `reps_test.md`.
+
+| | count MAE frozen | candidate G | difference [95% CI] | full-video MAE frozen | candidate G | difference [95% CI] | sets improved / worse / same |
+|---|---|---|---|---|---|---|---|
+| Mean of 6, each exercise on its demo camera (primary) | 1.95 | 1.34 | -0.61 [-1.02, -0.25] | 2.21 | 1.55 | -0.66 [-1.10, -0.28] | 6 / 0 / 32 |
+| Mean of 6, camera 17 | 2.79 | 2.23 | -0.56 [-0.90, -0.24] | 3.08 | 2.47 | -0.62 [-1.00, -0.27] | 5 / 1 / 32 |
+| Mean of 6, camera 18 | 2.61 | 2.65 | +0.04 [-0.06, +0.14] | 2.71 | 2.75 | +0.04 [-0.06, +0.14] | 2 / 3 / 33 |
+
+| Exercise on its demo camera | frozen threshold (deg) | count MAE frozen -> G | signed error | within 1 rep | sets improved / worse / same |
+|---|---|---|---|---|---|
+| Arm abduction (cam17) | 10 | 4.67 -> 1.17 | +4.67 -> +1.17 | 0.17 -> 0.83 | 5 / 0 / 1 |
+| Arm VW (cam17) | 50 | 1.17 -> 1.17 | +1.17 -> +1.17 | 0.67 -> 0.67 | 0 / 0 / 6 |
+| Push-up (cam17) | 50 | 2.00 -> 2.00 | -1.00 -> -1.00 | 0.50 -> 0.50 | 0 / 0 / 6 |
+| Leg abduction (cam17) | 15 | 3.00 -> 3.00 | -2.14 -> -2.14 | 0.43 -> 0.43 | 0 / 0 / 7 |
+| Lunge (cam18) | 25 | 0.86 -> 0.71 | +0.29 -> +0.14 | 0.86 -> 0.86 | 1 / 0 / 6 |
+| Squat (cam18) | 20 | 0.00 -> 0.00 | 0.00 -> 0.00 | 1.00 -> 1.00 | 0 / 0 / 6 |
+
+Reading: G helped on the demo cameras, and the gain is almost all arm abduction, where the frozen threshold of 10
+degrees over-counts on new persons. The frozen table already shows 2.00 for the same counter at 20 degrees, so a
+better-chosen fixed threshold would recover most of it. G cannot fix under-counts (push-up, leg abduction) and made
+arm abduction from the side camera slightly worse.

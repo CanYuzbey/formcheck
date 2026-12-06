@@ -566,3 +566,31 @@ Written after the original test results were known (E2 and E2-stream in `results
   stayed the same.
 - A JavaScript port in `demo/index.html` and a parity test would be needed before any deployment. Nothing is
   deployed; `src/formcheck/stream_reps.py` and the demo are unchanged.
+
+### 4.12 Item 5: result of the single test-person run for candidate G (2026-12-07)
+
+Exploratory; made after the original test results were known. `eval/a4_reps.py test` was run once, after commit
+2b155c7 (the specification in 4.11). Tables: `results/amendment4/reps_test.md` and `.json`. The baseline reproduced
+the frozen E2-stream numbers (asserted). 38 sets, 7 test persons. The frozen results are unchanged.
+
+- **Primary (each exercise on its demo camera, mean of 6): criterion met.** Count MAE 1.95 -> 1.34 reps per set,
+  difference -0.61 [-1.02, -0.25]. Full-video count: 2.21 -> 1.55, -0.66 [-1.10, -0.28]. 6 sets improved, 0 got
+  worse, 32 unchanged.
+- **The gain is almost all one exercise.** Arm abduction on camera 17: MAE 4.67 -> 1.17, signed error +4.67 ->
+  +1.17, within 1 rep in 0.17 -> 0.83 of sets, 5 of 6 sets improved. Lunge on camera 18: 0.86 -> 0.71 (1 set).
+  Arm VW, push-up, leg abduction and squat on their demo cameras: no change in any set.
+- **Why arm abduction.** Its frozen threshold is 10 degrees: on dev persons every grid value gave zero error and
+  ties went to the smallest. On test persons 10 degrees over-counts. The frozen E2-stream table already shows that
+  the same counter with 20 degrees (the offline counter's dev pick) has MAE 2.00 on these sets. So most of the gain
+  could also be had by a less extreme tie-break for the fixed threshold; the candidate reaches 1.17 without
+  changing the floor, but this run does not show that it beats a better-chosen fixed threshold by a reliable margin.
+- **Secondary, all 6 exercises on one camera.** Camera 17: 2.79 -> 2.23, -0.56 [-0.90, -0.24] (5 sets improved, 1
+  worse: lunge 4.43 -> 4.57). Camera 18: 2.61 -> 2.65, +0.04 [-0.06, +0.14]: arm abduction from the side got worse
+  in 3 of 6 sets (5.33 -> 6.17; it was already under-counting, signed error -1.00 -> -1.83), leg abduction improved
+  in 1 set. Camera 18 is not the demo camera for these two exercises.
+- **What it does not fix.** The under-counts: push-up (-1.00), leg abduction (-2.14) and squat on camera 17
+  (-1.50) are unchanged, as expected from the design. Arm VW boundaries (IoU 0.34) are unchanged.
+- **Caveats.** 7 persons and 6-7 sets per exercise; the interval is a percentile bootstrap over persons. The
+  configuration was picked from 16 on three dev persons. Only MediaPipe inputs were evaluated, with annotated reps
+  rebuilt from the cache (4.11). The counting window is derived from the annotations, as in E2. No JavaScript port
+  exists; nothing is deployed.
