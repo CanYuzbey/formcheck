@@ -398,3 +398,38 @@ candidate is one hand-written feature with one threshold. Test persons were not 
 - `results/amendment4/arm_de_dev.md` is an in-sample smoke test of the script on dev persons (thresholds fitted and
   scored on the same reps). It is not evidence; the dev evidence is the per-person AUROCs above.
 - The frozen results are not changed. `src/formcheck/rules.py` and the demo are not changed.
+
+### 4.8 Item 3b: result of the single test-person run for candidates D and E (2026-12-06)
+
+Exploratory; made after the original test results were known. `eval/a4_arm.py test` was run once, after commit
+26107a8 (the specification in 4.7). Full tables: `results/amendment4/arm_de_test.md` and `.json`. The frozen results
+are unchanged.
+
+- **Reps.** Only test persons 4-9 have these two exercises (6 persons). Arm abduction: 114 reps (58 incorrect), 96
+  (57) after the 3 calibration reps. Arm VW: 135 (77), 117 (76) after calibration. No score was non-finite, and the
+  frozen rule's sensitivity and specificity in the fixed arm reproduce the frozen values (arm abduction 0.53 / 0.64,
+  arm VW 0.30 / 0.59 on MediaPipe 2D camera 17).
+- **Candidate D `body_line_max`, arm abduction, MediaPipe 2D camera 17 (primary).**
+  (1) Within-person AUROC 0.60 [0.46, 0.71] (frozen rule) -> 0.72 [0.62, 0.81]; paired difference +0.12
+  [0.002, 0.26]. The criterion "95% CI above 0" is met, by a margin of 0.002.
+  (2) Baseline arm, 96 reps: frozen rule 0.53 / 0.64 (sensitivity / specificity) -> candidate with per-video
+  baseline 0.54 [0.32, 0.74] / 0.92 [0.87, 0.98]; difference in Youden J +0.30 [0.10, 0.54]. The criterion is met.
+  Fisher OR 14.3, p < 0.001 (supported); CMH OR 13.5, p < 0.001. The gain is in specificity; sensitivity is unchanged.
+  With the fixed threshold in degrees the candidate is not usable (0.91 / 0.20), as expected from the dev persons.
+- **Candidate D, other inputs (secondary).** Mocap 3D: AUROC 0.76 -> 0.85, difference +0.09 [0.02, 0.16]; baseline
+  arm 0.49 / 0.77, J difference +0.11 [-0.01, 0.24]. **Camera 18: no gain** (AUROC 0.65 -> 0.64; baseline arm J
+  difference 0.00 [-0.07, 0.07]). MediaPipe world landmarks: no gain (+0.02 and -0.01). Mocap 2D: +0.01 and +0.06,
+  CIs include 0. So the gain is specific to the front camera (17), which is the demo camera for this exercise.
+- **Candidate E `not_rushed`, arm VW: did not help.** Within-person AUROC of minus duration 0.63 [0.47, 0.79]; the CI
+  includes 0.5. Paired difference to the frozen rule on MediaPipe 2D camera 17 (0.49): +0.14 [-0.01, 0.34]; the
+  criterion is not met. With the fixed dev threshold (4.7 s): sensitivity 0.53 [0.28, 0.81], specificity 0.45
+  [0.20, 0.76], Fisher OR 0.93, p = 0.86 (not supported). Baseline arm: 0.18 / 1.00. The dev persons' tempo effect
+  (AUROC 0.82-0.85) did not carry over to the test persons. This is one result; it is the same for all 7 inputs.
+- **Note on the baseline arm and AUROC.** Each test person has one video per exercise, so a per-video baseline
+  shifts all of a person's scores by one constant and cannot change the within-person AUROC (fixed and baseline are
+  equal in every row of the secondary tables). On test persons the baseline changes only where the threshold sits.
+- **Caveats.** (a) 6 persons; the primary AUROC interval for D touches 0. (b) D was found by inspecting a
+  dev-trained regression, and it is one of two candidates run here; no correction for that. (c) D's mechanism is
+  open and its guideline wording is from a different exercise (4.7). (d) D with a baseline needs 3 correct reps at
+  the start of each session, the same requirement as candidate A. (e) Nothing is deployed; `src/formcheck/rules.py`
+  and the demo are unchanged.

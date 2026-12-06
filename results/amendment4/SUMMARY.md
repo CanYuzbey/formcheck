@@ -73,3 +73,34 @@ numbers stand: arm abduction 0.60 [0.46, 0.71] and arm VW 0.49 [0.38, 0.55] (Med
 | Arm VW | lower V, leans | little difference | elbows bent in V, elbows drop in W | 0.96, 0.77, 1.00 | 0.50 / 0.49 | 0.83 / 0.78 |
 
 Details and the candidates that failed on dev: docs/prereg.md 4.6, `arm_dev.txt`.
+
+## Item 3b: arm candidates D and E (one test-person run, 2026-12-06)
+
+Both candidates were suggested by inspecting a dev-trained regression on dev persons only (approved by the user); each
+is one hand-written feature with one threshold, and no model is deployed. Specification: docs/prereg.md 4.7
+(committed before the run); result: 4.8. Test persons 4-9 (6 persons have these exercises). The frozen numbers are in
+the "frozen" columns and are unchanged.
+
+### Candidate D, arm abduction: `body_line_max` (maximum shoulder-hip-ankle angle) vs frozen `keep_body_still` (its range)
+
+| input | within-person AUROC frozen | candidate D | D - frozen [95% CI] | sens / spec frozen (96 reps) | sens D with baseline | spec D with baseline | Youden J difference [95% CI] | Fisher p, supported |
+|---|---|---|---|---|---|---|---|---|
+| MediaPipe 2D cam17 (demo camera, primary) | 0.60 [0.46, 0.71] | 0.72 [0.62, 0.81] | +0.12 [0.002, 0.26] | 0.53 / 0.64 | 0.54 [0.32, 0.74] | 0.92 [0.87, 0.98] | +0.30 [0.10, 0.54] | <0.001, yes |
+| MediaPipe 2D cam18 | 0.65 [0.60, 0.69] | 0.64 [0.56, 0.71] | -0.01 [-0.08, 0.08] | 0.70 / 0.51 | 0.81 [0.66, 0.95] | 0.41 [0.25, 0.60] | 0.00 [-0.07, 0.07] | 0.036, yes |
+| Mocap 3D | 0.76 [0.64, 0.89] | 0.85 [0.76, 0.93] | +0.09 [0.02, 0.16] | 0.84 / 0.31 | 0.49 [0.22, 0.78] | 0.77 [0.53, 1.00] | +0.11 [-0.01, 0.24] | 0.011, yes |
+
+AUROC columns: all 114 reps (58 incorrect). Sensitivity / specificity columns: the 96 reps (57 incorrect) after the 3
+calibration reps of each video; D uses the per-video baseline of those 3 reps, the frozen rule its frozen threshold.
+With a fixed threshold in degrees D is not usable (0.91 / 0.20 on camera 17). Other inputs: no gain
+(`arm_de_test.md`).
+
+### Candidate E, arm VW: `not_rushed` (rep duration) vs frozen `full_arm_raise`
+
+| | within-person AUROC frozen (MediaPipe 2D cam17) | candidate E | E - frozen [95% CI] | sens / spec frozen | sens E | spec E | Fisher p, supported |
+|---|---|---|---|---|---|---|---|
+| 135 reps (77 incorrect) | 0.49 [0.38, 0.55] | 0.63 [0.47, 0.79] | +0.14 [-0.01, 0.34] | 0.30 / 0.59 | 0.53 [0.28, 0.81] | 0.45 [0.20, 0.76] | 0.86, no |
+
+Reading: D helped on the front camera only: the ranking gain is small and its interval touches 0, and the usable
+gain is in specificity (0.64 -> 0.92) when a per-session baseline is used. It did not help on the side camera or on
+world landmarks. E did not help: the tempo effect seen in the dev persons did not carry over. E is also not a
+joint-angle rule and uses annotated rep boundaries.
