@@ -146,6 +146,15 @@ def summary():
               f"{J['rule_score_max_abs_diff']:.1e}; rep counts equal: {J['counts_equal']}; rep frames identical: {J['rep_frames_identical']}. "
               f"Squat count: full video {J['squat_counts']['full_video']}, sample clip {J['squat_counts']['sample_clip']} "
               f"(annotated {J['sample_clip_annotated_reps']}). This checks the code, not the browser's own MediaPipe run on the downscaled clip.", '']
+        cp = os.path.join(REPO, 'demo', 'config.json')
+        if os.path.exists(cp):  # the parity run records the stream_min_depth it used; flag it when demo/config.json has moved on
+            C0 = json.load(open(cp, encoding='utf-8'))['exercises']
+            stale = {k.split('ex')[-1]: (r['stream_min_depth'], C0[k.split('ex')[-1]]['stream_min_depth']) for k, r in J['runs'].items()
+                     if k.startswith('full_video ex') and r['stream_min_depth'] != C0[k.split('ex')[-1]]['stream_min_depth']}
+            if stale:
+                L += ['Caveat: this parity result was produced with a different demo config than demo/config.json now has (stream min_depth, '
+                      'parity run -> current, per exercise: ' + ', '.join(f'ex{k} {a} -> {b}' for k, (a, b) in sorted(stale.items())) +
+                      '); it was not re-run after Amendment 3 (needs the landmark cache) and describes the previous config.', '']
     p = os.path.join(REPO, 'demo', 'config.json')
     if os.path.exists(p):
         C = json.load(open(p, encoding='utf-8'))

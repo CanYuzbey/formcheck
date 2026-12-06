@@ -221,6 +221,8 @@ Python port of the browser counter (src/formcheck/stream_reps.py), same E2 proto
 
 The functions frameSignals, countSignal, ruleScore, newState, step are extracted from demo/index.html and run under Node on the cached MediaPipe landmarks of PM_105 camera 18 (MediaPipe pixel coords) (3288 frames, side r); the Python pipeline runs on the same landmarks (tests/test_js_parity.py). Max absolute difference: per-frame signals 8.8e-10, per-rep rule scores 2.9e-10; rep counts equal: True; rep frames identical: True. Squat count: full video 21, sample clip 11 (annotated 11). This checks the code, not the browser's own MediaPipe run on the downscaled clip.
 
+Caveat: this parity result was produced with a different demo config than demo/config.json now has (stream min_depth, parity run -> current, per exercise: ex1 15 -> 10, ex3 30 -> 50, ex4 10 -> 15); it was not re-run after Amendment 3 (needs the landmark cache) and describes the previous config.
+
 ## Demo configuration (demo/config.json)
 
 Each exercise takes its threshold, validation flag and streaming-counter parameter from the lab camera that films it from the view the demo recommends (eval/export_demo_config.py, SOURCE_CAMERA). This per-exercise mapping replaced an all-camera-18 choice after the first full results were known (prereg Amendment 3). validated = lower end of the 95% CI of the MediaPipe test AUROC > 0.5 AND the pre-registered Fisher verdict "supported"; exercises that are not validated get no feedback in the demo. source verified: true = cited wording supports the rule, false = it does not, null = partly (docs/rules.md).

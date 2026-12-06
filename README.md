@@ -160,7 +160,7 @@ the demo now uses for four exercises). This change was made after looking at tes
 **Demo check.** (1) *Code:* the functions `frameSignals`, `countSignal`, `ruleScore`, `newState`, `step` are extracted
 from `demo/index.html` and run under Node on the cached MediaPipe landmarks of the sample person (camera 18); against
 the Python pipeline the per-frame signals differ by at most 8.8e-10, rule scores by 2.9e-10, and rep counts and rep
-frames are identical for all 6 exercises ([results/js_parity.json](results/js_parity.json)). (2) *Browser:* the page
+frames are identical for all 6 exercises ([results/js_parity.json](results/js_parity.json); caveat: the committed parity result was produced before Amendment 3 changed the demo config (streaming min_depth of exercises 1, 3, 4 was 15/30/10, now 10/50/15) and has not been re-run since (needs the landmark cache); it describes the previous config). (2) *Browser:* the page
 processes the sample clip frame by frame (deterministic seeking, not real-time playback) and counts 11 of 11 reps; a
 second run in the same page changed three rep scores by 0.01 (MediaPipe keeps tracking state between runs; not logged). The page
 runs MediaPipe on a downscaled copy of the clip, so its scores differ slightly from Python on the original video.
@@ -320,6 +320,24 @@ Serve locally: `python -m http.server -d demo 8000` → http://localhost:8000. H
 - Camera-placement guidance and the working-side selector in the demo are not evaluated.
 - No validation on Turkish home videos, phones, clothing or rooms other than the dataset lab.
 - Two of six rules (arm VW, lunge) do not separate correct from incorrect reps on held-out persons.
+- "Validated" in the demo is not an end-to-end result: E3 scores the rules on the annotated rep boundaries, whereas the demo
+  scores streaming windows that match the annotated reps with mean IoU about 0.47; no number here evaluates rule verdicts
+  on streaming windows except the single sample clip.
+- The arm VW rule was fitted on the development persons and does not hold on held-out ones (mocap 3D within-person AUROC
+  0.90 on persons 1-3, 0.50 on persons 4-10); arm abduction falls the same way (0.96 to 0.76).
+- Every rule score uses the raw minimum or maximum over the rep, with no smoothing and no masking of low-visibility frames,
+  so one bad landmark frame can decide a verdict (read from the code, effect not measured; future work).
+- Trunk lean is an unsigned angle to the vertical, so in 2D forward and sideways lean mix and a sway through vertical
+  folds at zero; the feedback says "do not lean sideways" for any lean the camera sees.
+- Person-bootstrap CIs with 5-7 persons can be narrower than the spread across persons (arm abduction, camera 18: CI
+  [0.60, 0.69], per-person AUROCs 0.44 to 0.74); the per-person AUROCs of the two rules the demo gives feedback for are all
+  above 0.5 (squat, camera 18: 0.62 to 1.00; leg abduction, camera 17: 0.68 to 1.00).
+- The development set is small: squat person 2 has 1 incorrect rep of 22, and the calibrated thresholds are Youden points
+  fitted on at most three people.
+- Several decisions were made after seeing test numbers (rep boundaries for IoU, streaming-counter smoothing, the late Fisher
+  test, the per-exercise source camera): the demo displays test AUROCs for rules that were switched on or off using those
+  same AUROCs, so the displayed values are optimistic, and the rules-versus-logistic-regression comparison has no interval
+  (0.686 against 0.778 on camera 17 is not a tested difference).
 - Not a medical device; it does not diagnose or prescribe.
 
 ## Attribution
