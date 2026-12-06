@@ -53,13 +53,19 @@ CAMERA_EN = {
     6: 'Camera to your side (side view), hip height, 2-3 m away, whole body in frame. '
        'The rule measures how far the knee travels in front of the ankle, which is visible from the side.',
 }
-# Source camera per exercise, chosen a priori from the recommended view (CAMERA_TR/EN above), not from the results.
-# Geometry, measured from mocap 2D projections (image shoulder width / torso length at the first rep; front view ~0.8,
-# profile ~0.15): camera 17 sees arm abduction, arm VW, leg abduction, lunge and squat from the front (0.68-0.82) or
-# half-profile, and push-up from the side (0.29); camera 18 sees those standing exercises from the side (0.13-0.21) or
-# half-profile, and push-up head-on (0.95). So: front-view exercises (1, 2, 4) -> camera 17; push-up (3, side view
-# recommended) -> camera 17; lunge (5) and squat (6) (side view recommended) -> camera 18.
+# Source camera per exercise. Amendment 3 chose it from the recommended view knowing the per-camera results (not a priori,
+# not blind). Geometry, measured from mocap 2D projections (image shoulder width / torso length at the first rep; front
+# view ~0.8, profile ~0.15; this measurement has no script or results file in the repo): camera 17 sees arm abduction,
+# arm VW, leg abduction, lunge and squat from the front (0.68-0.82) and push-up from the side (0.29); camera 18 sees the
+# standing exercises from the side (0.13-0.21) and push-up head-on (0.95). BUT this describes the first rep only (see
+# Amendment 4 correction): 35 of 64 videos contain two body orientations and 462 of 1,057 reps are labelled half-profile,
+# so a camera films the exercise from the recommended view in only about half of the reps (push-up: all of them).
+# So: front-view exercises (1, 2, 4) -> camera 17; push-up (3, side view recommended) -> camera 17;
+# lunge (5) and squat (6) (side view recommended) -> camera 18.
 SOURCE_CAMERA = {1: 17, 2: 17, 3: 17, 4: 17, 5: 18, 6: 18}
+# Reps (all 10 persons) filmed from the recommended view by the source camera / all reps of the exercise, from the `view`
+# column of results/cache/features_mp_c17.pkl (dataset label cam17_orientation; the remaining reps are half-profile).
+VIEW_REPS = {1: (88, 178), 2: (109, 208), 3: (96, 96), 4: (116, 210), 5: (88, 174), 6: (98, 191)}
 VIEW_TR = {1: 'önden', 2: 'önden', 3: 'yandan', 4: 'önden', 5: 'yandan', 6: 'yandan'}
 VIEW_EN = {1: 'from the front', 2: 'from the front', 3: 'from the side', 4: 'from the front', 5: 'from the side', 6: 'from the side'}
 # Whether the cited source's wording was checked in the audit (True / False / None = not re-checked).
@@ -104,10 +110,12 @@ def main():
             source_verified=SOURCE_VERIFIED[ex], source_note_tr=SOURCE_NOTE_TR[ex], source_note_en=SOURCE_NOTE_EN[ex],
             feedback_tr=rule['feedback_tr'], feedback_en=FEEDBACK_EN[ex], threshold=r['threshold'], threshold_kind=r['threshold_kind'],
             source_camera=cam,
-            camera_note_tr=(f'Eşik, laboratuvarın {cam} numaralı kamerasından: bu kamera egzersizi {VIEW_TR[ex]} görüyor, '
-                            'bizim önerdiğimiz yerleşim gibi.'),
-            camera_note_en=(f'Threshold from lab camera {cam}, which films this exercise {VIEW_EN[ex]}, '
-                            'like the placement we recommend.'),
+            camera_note_tr=(f'Eşik, laboratuvarın {cam} numaralı kamerasından. Bu kamera bu egzersizin {VIEW_REPS[ex][1]} tekrarının '
+                            + (f'tamamını {VIEW_TR[ex]} görüyor.' if VIEW_REPS[ex][0] == VIEW_REPS[ex][1] else
+                               f'{VIEW_REPS[ex][0]} tanesini {VIEW_TR[ex]} görüyor, kalanlar yarı profil; önerdiğimiz yerleşimle yalnızca kısmen örtüşüyor.')),
+            camera_note_en=(f'Threshold from lab camera {cam}. This camera films {"all " if VIEW_REPS[ex][0] == VIEW_REPS[ex][1] else str(VIEW_REPS[ex][0]) + " of "}'
+                            f'{VIEW_REPS[ex][1]} reps of this exercise {VIEW_EN[ex]}'
+                            + ('.' if VIEW_REPS[ex][0] == VIEW_REPS[ex][1] else '; the rest are half-profile, so it matches the placement we recommend only in part.')),
             auroc=r['rule_auc']['within_auroc'], auroc_ci=r['rule_auc']['ci'], auroc_source=f'camera {cam}, test persons 4-10',
             validated=bool(r['rule_auc']['ci'][0] > 0.5), sens=r['sens_deployed'], spec=r['spec_deployed'], direction=DIRECTION[ex], min_depth=e2[k]['min_depth_dev'],
             stream_min_depth=e2s[k]['min_depth'],
@@ -120,17 +128,20 @@ def main():
     a = cfg['exercises'][sx]['auroc']
     c17 = ', '.join(NAMES_TR[e] for e in RULES if SOURCE_CAMERA[e] == 17); c18 = ', '.join(NAMES_TR[e] for e in RULES if SOURCE_CAMERA[e] == 18)
     e17 = ', '.join(EXERCISES[e] for e in RULES if SOURCE_CAMERA[e] == 17); e18 = ', '.join(EXERCISES[e] for e in RULES if SOURCE_CAMERA[e] == 18)
-    cfg['calibration_tr'] = ('Her egzersizin eşiği, laboratuvar veri setinde (REHAB24-6) o egzersizi önerdiğimiz açıdan gören kameranın '
-                             f'görüntülerinden alındı: kamera 17 ({c17}), kamera 18 ({c18}). Eşikler dizüstü bilgisayar ya da telefon '
+    cfg['calibration_tr'] = ('Her egzersizin eşiği, laboratuvar veri setinde (REHAB24-6) o egzersizi çoğunlukla önerdiğimiz açıya yakın gören kameranın '
+                             f'görüntülerinden alındı: kamera 17 ({c17}), kamera 18 ({c18}). Bu kameralar egzersizi tekrarların yaklaşık yarısında '
+                             'önerdiğimiz açıdan, kalanında yarı profilden görüyor (itme hariç: tamamı yandan). Eşikler dizüstü bilgisayar ya da telefon '
                              'kamerasında ayarlanmadı ve sınanmadı. Kendi kameranda sonuçlar farklı olabilir.')
-    cfg['calibration_en'] = ('Each exercise\'s threshold comes from the lab-dataset (REHAB24-6) camera that films that exercise from the view we '
-                             f'recommend: camera 17 ({e17}), camera 18 ({e18}). No threshold was calibrated or tested on a laptop or phone '
+    cfg['calibration_en'] = ('Each exercise\'s threshold comes from the lab-dataset (REHAB24-6) camera that mostly films that exercise from near the view we '
+                             f'recommend: camera 17 ({e17}), camera 18 ({e18}). These cameras film the exercise from the recommended view in only about half '
+                             'of the reps and half-profile in the rest (push-up: all reps from the side). No threshold was calibrated or tested on a laptop or phone '
                              'camera. Results with your own camera may differ.')
     cfg['sample_note_tr'] = (f'Bu klip kolay bir örnek: squat kuralı, {n} egzersiz içinde test AUROC değeri en yüksek {rank}. kural '
-                             f'({a:.2f}), klip de squat eşiğinin ayarlandığı 18 numaralı kameradan. Diğer egzersizlerde ve kendi kameranda sonuçlar daha zayıf olabilir.')
+                             f'({a:.2f}), klip de squat eşiğinin ayarlandığı 18 numaralı kameradan. Klipteki 11 tekrarın hepsi yarı profilden; '
+                             'önerdiğimiz yan görünüm değil. Diğer egzersizlerde ve kendi kameranda sonuçlar daha zayıf olabilir.')
     cfg['sample_note_en'] = (f'This clip is a favourable case: the squat rule has the {rank}{"st" if rank == 1 else "nd" if rank == 2 else "rd" if rank == 3 else "th"}-highest '
                              f'test AUROC of the {n} exercises ({a:.2f}), and the clip comes from camera 18, the camera the squat threshold was calibrated on. '
-                             'Other exercises and your own camera may do worse.')
+                             'All 11 reps in the clip are half-profile, not the side view we recommend. Other exercises and your own camera may do worse.')
     cfg['sample'] = dict(src=SAMPLE['src'], exercise=SAMPLE['exercise'], reps=reps,
                          caption=f"Örnek: REHAB24-6, kişi 6 (test kişisi), squat, kamera 18; {sum(r[2] for r in reps)} doğru + "
                                  f"{sum(1 - r[2] for r in reps)} yanlış tekrar (veri etiketi). Sample: REHAB24-6 person 6 (held-out), squat, camera 18.")

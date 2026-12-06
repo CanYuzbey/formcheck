@@ -51,10 +51,12 @@ correct/incorrect label shown next to FormCheck's verdict for every repetition.
 - **No model trained for the product.** With 10 people in the only public labelled dataset with video and motion
   capture, learned classifiers pick up person-specific shortcuts; rules are explainable, and each threshold is an
   explicit number a physiotherapist could adjust for one patient (there is no editing interface yet).
-- **Demo thresholds per exercise** come from the lab camera that films the exercise from the view we recommend
+- **Demo thresholds per exercise** come from the lab camera that mostly films the exercise from near the view we recommend
   (camera 17 for arm abduction, arm VW, leg abduction and push-up; camera 18 for lunge and squat), chosen from the
-  measured camera geometry. We made this change after seeing the results (before, all thresholds came from camera 18,
-  which films the standing exercises from the side while the demo asked for a front view).
+  camera geometry measured at the first rep of each video. We made this change after seeing the results (before, all
+  thresholds came from camera 18, which films the standing exercises mostly from the side while the demo asked for a
+  front view). Correction (Amendment 4): a camera films the recommended view in only about half of the reps (462 of
+  1,057 reps are half-profile; push-up is the exception), and the sample clip is entirely half-profile.
 
 ## Evaluation
 Everything below is reproducible with one command (`python eval/run_all.py`) from public data; the protocol was
@@ -102,9 +104,12 @@ data); all 5 are ranked perfectly, so the bootstrap CI is degenerate, not a sign
 - Rules are not better than ML: logistic regression on the same 3 people wins on one camera and loses on the other,
   and wins clearly with more training people. We use rules for explainability and because their thresholds are
   explicit, adjustable numbers.
-- At the deployed thresholds sensitivity is low (squat, camera 18: sensitivity 0.46, specificity 0.87). Baselines
-  differ between people (median score of correct squat reps 0.28 to 0.49 across 9 people), so one threshold for
-  everyone misses incorrect reps.
+- At the deployed thresholds sensitivity is low (squat, camera 18: sensitivity 0.45, specificity 0.87). Two causes:
+  baselines differ between people (median score of correct squat reps 0.285 to 0.486 across 9 people), and the view
+  matters (exploratory, post hoc, no confidence intervals, 61 reps per row): squat on camera 18 in the side view has
+  sensitivity 0.80, specificity 0.76, within-person AUROC 1.00; in the half-profile reps sensitivity 0.17, specificity
+  1.00, AUROC 0.92. Leg abduction on camera 17 shows the same pattern (front view sensitivity 0.78, half-profile 0.32).
+  So one threshold for everyone and for every view misses incorrect reps.
 
 **E1 - angle accuracy, MediaPipe vs motion capture projected into the same camera (degrees).** Median error: trunk
 lean 1.4/2.3, hip 3.5/3.5, knee 3.9/5.5, shoulder 7.0/7.0, elbow 6.5/8.2 (camera 17/18); overall median 4.8, MAE 8.4,
@@ -122,8 +127,9 @@ development people: 2.61 [2.71] on camera 18, 2.79 [3.08] on camera 17 (explorat
 **Demo check.** The demo's JavaScript, extracted from the page and run under Node on the same landmarks as the
 Python pipeline, matches it to 8.8e-10 (signals) and 2.9e-10 (rule scores) with identical rep counts. In the browser
 the sample clip is processed frame by frame and all 11 reps are counted (a second run changed three scores by 0.01).
-At the fixed squat threshold (0.559) it flags none of the 6 incorrect reps (scores about 0.29-0.54), even though the
-incorrect reps score higher than the correct ones. We left this visible. The clip is a favourable case (third-highest
+At the fixed squat threshold (0.559) it flags none of the 6 incorrect reps (Python scores on the original video
+0.29-0.54), even though within the clip the incorrect reps score higher than the correct ones. All 11 clip reps are
+half-profile, not the side view the page asks for. We left this visible. The clip is a favourable case (third-highest
 of the six AUROC values the demo uses, 0.80, and the same camera as the squat calibration), which is not the same as
 flagging errors. After the per-exercise camera change the clip was re-run in the browser: again 11 of 11 reps.
 

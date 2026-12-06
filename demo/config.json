@@ -22,8 +22,8 @@
    "threshold": 5.242,
    "threshold_kind": "calibrated",
    "source_camera": 17,
-   "camera_note_tr": "Eşik, laboratuvarın 17 numaralı kamerasından: bu kamera egzersizi önden görüyor, bizim önerdiğimiz yerleşim gibi.",
-   "camera_note_en": "Threshold from lab camera 17, which films this exercise from the front, like the placement we recommend.",
+   "camera_note_tr": "Eşik, laboratuvarın 17 numaralı kamerasından. Bu kamera bu egzersizin 178 tekrarının 88 tanesini önden görüyor, kalanlar yarı profil; önerdiğimiz yerleşimle yalnızca kısmen örtüşüyor.",
+   "camera_note_en": "Threshold from lab camera 17. This camera films 88 of 178 reps of this exercise from the front; the rest are half-profile, so it matches the placement we recommend only in part.",
    "auroc": 0.599,
    "auroc_ci": [
     0.46,
@@ -61,8 +61,8 @@
    "threshold": -0.901,
    "threshold_kind": "calibrated",
    "source_camera": 17,
-   "camera_note_tr": "Eşik, laboratuvarın 17 numaralı kamerasından: bu kamera egzersizi önden görüyor, bizim önerdiğimiz yerleşim gibi.",
-   "camera_note_en": "Threshold from lab camera 17, which films this exercise from the front, like the placement we recommend.",
+   "camera_note_tr": "Eşik, laboratuvarın 17 numaralı kamerasından. Bu kamera bu egzersizin 208 tekrarının 109 tanesini önden görüyor, kalanlar yarı profil; önerdiğimiz yerleşimle yalnızca kısmen örtüşüyor.",
+   "camera_note_en": "Threshold from lab camera 17. This camera films 109 of 208 reps of this exercise from the front; the rest are half-profile, so it matches the placement we recommend only in part.",
    "auroc": 0.486,
    "auroc_ci": [
     0.378,
@@ -101,8 +101,8 @@
    "threshold": 0.0,
    "threshold_kind": "literature",
    "source_camera": 17,
-   "camera_note_tr": "Eşik, laboratuvarın 17 numaralı kamerasından: bu kamera egzersizi yandan görüyor, bizim önerdiğimiz yerleşim gibi.",
-   "camera_note_en": "Threshold from lab camera 17, which films this exercise from the side, like the placement we recommend.",
+   "camera_note_tr": "Eşik, laboratuvarın 17 numaralı kamerasından. Bu kamera bu egzersizin 96 tekrarının tamamını yandan görüyor.",
+   "camera_note_en": "Threshold from lab camera 17. This camera films all 96 reps of this exercise from the side.",
    "auroc": 1.0,
    "auroc_ci": [
     1.0,
@@ -143,8 +143,8 @@
    "threshold": 13.98,
    "threshold_kind": "calibrated",
    "source_camera": 17,
-   "camera_note_tr": "Eşik, laboratuvarın 17 numaralı kamerasından: bu kamera egzersizi önden görüyor, bizim önerdiğimiz yerleşim gibi.",
-   "camera_note_en": "Threshold from lab camera 17, which films this exercise from the front, like the placement we recommend.",
+   "camera_note_tr": "Eşik, laboratuvarın 17 numaralı kamerasından. Bu kamera bu egzersizin 210 tekrarının 116 tanesini önden görüyor, kalanlar yarı profil; önerdiğimiz yerleşimle yalnızca kısmen örtüşüyor.",
+   "camera_note_en": "Threshold from lab camera 17. This camera films 116 of 210 reps of this exercise from the front; the rest are half-profile, so it matches the placement we recommend only in part.",
    "auroc": 0.84,
    "auroc_ci": [
     0.741,
@@ -183,8 +183,8 @@
    "threshold": 0.0,
    "threshold_kind": "literature",
    "source_camera": 18,
-   "camera_note_tr": "Eşik, laboratuvarın 18 numaralı kamerasından: bu kamera egzersizi yandan görüyor, bizim önerdiğimiz yerleşim gibi.",
-   "camera_note_en": "Threshold from lab camera 18, which films this exercise from the side, like the placement we recommend.",
+   "camera_note_tr": "Eşik, laboratuvarın 18 numaralı kamerasından. Bu kamera bu egzersizin 174 tekrarının 88 tanesini yandan görüyor, kalanlar yarı profil; önerdiğimiz yerleşimle yalnızca kısmen örtüşüyor.",
+   "camera_note_en": "Threshold from lab camera 18. This camera films 88 of 174 reps of this exercise from the side; the rest are half-profile, so it matches the placement we recommend only in part.",
    "auroc": 0.419,
    "auroc_ci": [
     0.232,
@@ -225,8 +225,8 @@
    "threshold": 0.559,
    "threshold_kind": "calibrated",
    "source_camera": 18,
-   "camera_note_tr": "Eşik, laboratuvarın 18 numaralı kamerasından: bu kamera egzersizi yandan görüyor, bizim önerdiğimiz yerleşim gibi.",
-   "camera_note_en": "Threshold from lab camera 18, which films this exercise from the side, like the placement we recommend.",
+   "camera_note_tr": "Eşik, laboratuvarın 18 numaralı kamerasından. Bu kamera bu egzersizin 191 tekrarının 98 tanesini yandan görüyor, kalanlar yarı profil; önerdiğimiz yerleşimle yalnızca kısmen örtüşüyor.",
+   "camera_note_en": "Threshold from lab camera 18. This camera films 98 of 191 reps of this exercise from the side; the rest are half-profile, so it matches the placement we recommend only in part.",
    "auroc": 0.8,
    "auroc_ci": [
     0.693,
@@ -253,10 +253,10 @@
    ]
   }
  },
- "calibration_tr": "Her egzersizin eşiği, laboratuvar veri setinde (REHAB24-6) o egzersizi önerdiğimiz açıdan gören kameranın görüntülerinden alındı: kamera 17 (Kol yana açma, Kol V-W, Şınav, Bacak yana açma), kamera 18 (Hamle (lunge), Squat (çömelme)). Eşikler dizüstü bilgisayar ya da telefon kamerasında ayarlanmadı ve sınanmadı. Kendi kameranda sonuçlar farklı olabilir.",
- "calibration_en": "Each exercise's threshold comes from the lab-dataset (REHAB24-6) camera that films that exercise from the view we recommend: camera 17 (arm abduction, arm VW, push-up, leg abduction), camera 18 (lunge, squat). No threshold was calibrated or tested on a laptop or phone camera. Results with your own camera may differ.",
- "sample_note_tr": "Bu klip kolay bir örnek: squat kuralı, 6 egzersiz içinde test AUROC değeri en yüksek 3. kural (0.80), klip de squat eşiğinin ayarlandığı 18 numaralı kameradan. Diğer egzersizlerde ve kendi kameranda sonuçlar daha zayıf olabilir.",
- "sample_note_en": "This clip is a favourable case: the squat rule has the 3rd-highest test AUROC of the 6 exercises (0.80), and the clip comes from camera 18, the camera the squat threshold was calibrated on. Other exercises and your own camera may do worse.",
+ "calibration_tr": "Her egzersizin eşiği, laboratuvar veri setinde (REHAB24-6) o egzersizi çoğunlukla önerdiğimiz açıya yakın gören kameranın görüntülerinden alındı: kamera 17 (Kol yana açma, Kol V-W, Şınav, Bacak yana açma), kamera 18 (Hamle (lunge), Squat (çömelme)). Bu kameralar egzersizi tekrarların yaklaşık yarısında önerdiğimiz açıdan, kalanında yarı profilden görüyor (itme hariç: tamamı yandan). Eşikler dizüstü bilgisayar ya da telefon kamerasında ayarlanmadı ve sınanmadı. Kendi kameranda sonuçlar farklı olabilir.",
+ "calibration_en": "Each exercise's threshold comes from the lab-dataset (REHAB24-6) camera that mostly films that exercise from near the view we recommend: camera 17 (arm abduction, arm VW, push-up, leg abduction), camera 18 (lunge, squat). These cameras film the exercise from the recommended view in only about half of the reps and half-profile in the rest (push-up: all reps from the side). No threshold was calibrated or tested on a laptop or phone camera. Results with your own camera may differ.",
+ "sample_note_tr": "Bu klip kolay bir örnek: squat kuralı, 6 egzersiz içinde test AUROC değeri en yüksek 3. kural (0.80), klip de squat eşiğinin ayarlandığı 18 numaralı kameradan. Klipteki 11 tekrarın hepsi yarı profilden; önerdiğimiz yan görünüm değil. Diğer egzersizlerde ve kendi kameranda sonuçlar daha zayıf olabilir.",
+ "sample_note_en": "This clip is a favourable case: the squat rule has the 3rd-highest test AUROC of the 6 exercises (0.80), and the clip comes from camera 18, the camera the squat threshold was calibrated on. All 11 reps in the clip are half-profile, not the side view we recommend. Other exercises and your own camera may do worse.",
  "sample": {
   "src": "assets/squat_PM105_c18.mp4",
   "exercise": 6,

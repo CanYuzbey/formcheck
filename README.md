@@ -21,7 +21,7 @@ Built for *AI for Medicine: A Global Student Hackathon on the Future of Care* (D
 Data: REHAB24-6 (10 healthy adults, 6 exercises, 2 cameras + motion capture, 1,057 usable reps labelled
 correct/incorrect). Rules were designed on persons 1–3 and frozen; all numbers below are on held-out persons 4–10
 (E1 uses all persons because it fits nothing). Full tables: [results/SUMMARY.md](results/SUMMARY.md). Analyses added
-after the first full run are listed in Amendments 2 and 3 of [docs/prereg.md](docs/prereg.md) and marked here.
+after the first full run are listed in Amendments 2, 3 and 4 of [docs/prereg.md](docs/prereg.md) and marked here.
 
 **E3: does the rule tell correct from incorrect reps?** Within-person AUROC (primary, pre-registered), 95% person-bootstrap CI.
 
@@ -61,10 +61,14 @@ What this shows:
   the wrong way (incorrect reps violate it *less* often). With 7 test persons the bootstrap CIs may be too narrow, so
   "validated" here means "separated reps on these 7 people", not more.
 - **What the demo uses (changed after the results, Amendment 3):** each exercise takes its threshold from the lab
-  camera that films it from the recommended view: camera 17 (front) for arm abduction, arm VW and leg abduction,
-  camera 17 (side) for push-up, camera 18 (side) for lunge and squat. So the demo gives feedback for push-up, leg
+  camera that mostly films it from near the recommended view: camera 17 (front) for arm abduction, arm VW and leg
+  abduction, camera 17 (side) for push-up, camera 18 (side) for lunge and squat. So the demo gives feedback for push-up, leg
   abduction and squat, and none for arm abduction (camera 17 not validated), arm VW and lunge. Before, every
-  threshold came from camera 18, which sees the standing exercises from the side while the demo asked for a front view.
+  threshold came from camera 18, which sees the standing exercises mostly from the side while the demo asked for a front view.
+  **Correction (2026-12-06, [Amendment 4](docs/prereg.md)):** "films it from the recommended view" holds for only about half
+  of the reps. 35 of the 64 videos contain two body orientations and 462 of the 1,057 reps are labelled half-profile
+  (push-up is the exception: all 96 reps are profile). The camera view was measured at the first rep of each video only.
+  The per-view table below shows that this matters.
 - The pre-registered Fisher verdict agrees for squat and leg abduction, but not everywhere: push-up on camera 17 has
   within-person AUROC 1.00 yet pooled Fisher is not significant at the fixed literature threshold: within each person
   incorrect reps score higher, but the fixed threshold also flags 48% of correct reps (stratified by person, CMH p = 3.3e-05). Pooled and stratified tests can disagree in either
@@ -78,9 +82,29 @@ What this shows:
   and worse on camera 18 (0.658 vs 0.689). With more labelled people (LOSO) ML is clearly better. We keep rules for
   explainability and because each threshold is one explicit number a physiotherapist could adjust (there is no editing
   interface yet), not because they score higher.
-- **Fixed thresholds miss many incorrect reps.** At the deployed thresholds, squat on camera 18 has sensitivity 0.46,
-  specificity 0.87. People differ in their baseline score (squat, camera 18: median score of correct reps ranges from
-  0.28 to 0.49 across the 9 persons with squat data), so one threshold for everybody fits some people much better than others.
+- **Fixed thresholds miss many incorrect reps.** At the deployed thresholds, squat on camera 18 has sensitivity 0.45
+  (20/44), specificity 0.87. Two causes are both present: (a) people differ in their baseline score (squat, camera 18:
+  median score of correct reps ranges from 0.285 to 0.486 across the 9 persons with squat data, 0.285 to 0.427 across the
+  test persons), and (b) the view: the same person scores lower in the half-profile block than in the side-view block
+  (correct reps only, all 9 persons including dev persons 1-3: lower in 8 of 9, by 0.03 to 0.21, and higher by 0.05 in person 8). Within the side view alone the
+  median score of correct reps still ranges from 0.31 to 0.54 across the 9 persons. So one threshold for everybody
+  fits some people, and some views, much better than others.
+- **Per-view split (Amendment 4: exploratory, post hoc, no confidence intervals; 61 reps and 6 test persons per row).**
+  Test persons 4-10, deployed thresholds. "Side view" = reps the dataset labels `front` on camera 17 (camera 18 sees
+  them from the side); "half-profile" = reps labelled half-profile.
+
+  | Rule, camera | Reps | n (incorrect / correct) | Within-person AUROC | Sensitivity | Specificity | Median score, correct / incorrect |
+  |---|---|---|---|---|---|---|
+  | Squat, camera 18, side view | 61 | 20 / 41 | 1.00 | 0.80 (16/20) | 0.76 (31/41) | 0.43 / 0.63 |
+  | Squat, camera 18, half-profile | 61 | 24 / 37 | 0.92 | 0.17 (4/24) | 1.00 (37/37) | 0.32 / 0.44 |
+  | Squat, camera 18, both (reported) | 122 | 44 / 78 | 0.80 | 0.45 (20/44) | 0.87 (68/78) | 0.36 / 0.55 |
+  | Leg abduction, camera 17, front view | 69 | 27 / 42 | 0.88 | 0.78 (21/27) | 0.86 (36/42) | 8.5 / 16.9 deg |
+  | Leg abduction, camera 17, half-profile | 63 | 22 / 41 | 0.95 | 0.32 (7/22) | 0.95 (39/41) | 3.5 / 8.7 deg |
+  | Leg abduction, camera 17, both (reported) | 132 | 49 / 83 | 0.84 | 0.57 (28/49) | 0.90 (75/83) | 5.2 / 14.7 deg |
+
+  Within a view the rule separates correct from incorrect reps well; across views the same threshold does not fit.
+  Reproduce: `python eval/e3_per_view.py` (needs pandas >= 3 to read the cached tables) -> [results/e3_per_view.md](results/e3_per_view.md).
+  The squat clip in the demo is entirely half-profile, which is why it flags nothing.
 
 **E1: angle accuracy of MediaPipe vs motion capture projected into the same camera** (all frames inside reps; degrees).
 
@@ -122,9 +146,11 @@ frames are identical for all 6 exercises ([results/js_parity.json](results/js_pa
 processes the sample clip frame by frame (deterministic seeking, not real-time playback) and counts 11 of 11 reps; a
 second run in the same page changed three rep scores by 0.01 (MediaPipe keeps tracking state between runs). The page
 runs MediaPipe on a downscaled copy of the clip, so its scores differ slightly from Python on the original video.
-(3) *What it shows:* at the fixed squat threshold 0.559 no rep of the clip is flagged (scores about 0.29–0.54),
-although the incorrect reps score higher than the correct ones (Python on the original video: 5 of the 6 incorrect
-reps above every correct rep). This is the sensitivity problem above, shown as it is rather than tuned away. The page
+(3) *What it shows:* at the fixed squat threshold 0.559 no rep of the clip is flagged (Python scores on the original
+video 0.29–0.54), although the incorrect reps score higher than the correct ones (within the clip: 5 of the 6 incorrect
+reps above every correct rep; across the whole video the first five correct reps, filmed from the side, score 0.39–0.43
+and are above four of those six incorrect reps). All 11 clip reps are half-profile, not the side view the page asks the
+user to film. This is the sensitivity problem above, shown as it is rather than tuned away. The page
 calls the clip a "favourable case" because the squat rule has the third-highest test AUROC (0.80) of the six values
 the demo uses and the clip comes from camera 18, the camera the squat threshold was calibrated on, not because the
 errors get flagged. After the per-exercise camera change (Amendment 3) the sample clip was re-run in the browser: again 11 of 11
@@ -235,8 +261,9 @@ your camera, draws the skeleton, counts reps and gives the rule feedback, next t
 Thresholds come from `demo/config.json`, produced by `eval/export_demo_config.py` from the results.
 
 - **Per-exercise source camera:** each exercise's threshold, validation flag and counter parameter come from the lab
-  camera that films it from the recommended view (camera 17: arm abduction, arm VW, leg abduction, push-up; camera 18:
-  lunge, squat), decided from measured camera geometry but after the results were known (Amendment 3). Feedback is
+  camera that mostly films it from near the recommended view (camera 17: arm abduction, arm VW, leg abduction, push-up; camera 18:
+  lunge, squat), decided from measured camera geometry (taken at the first rep of each video) but after the results were
+  known (Amendment 3). That camera films the recommended view in only about half of the reps (Amendment 4). Feedback is
   given for push-up, leg abduction and squat; arm abduction, arm VW and lunge show "rule not validated, no feedback".
 - **Rule panel:** shows the rule, its source with a "source verified" or "unverified source" badge (arm abduction, arm
   VW), the source camera, the threshold, test AUROC with CI, and sensitivity/specificity at that threshold. (right/left) can be chosen for arm abduction, leg abduction and lunge; default right, as in the dataset.

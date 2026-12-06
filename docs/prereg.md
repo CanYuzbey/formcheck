@@ -121,3 +121,38 @@ the calibration procedure and every E1-E3 number are unchanged.
 - **Reproducibility.** The MediaPipe landmarks of all 130 videos are published as a GitHub release asset
   (`landmarks-v1`, `mp_full_landmarks.zip`, SHA-256 `496f624f9d0305ec5765fb8c2aea7feb53027d19d33cefe501c4e85426f3e9d5`,
   derived from REHAB24-6, CC BY-NC 4.0), so E1-E3 can be re-run without the videos and without running MediaPipe.
+
+### Correction to Amendment 3 (2026-12-06, added after a third audit; Amendment 3 above is left as written)
+Amendment 3 says camera 17 "sees the standing exercises from the front" and camera 18 "from the side", and the demo text,
+README and Devpost text repeated that the source camera films each exercise from the recommended view. This is true for
+only about half of the reps. The ratios were measured at the first rep of each video; 35 of the 64 videos contain two body
+orientations, and 462 of the 1,057 reps are labelled half-profile in the dataset (`cam17_orientation`; the dataset page
+says camera 18 is orthogonal to camera 17 and that half-profile is half-profile on both). Push-up is the exception (all 96
+reps are profile). The geometry ratios quoted in Amendment 3 (0.68-0.82, 0.13-0.21, 0.29, 0.95) have no script or results
+file in this repository. The sample clip (PM_105, squat, camera 18) consists of 11 reps that are all half-profile, not the
+side view the demo asks users to film. The comment in `eval/export_demo_config.py` and the user-facing texts were corrected.
+The choice of source camera itself is unchanged and, as Amendment 3 says, was made knowing the results.
+
+### Amendment 4 (2026-12-06, exploratory and post hoc: made after all test-person results were seen)
+Numbering note: the `demo-live` and `accuracy-exploration` work may add its own amendment; renumber when merging.
+- **E3 split by view (`eval/e3_per_view.py`, `results/e3_per_view.md`).** Squat on MediaPipe camera 18 and leg abduction
+  on camera 17 (the two standing-exercise rules the demo gives feedback for), test
+  persons 4-10, deployed thresholds, split by the dataset's orientation label. No confidence intervals are claimed
+  (61-69 reps per row, 6 persons per row); no primary number is replaced.
+
+  | Rule, camera | View | Reps | Within-person AUROC | Sensitivity | Specificity |
+  |---|---|---|---|---|---|
+  | Squat, 18 | side view | 61 | 1.00 | 0.80 (16/20) | 0.76 (31/41) |
+  | Squat, 18 | half-profile | 61 | 0.92 | 0.17 (4/24) | 1.00 (37/37) |
+  | Squat, 18 | both (reported) | 122 | 0.80 | 0.45 (20/44) | 0.87 (68/78) |
+  | Leg abduction, 17 | front view | 69 | 0.88 | 0.78 (21/27) | 0.86 (36/42) |
+  | Leg abduction, 17 | half-profile | 63 | 0.95 | 0.32 (7/22) | 0.95 (39/41) |
+  | Leg abduction, 17 | both (reported) | 132 | 0.84 | 0.57 (28/49) | 0.90 (75/83) |
+- **Reading.** The low sensitivity at a fixed threshold has two causes, not one. People differ in baseline (squat, camera 18:
+  median score of correct reps 0.285-0.486 across the 9 persons, 0.31-0.54 within the side view alone), and the view shifts
+  scores (the median score of correct reps is lower in the half-profile block than in the side-view block in 8 of 9 persons,
+  by 0.03-0.21; higher by 0.05 in person 8; all 9 persons including development persons 1-3).
+- **Within-person AUROC is high inside each view** (0.88-1.00): the rule ranks reps well when the view is held fixed;
+  the fixed threshold does not transfer between views.
+- **Clip.** "5 of the 6 incorrect reps above every correct rep" holds inside the 11-rep demo clip only. The video's first five
+  correct reps (side block, scores 0.39-0.43) score above four of those six incorrect reps (0.29, 0.36, 0.37, 0.37).
