@@ -72,7 +72,7 @@ def main(path, label):
     for k in ('ml_lr_loso', 'ml_gbm_loso', 'ml_lr_devtrained', 'ml_gbm_devtrained'):
         out[f'mean_{k}_within_auroc'] = round(float(np.mean([v[k]['within_auroc'] for kk, v in out.items() if kk.startswith('Ex')])), 3)
     os.makedirs('results', exist_ok=True)
-    with open(f'results/e3_{label}.json', 'w') as fh:
+    with open(f'results/e3_{label}.json', 'w', encoding='utf-8') as fh:
         json.dump(out, fh, indent=1, ensure_ascii=False)
     print(json.dumps(out, indent=1, ensure_ascii=False))
 

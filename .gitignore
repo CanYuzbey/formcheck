@@ -6,3 +6,5 @@ __pycache__/
 *.pyc
 results/raw/
 *.egg-info/
+results/cache/mp_full/
+results/cache/log_*

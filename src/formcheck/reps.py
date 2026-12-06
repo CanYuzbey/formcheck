@@ -24,15 +24,15 @@ def segment_reps(signal, fps=30, direction='min', min_depth=20.0, min_period_s=1
         x = savgol_filter(x, win, 2)
     y = -x if direction == 'min' else x
     peaks, _ = find_peaks(y, prominence=min_depth, distance=int(fps * min_period_s))
-    reps = []
-    for p in peaks:
-        # walk outwards to where the signal returns near the local baseline
-        left = y[:p]
-        right = y[p:]
-        thr = y[p] - min_depth * 0.5  # half-depth crossing
-        l = np.flatnonzero(left < thr)
-        r = np.flatnonzero(right < thr)
-        start = int(l[-1]) if len(l) else 0
-        end = int(p + r[0]) if len(r) else len(y) - 1
-        reps.append((start, int(p), end))
-    return reps
+    if len(peaks) == 0:
+        return []
+    # A rep runs from the rest position before its peak to the rest position after it. Between two peaks the rest
+    # position is the lowest point of y (furthest from the peak); before the first / after the last peak we search
+    # back / forward by one typical rep period (or 3 s if there is a single rep).
+    span = int(np.median(np.diff(peaks))) if len(peaks) > 1 else int(3 * fps)
+    bounds = [int(np.argmin(y[max(0, peaks[0] - span):peaks[0] + 1])) + max(0, peaks[0] - span)]
+    for a, b in zip(peaks[:-1], peaks[1:]):
+        bounds.append(int(a + np.argmin(y[a:b + 1])))
+    last = peaks[-1]
+    bounds.append(int(last + np.argmin(y[last:min(len(y), last + span + 1)])))
+    return [(bounds[i], int(p), bounds[i + 1]) for i, p in enumerate(peaks)]
