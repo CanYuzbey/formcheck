@@ -291,3 +291,39 @@ Full table: `results/amendment4/lunge_c_test.md`. Nothing was changed after seei
 - **Correction to 4.4 (text left as written).** On the 3D world landmarks, S2 agrees with mocap better than S3 only
   on camera 17 (0.90 vs 0.78); on camera 18 S3 is slightly better (0.84 vs 0.82). The sentence in 4.4 says S2 is
   better on both. The specification and the run are not affected.
+
+#### 4.6 Item 3, arm abduction and arm VW: dev analysis only, no test-person run (2026-12-06)
+Written after 4.5. No candidate from this analysis was run on test persons. Script `eval/a4_arm_dev.py`, output
+`results/amendment4/arm_dev.txt` (dev persons 1-3 only).
+- **Documentation.** Arm abduction: "sideway raising of the straightened right arm". Arm VW: "fluent transition of
+  arms between V (arms straight up) and W (elbows down, hands up)". The simulated mistakes differed per subject and
+  are not listed (4.2, 4.3).
+- **What the dev persons did wrong, mocap 3D (median correct -> incorrect).** Arm abduction: person 1 raises the arm
+  less (peak shoulder angle 131 -> 121 deg); person 2 bends the elbow (155 -> 136 deg) and moves the other arm;
+  person 3 leans the trunk (lean range 1.9 -> 6.3 deg). Arm VW: person 1 stops the V lower (peak shoulder angle
+  140 -> 130 deg) and leans; person 2 differs little (in the front video almost nothing separates the classes; in the
+  other the hands drop lower in the W); person 3 keeps the elbows bent in the V (170 -> 149 deg), drops the elbows
+  in the W and is asymmetric. So even three people show three different errors per exercise.
+- **Does the frozen feature measure it?** On dev mocap 3D the frozen scores separate each person (arm abduction body
+  sway: 0.91, 0.98, 1.00; arm VW peak wrist height: 0.96, 0.77, 1.00), but these numbers are in-sample: the features
+  were chosen on these three people. Body sway is a side effect that all three share, not the error each one
+  simulated. On MediaPipe 2D camera 17 body sway drops to 0.57-0.59 per dev person: the difference between correct
+  and incorrect reps is 2-5 deg, the size of MediaPipe's angle error.
+- **Candidates tried on dev, none good enough to test.** (1) An OR of guideline criteria (arm abduction: body sway,
+  elbow bend, trunk lean, other arm moving; arm VW: low V, hands dropping in the W, elbows bent in the V, elbow
+  asymmetry, trunk lean), thresholds from two dev persons, applied to the third: specificity fell to 0.00-0.57 on
+  mocap 3D and to 0.00-0.50 on MediaPipe 2D camera 17, and within-person AUROC was not better than the frozen rule on
+  mocap. (2) For arm abduction, 13 smoothed or robust statistics from the MediaPipe landmarks (body-line range, signed
+  trunk lean, shoulder-line tilt, shoulder elevation, peak abduction, elbow bend, other-arm movement). The best on
+  camera 17 was shoulder-tilt range (within-person 0.74, one person-view group at 0.44, 0.40 on camera 18), then
+  trunk-lean range (0.68). Picking the best of 13 on 64 reps is not evidence, there is no mocap reference to check
+  against as there was for the lunge, and the trunk-lean cue is weak even on dev mocap (0.67, 0.69, 1.00). In the side
+  view the largest-movement heuristic picked the left arm in 15 of 64 reps although the exercise is right-arm.
+- **What the published baselines say.** The dev-trained logistic regression in the frozen results reaches, on test
+  persons, 0.96 (mocap 3D) and 0.84 [0.79, 0.89] (MediaPipe 2D camera 17) for arm abduction where the rules reach 0.76
+  and 0.60, and 0.83 and 0.78 [0.69, 0.86] for arm VW where the rules reach 0.50 and 0.49. So the dev persons do
+  contain information that separates the test persons' incorrect reps, in the cached features and also on MediaPipe.
+  A single feature or an OR of a few thresholds did not find it. The regression's coefficients were not inspected:
+  using a trained model to design rules is a team decision (ML is allowed only as an evaluation baseline).
+- **Conclusion.** No rule change is proposed for arm abduction or arm VW, and the test persons were not touched for
+  item 3.

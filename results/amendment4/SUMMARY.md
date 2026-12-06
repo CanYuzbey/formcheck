@@ -61,3 +61,15 @@ on dev persons after candidate B's test result was known; one test-person run. S
 Reading: from the side view the lunge rule works on MediaPipe (0.42 -> 0.92 on the demo camera). From the front view
 it does not improve on candidate B. Exploratory: the test persons had been used once before for this rule idea, the
 threshold rests on one dev person, and the rule is not deployed.
+
+## Item 3: arm abduction and arm VW (dev analysis only, no test-person run)
+
+No candidate was good enough on dev persons to justify a test run, so there is no before/after table. The frozen
+numbers stand: arm abduction 0.60 [0.46, 0.71] and arm VW 0.49 [0.38, 0.55] (MediaPipe 2D camera 17).
+
+| Exercise | error of dev person 1 | dev person 2 | dev person 3 | frozen rule on dev mocap 3D (in-sample, per person) | frozen rule on test, mocap 3D / MediaPipe 2D cam17 | dev-trained LR baseline on test (published), mocap 3D / MediaPipe 2D cam17 |
+|---|---|---|---|---|---|---|
+| Arm abduction | raises the arm less | bends the elbow, moves the other arm | leans the trunk | 0.91, 0.98, 1.00 | 0.76 / 0.60 | 0.96 / 0.84 |
+| Arm VW | lower V, leans | little difference | elbows bent in V, elbows drop in W | 0.96, 0.77, 1.00 | 0.50 / 0.49 | 0.83 / 0.78 |
+
+Details and the candidates that failed on dev: docs/prereg.md 4.6, `arm_dev.txt`.
