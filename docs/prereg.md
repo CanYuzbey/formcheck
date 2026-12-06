@@ -433,3 +433,23 @@ are unchanged.
   open and its guideline wording is from a different exercise (4.7). (d) D with a baseline needs 3 correct reps at
   the start of each session, the same requirement as candidate A. (e) Nothing is deployed; `src/formcheck/rules.py`
   and the demo are unchanged.
+
+**Additions to 4.8 after the run (2026-12-06; the text of 4.7 and the results above are unchanged, no further
+test-person run).**
+- *Overlap with candidate A.* The per-video baseline had already been run once on these same arm-abduction test
+  reps with the frozen rule (candidate A, 4.3), and that result was known when the baseline arm was made D's primary
+  arm for sensitivity and specificity in 4.7. The test persons have therefore been used twice for the baseline idea
+  on this exercise.
+- *Feature and baseline separated (post hoc, read from `calib_test.json`, same 96 reps, MediaPipe 2D camera 17).*
+  Frozen rule, fixed threshold: 0.53 / 0.64 (J 0.17). Frozen rule with baseline (candidate A): 0.54 / 0.59 (J 0.13).
+  Candidate D with baseline: 0.54 / 0.92 (J 0.47). So the baseline alone did not help the frozen rule here; the
+  gain comes from the new feature used together with the baseline. No CI was computed for this three-way comparison.
+- *Rep counts.* 114 and 135 reps equal `n_test` in the frozen `results/e3_fisher.json`, where the count of
+  non-finite scores is 0 for both exercises on all inputs; this is the basis for "no score was non-finite".
+- *Dev mechanism check.* The Spearman values and per-person AUROCs quoted in 4.7 came from a script that was not in
+  the repository at the time of the specification. It is now `eval/a4_arm_mech_dev.py` (dev persons only), output
+  in `results/amendment4/arm_mech_dev.txt`.
+- *Two more caveats for D.* (f) A percentile bootstrap over 6 persons tends to give intervals that are too narrow;
+  a lower bound of 0.002 meets the criterion as written but is not robust. (g) The baseline threshold is 0.52
+  degrees above the person's own first 3 reps, on an effect of 1-3 degrees in MediaPipe 2D; that is fragile to
+  camera placement and landmark noise.

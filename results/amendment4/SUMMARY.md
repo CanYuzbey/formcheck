@@ -72,7 +72,7 @@ numbers stand: arm abduction 0.60 [0.46, 0.71] and arm VW 0.49 [0.38, 0.55] (Med
 | Arm abduction | raises the arm less | bends the elbow, moves the other arm | leans the trunk | 0.91, 0.98, 1.00 | 0.76 / 0.60 | 0.96 / 0.84 |
 | Arm VW | lower V, leans | little difference | elbows bent in V, elbows drop in W | 0.96, 0.77, 1.00 | 0.50 / 0.49 | 0.83 / 0.78 |
 
-Details and the candidates that failed on dev: docs/prereg.md 4.6, `arm_dev.txt`.
+Details and the candidates that failed on dev: docs/prereg.md 4.6, `arm_dev.txt`. Later, two candidates from a regression inspection were run once on test persons: see Item 3b below.
 
 ## Item 3b: arm candidates D and E (one test-person run, 2026-12-06)
 
@@ -91,7 +91,7 @@ the "frozen" columns and are unchanged.
 
 AUROC columns: all 114 reps (58 incorrect). Sensitivity / specificity columns: the 96 reps (57 incorrect) after the 3
 calibration reps of each video; D uses the per-video baseline of those 3 reps, the frozen rule its frozen threshold.
-With a fixed threshold in degrees D is not usable (0.91 / 0.20 on camera 17). Other inputs: no gain
+With a fixed threshold in degrees D is not usable (0.91 / 0.20 on camera 17). Post hoc, same 96 reps, camera 17: the frozen rule with the same baseline (candidate A) gives 0.54 / 0.59, so the baseline alone does not explain the gain. The baseline had already been run once on these reps (candidate A). With 6 persons the interval that touches 0 is not robust. Other inputs: no gain
 (`arm_de_test.md`).
 
 ### Candidate E, arm VW: `not_rushed` (rep duration) vs frozen `full_arm_raise`
