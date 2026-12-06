@@ -1,9 +1,10 @@
 """Write demo/config.json from the evaluation results, so the demo uses the measured thresholds, not hand-typed ones.
-Per exercise: frozen rule + its deployed threshold on MediaPipe 2D angles from camera CAM (literature value, or the
+Per exercise: frozen rule + its deployed threshold on MediaPipe 2D angles from the lab camera whose view matches the
+placement the demo recommends for that exercise (SOURCE_CAMERA below, fixed a priori; literature value, or the
 value calibrated on dev persons 1-3), the test-person within-person AUROC of that arm, and the rep-count min_depth
 chosen on dev persons in E2 (min_depth: offline counter, eval/e2_reps.py; stream_min_depth: the demo's streaming
 counter, eval/e2_stream.py 'smoothed' variant, dev persons 1-3 - this is the one the demo uses). 'validated' = lower end of the 95% CI of the test AUROC > 0.5.
-Usage: python eval/export_demo_config.py [CAM=18]"""
+Usage: python eval/export_demo_config.py"""
 import sys, os, json
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 from formcheck.rules import RULES
@@ -52,6 +53,29 @@ CAMERA_EN = {
     6: 'Camera to your side (side view), hip height, 2-3 m away, whole body in frame. '
        'The rule measures how far the knee travels in front of the ankle, which is visible from the side.',
 }
+# Source camera per exercise, chosen a priori from the recommended view (CAMERA_TR/EN above), not from the results.
+# Geometry, measured from mocap 2D projections (image shoulder width / torso length at the first rep; front view ~0.8,
+# profile ~0.15): camera 17 sees arm abduction, arm VW, leg abduction, lunge and squat from the front (0.68-0.82) or
+# half-profile, and push-up from the side (0.29); camera 18 sees those standing exercises from the side (0.13-0.21) or
+# half-profile, and push-up head-on (0.95). So: front-view exercises (1, 2, 4) -> camera 17; push-up (3, side view
+# recommended) -> camera 17; lunge (5) and squat (6) (side view recommended) -> camera 18.
+SOURCE_CAMERA = {1: 17, 2: 17, 3: 17, 4: 17, 5: 18, 6: 18}
+VIEW_TR = {1: 'önden', 2: 'önden', 3: 'yandan', 4: 'önden', 5: 'yandan', 6: 'yandan'}
+VIEW_EN = {1: 'from the front', 2: 'from the front', 3: 'from the side', 4: 'from the front', 5: 'from the side', 6: 'from the side'}
+# Whether the cited source's wording was checked in the audit (True / False / None = not re-checked).
+SOURCE_VERIFIED = {1: False, 2: False, 3: None, 4: True, 5: None, 6: None}
+_S4_TR = ('S4 (NHS omuz egzersizi broşürleri) ifadesi doğrulanamadı: WWL "Shoulder Exercises Level 1" broşürünün okunabilen '
+          'kısmında gövdeyi yana yatırmama ya da "rahatça gidebildiğin kadar" talimatı yok.')
+_S4_EN = ('Source S4 (NHS shoulder leaflets) could not be verified: the readable part of the WWL "Shoulder Exercises Level 1" '
+          'leaflet has no trunk-lean or "as far as comfortable" instruction.')
+_NC_TR = 'Kaynak bu denetimde yeniden kontrol edilmedi.'
+_NC_EN = 'Source not re-checked in this audit.'
+SOURCE_NOTE_TR = {1: _S4_TR, 2: _S4_TR, 3: _NC_TR, 5: _NC_TR, 6: _NC_TR,
+                  4: 'S3 doğrulandı: South Tees NHS "Hip abduction in standing" broşürü, "Keep the upper body straight and do not lean" '
+                     '(https://www.southtees.nhs.uk/resources/hip-abduction-in-standing/).'}
+SOURCE_NOTE_EN = {1: _S4_EN, 2: _S4_EN, 3: _NC_EN, 5: _NC_EN, 6: _NC_EN,
+                  4: 'S3 verified: South Tees NHS "Hip abduction in standing": "Keep the upper body straight and do not lean" '
+                     '(https://www.southtees.nhs.uk/resources/hip-abduction-in-standing/).'}
 # demo clip: demo/assets/squat_PM105_c18.mp4 = frames 780-1300 and 1690-2380 of PM_105 camera 18 (see README)
 SAMPLE = dict(video='PM_105', exercise=6, cuts=[(780, 1300), (1690, 2380)], src='assets/squat_PM105_c18.mp4')
 
@@ -66,16 +90,24 @@ def sample_reps():
     return out
 
 
-def main(cam=18):
-    e3 = json.load(open(f'results/e3_mp_c{cam}.json', encoding='utf-8'))
-    e2 = json.load(open('results/e2_reps.json', encoding='utf-8'))[f'mp_c{cam}']
-    e2s = json.load(open('results/e2_stream.json', encoding='utf-8'))[f'mp_c{cam}']['smoothed']['stream_dev']
-    cfg = dict(visibility_min=0.5, source_camera=cam, exercises={})
+def main():
+    e2all = json.load(open('results/e2_reps.json', encoding='utf-8'))
+    e2sall = json.load(open('results/e2_stream.json', encoding='utf-8'))
+    cfg = dict(visibility_min=0.5, source_cameras={str(ex): SOURCE_CAMERA[ex] for ex in RULES}, exercises={})
     for ex, rule in RULES.items():
+        cam = SOURCE_CAMERA[ex]
+        e3 = json.load(open(f'results/e3_mp_c{cam}.json', encoding='utf-8'))
+        e2 = e2all[f'mp_c{cam}']; e2s = e2sall[f'mp_c{cam}']['smoothed']['stream_dev']
         k = f'Ex{ex} {EXERCISES[ex]}'; r = e3[k]
         cfg['exercises'][ex] = dict(
             name_tr=NAMES_TR[ex], name_en=EXERCISES[ex], rule=rule['name'], source=rule['source'],
+            source_verified=SOURCE_VERIFIED[ex], source_note_tr=SOURCE_NOTE_TR[ex], source_note_en=SOURCE_NOTE_EN[ex],
             feedback_tr=rule['feedback_tr'], feedback_en=FEEDBACK_EN[ex], threshold=r['threshold'], threshold_kind=r['threshold_kind'],
+            source_camera=cam,
+            camera_note_tr=(f'Eşik, laboratuvarın {cam} numaralı kamerasından: bu kamera egzersizi {VIEW_TR[ex]} görüyor, '
+                            'bizim önerdiğimiz yerleşim gibi.'),
+            camera_note_en=(f'Threshold from lab camera {cam}, which films this exercise {VIEW_EN[ex]}, '
+                            'like the placement we recommend.'),
             auroc=r['rule_auc']['within_auroc'], auroc_ci=r['rule_auc']['ci'], auroc_source=f'camera {cam}, test persons 4-10',
             validated=bool(r['rule_auc']['ci'][0] > 0.5), sens=r['sens_deployed'], spec=r['spec_deployed'], direction=DIRECTION[ex], min_depth=e2[k]['min_depth_dev'],
             stream_min_depth=e2s[k]['min_depth'],
@@ -86,14 +118,18 @@ def main(cam=18):
     order = sorted(cfg['exercises'], key=lambda k: -cfg['exercises'][k]['auroc'])
     rank = order.index(sx) + 1; n = len(order)
     a = cfg['exercises'][sx]['auroc']
-    cfg['calibration_tr'] = (f'Eşikler laboratuvar veri setinin (REHAB24-6) {cam} numaralı kamerasının görüntüleri üzerinde ayarlandı; '
-                             'dizüstü bilgisayar ya da telefon kamerasında ayarlanmadı ve sınanmadı. Kendi kameranda sonuçlar farklı olabilir.')
-    cfg['calibration_en'] = (f'Thresholds were calibrated on camera {cam} of the lab dataset (REHAB24-6), not on a laptop or phone camera, '
-                             'and were not tested on one. Results with your own camera may differ.')
+    c17 = ', '.join(NAMES_TR[e] for e in RULES if SOURCE_CAMERA[e] == 17); c18 = ', '.join(NAMES_TR[e] for e in RULES if SOURCE_CAMERA[e] == 18)
+    e17 = ', '.join(EXERCISES[e] for e in RULES if SOURCE_CAMERA[e] == 17); e18 = ', '.join(EXERCISES[e] for e in RULES if SOURCE_CAMERA[e] == 18)
+    cfg['calibration_tr'] = ('Her egzersizin eşiği, laboratuvar veri setinde (REHAB24-6) o egzersizi önerdiğimiz açıdan gören kameranın '
+                             f'görüntülerinden alındı: kamera 17 ({c17}), kamera 18 ({c18}). Eşikler dizüstü bilgisayar ya da telefon '
+                             'kamerasında ayarlanmadı ve sınanmadı. Kendi kameranda sonuçlar farklı olabilir.')
+    cfg['calibration_en'] = ('Each exercise\'s threshold comes from the lab-dataset (REHAB24-6) camera that films that exercise from the view we '
+                             f'recommend: camera 17 ({e17}), camera 18 ({e18}). No threshold was calibrated or tested on a laptop or phone '
+                             'camera. Results with your own camera may differ.')
     cfg['sample_note_tr'] = (f'Bu klip kolay bir örnek: squat kuralı, {n} egzersiz içinde test AUROC değeri en yüksek {rank}. kural '
-                             f'({a:.2f}), klip de kuralın ayarlandığı kameradan. Diğer egzersizlerde ve kendi kameranda sonuçlar daha zayıf olabilir.')
+                             f'({a:.2f}), klip de squat eşiğinin ayarlandığı 18 numaralı kameradan. Diğer egzersizlerde ve kendi kameranda sonuçlar daha zayıf olabilir.')
     cfg['sample_note_en'] = (f'This clip is a favourable case: the squat rule has the {rank}{"st" if rank == 1 else "nd" if rank == 2 else "rd" if rank == 3 else "th"}-highest '
-                             f'test AUROC of the {n} exercises ({a:.2f}), and the clip comes from the camera the thresholds were calibrated on. '
+                             f'test AUROC of the {n} exercises ({a:.2f}), and the clip comes from camera 18, the camera the squat threshold was calibrated on. '
                              'Other exercises and your own camera may do worse.')
     cfg['sample'] = dict(src=SAMPLE['src'], exercise=SAMPLE['exercise'], reps=reps,
                          caption=f"Örnek: REHAB24-6, kişi 6 (test kişisi), squat, kamera 18; {sum(r[2] for r in reps)} doğru + "
@@ -104,4 +140,4 @@ def main(cam=18):
 
 
 if __name__ == '__main__':
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 18)
+    main()

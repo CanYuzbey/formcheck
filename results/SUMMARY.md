@@ -197,7 +197,7 @@ count MAE / exact / within ±1 / IoU use the counting window 1 s before the firs
 
 ## E2-stream: streaming counter used by the demo (exploratory)
 
-Python port of the browser counter (src/formcheck/stream_reps.py), same E2 protocol. "raw" = first demo version (per-frame signal, no smoothing); "smoothed" = current demo (0.3 s causal moving average, 1.0 s minimum period, taken from the offline counter). min_depth (a) = offline counter's dev pick, (b) = dev pick for the streaming counter (the demo uses (b) of the smoothed counter, camera 18). The smoothing was added after the raw version's test numbers were seen (prereg Amendment 2). Browser frame drops are not modelled. Mean over 6 exercises; per exercise: results/e2_stream.md.
+Python port of the browser counter (src/formcheck/stream_reps.py), same E2 protocol. "raw" = first demo version (per-frame signal, no smoothing); "smoothed" = current demo (0.3 s causal moving average, 1.0 s minimum period, taken from the offline counter). min_depth (a) = offline counter's dev pick, (b) = dev pick for the streaming counter (the demo uses (b) of the smoothed counter, from the source camera of each exercise; see the demo configuration below). The smoothing was added after the raw version's test numbers were seen (prereg Amendment 2). Browser frame drops are not modelled. Mean over 6 exercises; per exercise: results/e2_stream.md.
 
 | input | counter | count MAE (window) | count MAE (full video) | exact | within ±1 | mean IoU |
 |---|---|---|---|---|---|---|
@@ -220,4 +220,19 @@ Python port of the browser counter (src/formcheck/stream_reps.py), same E2 proto
 ## Demo: JavaScript vs Python parity
 
 The functions frameSignals, countSignal, ruleScore, newState, step are extracted from demo/index.html and run under Node on the cached MediaPipe landmarks of PM_105 camera 18 (MediaPipe pixel coords) (3288 frames, side r); the Python pipeline runs on the same landmarks (tests/test_js_parity.py). Max absolute difference: per-frame signals 8.8e-10, per-rep rule scores 2.9e-10; rep counts equal: True; rep frames identical: True. Squat count: full video 21, sample clip 11 (annotated 11). This checks the code, not the browser's own MediaPipe run on the downscaled clip.
+
+## Demo configuration (demo/config.json)
+
+Each exercise takes its threshold, validation flag and streaming-counter parameter from the lab camera that films it from the view the demo recommends (eval/export_demo_config.py, SOURCE_CAMERA). This per-exercise mapping replaced an all-camera-18 choice after the first full results were known (prereg Amendment 3). validated = lower end of the 95% CI of the MediaPipe test AUROC > 0.5; exercises that are not validated get no feedback in the demo. source verified: true = cited wording checked, false = could not be verified, null = not re-checked (docs/rules.md).
+
+| exercise | rule | source camera | threshold | test AUROC [95% CI] | validated | sens / spec | stream min_depth | source verified |
+|---|---|---|---|---|---|---|---|---|
+| Ex1 arm abduction | keep_body_still | 17 | 5.242 (calibrated) | 0.60 [0.46, 0.71] | False | 0.53 / 0.64 | 10 | False |
+| Ex2 arm VW | full_arm_raise | 17 | -0.901 (calibrated) | 0.49 [0.38, 0.55] | False | 0.30 / 0.59 | 50 | False |
+| Ex3 push-up | straight_body_line | 17 | 0.0 (literature) | 1.00 [1.00, 1.00] | True | 0.71 / 0.52 | 50 | None |
+| Ex4 leg abduction | no_trunk_lean | 17 | 13.98 (calibrated) | 0.84 [0.74, 0.96] | True | 0.57 / 0.90 | 15 | True |
+| Ex5 lunge | rear_knee_90 | 18 | 0.0 (literature) | 0.42 [0.23, 0.56] | False | 0.32 / 0.57 | 25 | None |
+| Ex6 squat | knee_over_ankle | 18 | 0.559 (calibrated) | 0.80 [0.69, 0.93] | True | 0.46 / 0.87 | 20 | None |
+
+Push-up, camera 17: the AUROC of 1.00 [1.00, 1.00] rests on 5 test persons with both classes (person 5 has only incorrect push-up reps, person 7 has no push-up data); every one of them is ranked perfectly, so the bootstrap CI is degenerate and says nothing about uncertainty.
 

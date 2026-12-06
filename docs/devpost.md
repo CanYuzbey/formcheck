@@ -3,10 +3,10 @@
 **Live demo (no install, runs in the browser):** https://canyuzbey.github.io/formcheck/ · **Code and reproducible evaluation:** https://github.com/CanYuzbey/formcheck
 
 ## Inspiration: the problem and whose problem it is
-In Turkey, a physiotherapy appointment at a public hospital is often weeks to months away. In a 2026 survey of 1,279
-family physicians by the Turkish Medical Association (TTB), 95.7% said they always or sometimes cannot find a hospital
-appointment for their patients. Physiotherapy waits are a complaint category of their own on Şikayetvar, the country's
-largest consumer-complaint site. Meanwhile patients are sent home with a sheet of exercises, and nobody checks whether
+In Turkey, getting a hospital appointment is hard: in a 2026 survey of 1,279 family physicians by the Turkish Medical
+Association (TTB), 95.7% said they always or sometimes cannot find a hospital appointment for their patients (the
+survey covers hospital appointments in general, not physiotherapy specifically). Physiotherapy waits are a complaint
+category of their own on the Turkish consumer-complaint site Şikayetvar. Meanwhile patients are sent home with a sheet of exercises, and nobody checks whether
 the squat, lunge or arm raise is done correctly until the next visit.
 
 FormCheck is for those patients and for their physiotherapists: the patient films the exercise with a phone, and
@@ -24,10 +24,13 @@ Point a phone or laptop camera at yourself, pick the exercise, and exercise. For
 3. counts repetitions from the main angle of the exercise,
 4. checks each repetition against one rule with a cited source, and says in Turkish what to fix
    ("Bacağını açarken gövdeni dik tut, yana eğilme" - keep your upper body upright while lifting the leg),
-5. says "not sure, ask your physiotherapist" when the body parts the rule needs are not clearly visible, and gives no
-   feedback at all for the two exercises whose rule failed our evaluation,
+5. says "not sure, ask your physiotherapist" when the body parts the rule needs are not clearly visible (this gate is
+   not evaluated), and gives no feedback at all for the three exercises whose rule is not validated on the camera the
+   demo uses (arm abduction, arm VW, lunge),
 6. tells you where to put the camera for each exercise (side view for squat, lunge, push-up; front view for the
-   abduction and arm exercises, from what each rule measures) and lets you pick the working side.
+   abduction and arm exercises, from what each rule measures) and lets you pick the working side,
+7. shows, for each exercise, the rule, its source with a "verified" or "unverified source" badge, the lab camera the
+   threshold comes from, and the test AUROC, sensitivity and specificity at that threshold.
 
 The demo opens with a held-out clip from the dataset (a person the rules never saw), with the dataset's own
 correct/incorrect label shown next to FormCheck's verdict for every repetition.
@@ -41,16 +44,26 @@ correct/incorrect label shown next to FormCheck's verdict for every repetition.
   The browser uses a streaming version of the same idea (causal 0.3 s smoothing, 1 s minimum period).
 - **Rules:** one rule per exercise with a cited source (NSCA lunge guide, NHS exercise leaflets, FitnessGram push-up
   protocol, Straub & Powers 2024 squat review). If the source gives a number we use it; if it gives only a direction
-  ("do not lean"), the threshold is fitted on three development people only.
+  ("do not lean"), the threshold is fitted on three development people only. Source check (2026-12-06): the leg
+  abduction leaflet (South Tees NHS, "keep the upper body straight and do not lean") is verified; the arm abduction and
+  arm VW rules are a common physiotherapy cue, but the cited leaflet wording could not be verified; the squat, lunge
+  and push-up sources were not re-checked. No physiotherapist has reviewed the rules or the Turkish texts yet.
 - **No model trained for the product.** With 10 people in the only public labelled dataset with video and motion
-  capture, learned classifiers pick up person-specific shortcuts; rules are explainable and a physiotherapist can
-  change a threshold for one patient.
+  capture, learned classifiers pick up person-specific shortcuts; rules are explainable, and each threshold is an
+  explicit number a physiotherapist could adjust for one patient (there is no editing interface yet).
+- **Demo thresholds per exercise** come from the lab camera that films the exercise from the view we recommend
+  (camera 17 for arm abduction, arm VW, leg abduction and push-up; camera 18 for lunge and squat), chosen from the
+  measured camera geometry. We made this change after seeing the results (before, all thresholds came from camera 18,
+  which films the standing exercises from the side while the demo asked for a front view).
 
 ## Evaluation
 Everything below is reproducible with one command (`python eval/run_all.py`) from public data; the protocol was
-pre-registered and the rules frozen (commits `4cb38ae`, `3c8b0b1`) before any held-out number was computed. Changes
-made later are listed as dated amendments in `docs/prereg.md`, including two made after seeing test metrics (rep
-boundaries for IoU; smoothing in the demo's streaming counter) and the pre-registered Fisher test, which we ran late.
+pre-registered and the rules frozen (commits `4cb38ae`, `3c8b0b1`) before the first held-out result was committed
+(`d5aadc5`). The three commits are minutes apart and untagged; commit order is our only evidence and cannot prove that
+test data were not looked at earlier. With the precomputed landmarks from our GitHub release, a fresh clone of commit `e04d893` reproduced
+every committed results file byte-identically without the videos. Changes made later are listed as dated amendments in
+`docs/prereg.md`, including three made after seeing test metrics (rep boundaries for IoU; smoothing in the demo's
+streaming counter; the demo's per-exercise source camera) and the pre-registered Fisher test, which we ran late.
 
 **Data.** REHAB24-6: 10 healthy adults, 6 exercises, 2 RGB cameras and motion capture, 1,057 usable repetitions
 labelled correct/incorrect. Development persons 1-3 (rule design, threshold fitting); test persons 4-10.
@@ -60,7 +73,7 @@ because pooled AUROC rewards telling people apart rather than reps.
 
 | Exercise (rule) | Mocap 3D | Mocap 2D cam17 / cam18 | MediaPipe cam17 | MediaPipe cam18 |
 |---|---|---|---|---|
-| Push-up (straight body line) | 1.00 | 1.00 / 1.00 | 1.00 [1.00, 1.00] | 0.94 [0.83, 1.00] |
+| Push-up (straight body line) | 1.00 | 1.00 / 1.00 | 1.00 [1.00, 1.00]* | 0.94 [0.83, 1.00] |
 | Squat (knee over ankle) | 0.94 | 0.74 / 0.81 | 0.79 [0.58, 0.94] | 0.80 [0.69, 0.93] |
 | Leg abduction (no trunk lean) | 0.86 | 0.85 / 0.85 | 0.84 [0.74, 0.96] | 0.77 [0.71, 0.83] |
 | Arm abduction (keep body still) | 0.76 | 0.69 / 0.51 | 0.60 [0.46, 0.71] | 0.65 [0.60, 0.69] |
@@ -70,9 +83,13 @@ because pooled AUROC rewards telling people apart rather than reps.
 | ML baseline: logistic regression, same 3 dev persons | 0.844 | 0.759 / 0.815 | 0.778 | 0.658 |
 | ML baseline: logistic regression, leave-one-subject-out | 0.928 | 0.865 / 0.893 | 0.820 | 0.777 |
 
-- **Validated (95% CI lower bound > 0.5):** push-up, squat, leg abduction on both cameras; arm abduction on camera 18
-  only. Arm VW and lunge are not; the lunge rule points the wrong way. With 7 test people the bootstrap CIs may be too
-  narrow.
+\* Only 5 test people have both correct and incorrect push-ups (one did all reps incorrectly, one has no push-up
+data); all 5 are ranked perfectly, so the bootstrap CI is degenerate, not a sign of certainty.
+
+- **Validated (95% CI lower bound > 0.5):** push-up (camera 17 CI degenerate), squat, leg abduction on both cameras;
+  arm abduction on camera 18 only, so with the camera the demo now uses (17) it is not validated and gets no
+  feedback. Arm VW and lunge are not validated; the lunge rule points the wrong way. With 7 test people the bootstrap
+  CIs may be too narrow.
 - **Pre-registered rule test** (Fisher exact, violation at the deployed threshold more frequent in incorrect reps; run
   late, after the first results): supported for 2/6 rules on camera 17 (squat, leg abduction) and 4/6 on camera 18
   (plus push-up, arm abduction); 2/6 and 3/6 after Holm. Pooled Fisher ignores that reps are clustered in people; a
@@ -83,7 +100,8 @@ because pooled AUROC rewards telling people apart rather than reps.
   average, but per exercise it goes both ways (camera 18: arm abduction +0.136, leg abduction −0.076, both CIs exclude
   0). Losing depth (3D → 2D) costs −0.079 on both cameras; CI [−0.108, −0.057] on camera 18, [−0.149, +0.007] on camera 17.
 - Rules are not better than ML: logistic regression on the same 3 people wins on one camera and loses on the other,
-  and wins clearly with more training people. We use rules for explainability and per-patient editing.
+  and wins clearly with more training people. We use rules for explainability and because their thresholds are
+  explicit, adjustable numbers.
 - At the deployed thresholds sensitivity is low (squat, camera 18: sensitivity 0.46, specificity 0.87). Baselines
   differ between people (median score of correct squat reps 0.28 to 0.49 across 9 people), so one threshold for
   everyone misses incorrect reps.
@@ -99,17 +117,19 @@ annotations (optimistic) [full video]: 2.59 [2.85] (camera 17) and 2.99 [3.21] (
 [2.01] with motion capture. Best: squat on camera 18 (0.33 [1.0]; exact in 5 of 6 sets). Worst: leg abduction and
 arm exercises. The demo's streaming counter first had error 8.68 on camera 18; after seeing that, we added causal
 0.3 s smoothing and a 1 s minimum period (fixed from the offline method) and re-selected only the prominence on
-development people: 2.61 [2.71] (exploratory, made after seeing test numbers).
+development people: 2.61 [2.71] on camera 18, 2.79 [3.08] on camera 17 (exploratory, made after seeing test numbers).
 
 **Demo check.** The demo's JavaScript, extracted from the page and run under Node on the same landmarks as the
 Python pipeline, matches it to 8.8e-10 (signals) and 2.9e-10 (rule scores) with identical rep counts. In the browser
 the sample clip is processed frame by frame and all 11 reps are counted (a second run changed three scores by 0.01).
 At the fixed squat threshold (0.559) it flags none of the 6 incorrect reps (scores about 0.29-0.54), even though the
-incorrect reps score higher than the correct ones. We left this visible. The clip is a favourable case (second-best
-AUROC on camera 18, same camera as the calibration), which is not the same as flagging errors.
+incorrect reps score higher than the correct ones. We left this visible. The clip is a favourable case (third-highest
+of the six AUROC values the demo uses, 0.80, and the same camera as the squat calibration), which is not the same as
+flagging errors. After the per-exercise camera change the clip was re-run in the browser: again 11 of 11 reps.
 
 **Not done:** no patient data (KIMORE download failed), no MediaPipe "heavy" comparison, no home or phone videos, no
-evaluation of the demo's camera-placement guidance.
+evaluation of the demo's camera-placement guidance or of the visibility gate, no clinical review of rules, thresholds or
+Turkish texts.
 
 ## Who benefits, and who could be harmed
 - **Benefits:** patients waiting for or between physiotherapy visits get a rep count and form hints at home; their
@@ -122,8 +142,12 @@ evaluation of the demo's camera-placement guidance.
     people after surgery or stroke, or with limited range of motion may move differently; a rule may flag a movement
     their physiotherapist wants.
   - *Camera angle:* accuracy depends on where the phone is placed (E1); a bad angle silently degrades results unless
-    the visibility gate catches it. Our placement guidance follows the rule definitions and is untested.
-  - *Different cameras:* thresholds were calibrated on one lab camera, never on a laptop or phone.
+    the visibility gate catches it (the gate itself is not evaluated). Our placement guidance follows the rule
+    definitions and is untested.
+  - *Unreviewed advice:* no physiotherapist has reviewed the rules or the Turkish sentences; two rules rest on a source
+    whose wording we could not verify.
+  - *False alarms on push-ups:* at the literature threshold the push-up rule flags 48% of correct reps on camera 17.
+  - *Different cameras:* thresholds were calibrated on the two lab cameras, never on a laptop or phone.
 - **Mitigations in the demo:** visibility gate with "not sure, ask your physiotherapist"; no feedback at all for
   exercises whose rule failed on held-out people; camera-placement and calibration notes on the page; no diagnosis or
   prescription; video never leaves the device.
@@ -133,10 +157,15 @@ evaluation of the demo's camera-placement guidance.
   patients (KIMORE) could not be run because the dataset download timed out.
 - Seven test people; confidence intervals are wide and the person bootstrap may still make them too narrow.
 - Several analyses were added after the first full results (Fisher test run late, paired comparison, streaming-counter
-  evaluation); the streaming counter's smoothing was added after seeing its test error. All listed in Amendment 2.
+  evaluation); the streaming counter's smoothing was added after seeing its test error, and the demo's per-exercise
+  source camera was chosen after the results were known. All listed in Amendments 2 and 3.
+- Pre-registration evidence is commit order only (no tags, commits minutes apart).
+- No physiotherapist or clinician has reviewed the rules, thresholds or Turkish feedback texts.
+- Rule sources: one verified (leg abduction), one could not be verified (arm abduction, arm VW), three not re-checked.
+- The visibility gate is not evaluated; the push-up result on camera 17 rests on 5 people.
 - Rep-count numbers use a counting window derived from the annotations (optimistic); full-video counts are higher.
 - One lab, two fixed cameras, one set of clothes and rooms. No test on Turkish home videos or real phones.
-- Two of six rules (arm VW, lunge) did not work on held-out people.
+- Two of six rules (arm VW, lunge) did not work on held-out people; arm abduction worked only on camera 18.
 - Not a medical device; not clinically validated.
 
 ## What we would do with one more month
@@ -144,11 +173,13 @@ evaluation of the demo's camera-placement guidance.
    physiotherapist labels per rep, and re-run E1–E3 on it, including laptop and phone cameras and our camera-placement
    guidance.
 2. Run E4 on KIMORE (patients with stroke, Parkinson's disease, low back pain; clinician scores).
-3. Replace the two failed rules after asking physiotherapists what the errors look like, and pre-register again.
+3. Have physiotherapists review every rule, threshold and Turkish feedback sentence; replace the failed rules after
+   asking them what the errors look like, find a verifiable source for the shoulder rules, and pre-register again.
 4. Test per-person baseline calibration (a few reference reps per patient, then a threshold relative to that person) as
    a pre-registered hypothesis: the within-person AUROC is much better than the fixed-threshold sensitivity.
 5. Make the browser run reproducible (fresh pose landmarker per run) and evaluate the streaming counter on fresh data.
-6. A physiotherapist screen to set per-patient thresholds and see the rep log.
+6. A physiotherapist screen to set per-patient thresholds and see the rep log (today thresholds live in a JSON file).
+7. Evaluate the visibility gate (does "not sure" fire when the pose is actually wrong?).
 
 ## Built with
 Python, NumPy, SciPy, pandas, scikit-learn, OpenCV, MediaPipe (Python and Tasks Vision JS), HTML/JavaScript.

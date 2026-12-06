@@ -217,6 +217,17 @@ const curEx = () => +$('exercise').value;
 const curSide = () => CFG.exercises[curEx()].side_select ? $('side').value : (CFG.exercises[curEx()].side || 'r');
 // visibility joints are stored for the right side; mirror them to the working side for arm abduction
 const visJoints = e => (e.side_select && +curEx() === 1 && curSide() === 'l') ? e.vis_joints.map(k => k.replace(/^r_/, 'l_')) : e.vis_joints;
+function ruleInfoHTML(e){
+  const ci = e.auroc_ci ? ` [95% CI ${e.auroc_ci[0].toFixed(2)}–${e.auroc_ci[1].toFixed(2)}]` : '';
+  const srcBadge = e.source_verified === false ? ' <span class="badge no">kaynak doğrulanmadı / unverified source</span>'
+    : e.source_verified === true ? ' <span class="badge">kaynak doğrulandı / source verified</span>' : '';
+  return `Kural / rule: <b>${e.rule}</b> (${e.source})${srcBadge}<span class="en" style="margin-top:2px">${e.source_note_tr} / ${e.source_note_en}</span>` +
+    `Kaynak kamera / source camera: <b>laboratuvar kamerası ${e.source_camera} / lab camera ${e.source_camera}</b>. ` +
+    `Eşik / threshold ${e.threshold.toFixed(2)} (${e.threshold_kind}).<span class="en" style="margin-top:2px">${e.camera_note_tr} / ${e.camera_note_en}</span>` +
+    `Test AUROC (MediaPipe, ${e.auroc_source}): ${e.auroc.toFixed(2)}${ci} ` + (e.validated ? '<span class="badge">validated</span>' : '<span class="badge no">not validated</span>') +
+    `<br>Bu eşikte, test kişilerinde yakalanan yanlış tekrar: %${Math.round(e.sens*100)} · doğru olarak bırakılan doğru tekrar: %${Math.round(e.spec*100)}. "İyi" demesi formun kesin doğru olduğu anlamına gelmez.` +
+    `<span class="en">At this threshold on held-out people (camera ${e.source_camera}): sensitivity ${e.sens.toFixed(2)}, specificity ${e.spec.toFixed(2)}. "Fine" does not mean the form is certainly correct.</span>`;
+}
 function camGuideHTML(e){ return `<b>Kamera yerleşimi / Camera placement:</b> ${e.camera_tr}<span class="en">${e.camera_en}</span>`; }
 function showFeedback(v){ const f = $('feedback'); f.className = 'feedback ' + v.cls; f.innerHTML = v.tr + `<span class="en">${v.en}</span>`; }
 function gtLabelAt(frame){
@@ -237,9 +248,7 @@ function reset(){ state = newState(); $('count').textContent = '0'; $('log').que
   if (e.side_select) $('sidehint').textContent = `${e.side_hint_tr} / ${e.side_hint_en}`;
   $('camguide').innerHTML = camGuideHTML(e);
   if (mode === 'camera') $('srcinfo').innerHTML = camInfoHTML();
-  $('ruleinfo').innerHTML = `Kural / rule: <b>${e.rule}</b> (${e.source}). Eşik / threshold ${e.threshold.toFixed(2)} (${e.threshold_kind}). ` +
-    `Test AUROC (MediaPipe, ${e.auroc_source}): ${e.auroc.toFixed(2)} ` + (e.validated ? '<span class="badge">validated</span>' : '<span class="badge no">not validated</span>') +
-    `<br>Bu eşikte, test kişilerinde yakalanan yanlış tekrar: %${Math.round(e.sens*100)} · doğru olarak bırakılan doğru tekrar: %${Math.round(e.spec*100)}. "İyi" demesi formun kesin doğru olduğu anlamına gelmez. / At this threshold on held-out people: sensitivity ${e.sens.toFixed(2)}, specificity ${e.spec.toFixed(2)}.`;
+  $('ruleinfo').innerHTML = ruleInfoHTML(e);
   showFeedback({cls:'', tr:'Hazır. Egzersize başla.', en:'Ready. Start exercising.'}); }
 
 function draw(lms, w, h){

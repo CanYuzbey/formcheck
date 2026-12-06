@@ -72,3 +72,13 @@ Kurallar, eşikler ve E3 sayıları değişmedi. Eklenenler `docs/prereg.md` Ame
 - **E2:** sayım penceresi anotasyondan türetildiği için iyimser; tam video sayıları da raporlanıyor (MediaPipe c17 2,85, c18 3,21).
 - `eval/run_all.py` artık e2_stream, e3_fisher, e3_paired, export_demo_config ve (node varsa) JS parity adımlarını da çalıştırıyor; `results/SUMMARY.md` bu bölümleri içeriyor. `pytest -q`: 83 test geçiyor.
 - Açık: telefon/ev videosu yok, KIMORE yok, kamera yerleşimi önerisi test edilmedi, kişi başı taban kalibrasyonu yalnızca hipotez.
+
+## Güncelleme (6 Aralık 2026, ikinci denetim): demo kameraları, kaynaklar, tekrarlanabilirlik
+Kurallar ve E1-E3 sayıları değişmedi. Ayrıntı: `docs/prereg.md` Amendment 3 (hepsi sonuçlar bilindikten sonra).
+- **Demo eşikleri egzersize göre kameradan:** kamera 17 (kol açma, kol VW, bacak açma, şınav), kamera 18 (lunge, squat). Seçim kamera geometrisinden (omuz genişliği / gövde boyu), ama sonuçlar bilinirken yapıldı. Sonuç: kol açma artık doğrulanmış değil (c17 0,60 [0,46, 0,71]), demoda geri bildirim yok; şınav c17'de doğrulanmış, geri bildirim var.
+- **Şınav c17 AUROC 1,00 [1,00, 1,00]:** yalnızca iki sınıfı da olan 5 test kişisine dayanıyor (kişi 5 hep yanlış, kişi 7'de şınav yok); CI dejenere. Literatür eşiğinde doğru tekrarların %48'i işaretleniyor.
+- **Kaynaklar:** S3 (bacak açma, South Tees NHS) doğrulandı. S4 (kol açma, kol VW) doğrulanamadı; "yaygın fizyoterapi talimatı, kaynak ifadesi doğrulanamadı" yazıyoruz. S1, S2, S5 yeniden kontrol edilmedi. `docs/rules.md`'de doğrulama tablosu var.
+- **Ön kayıt kanıtı:** git tag yok. Kanıt yalnızca commit sırası: `4cb38ae` 13:18:05, `3c8b0b1` 13:19:50, `d5aadc5` 13:21:03 UTC; test verisine daha önce bakılmadığını kanıtlamaz.
+- **Klinik inceleme yok:** hiçbir fizyoterapist kuralları, eşikleri ya da Türkçe metinleri incelemedi. Görünürlük kapısı ("emin değilim") değerlendirilmedi.
+- **Tekrarlanabilirlik:** MediaPipe landmark'ları GitHub release `landmarks-v1` (`mp_full_landmarks.zip`, 247 MB). Temiz klonda (commit `e04d893`) `run_all.py` tüm sonuç dosyalarını bayt bayt aynı üretti; ayrı temiz klonda pytest 82 geçti, 1 atlandı.
+- README, Devpost, PLAN (eski plan notu, [not done]/[changed] işaretleri), spec, rules, related-products güncellendi. `eval/run_all.py` SUMMARY'ye demo yapılandırma tablosu ekliyor.

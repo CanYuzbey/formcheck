@@ -12,8 +12,9 @@
 ## What this means for us
 - **The product idea is not new.** Camera-based physio coaching already exists, commercially and in Turkey.
 - **Our contribution is not "first app"** but:
-  1. Open, cited rules: every threshold traces to a guideline, and a physio can edit it per patient.
-  2. A public, reproducible evaluation: angle error vs mocap in degrees; within-person AUROC for form errors under leave-one-subject-out; clinician-score correlation in patients. The commercial products publish little or none of this.
+  1. Open, cited rules: every rule cites a source and every threshold is an explicit number a physio could adjust per
+     patient (no editing interface yet). [2026-12-06: only one cited source is verified; see docs/rules.md]
+  2. A public, reproducible evaluation: angle error vs mocap in degrees; within-person AUROC for form errors on held-out persons. [2026-12-06: the planned clinician-score correlation in patients (KIMORE) was not done] The commercial products publish little or none of this.
   3. Free, in-browser, Turkish, no install.
-  4. An explicit "unsure, ask your physio" outcome.
+  4. An explicit "unsure, ask your physio" outcome when the body is not clearly visible (not evaluated).
 - The write-up must say this plainly (Clinical Relevance & Honesty criterion).

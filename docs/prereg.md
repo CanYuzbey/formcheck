@@ -1,11 +1,14 @@
 # Pre-registered evaluation protocol (prereg-v1), 2026-12-06
 
+*Correction (2026-12-06, Amendment 3): "prereg-v1" and "rules-frozen" are names, not git tags; pushing the tags failed and
+they do not exist. The record is the commit history: this protocol is commit `4cb38ae`, the rule freeze `3c8b0b1`.*
+
 Written after inspecting only the file formats and label counts of REHAB24-6 (Segmentation.csv columns,
 joint names, array shapes, per-person rep counts). No angle has been compared with a correctness label yet.
 
 ## Split
 - Development persons: 1, 2, 3. Used to look at videos and angles, design rules and fit calibrated thresholds.
-- Test persons: 4–10. Untouched until rules are frozen (commit tagged `rules-frozen`).
+- Test persons: 4–10. Untouched until rules are frozen (commit `3c8b0b1`; planned tag `rules-frozen` was never created).
 - Reps with mocap_erroneous = 1 are excluded from everything (15 reps).
 
 ## Outcome
@@ -35,7 +38,7 @@ A rule's feedback text is reported as "supported" only if, on test persons, inco
 often than correct reps (two-sided Fisher exact test, p < 0.05). Exploratory analyses are labelled as such.
 
 ## Amendments
-Any change after the `prereg-v1` tag is listed here with date and reason.
+Any change after commit `4cb38ae` (originally written as "the `prereg-v1` tag"; the tag does not exist) is listed here with date and reason.
 
 ### Amendment 1 (2026-12-06, after rules-frozen, before any MediaPipe result was computed)
 - **E3 extra inputs.** Besides mocap 3D and MediaPipe 2D (pre-registered), E3 is also run on mocap joints projected
@@ -85,3 +88,36 @@ change.
   clip frame by frame.
 - **Reporting.** E2 full-video counts are shown next to the window counts in the summary, because the counting window
   is derived from the annotations. The E1 count column is renamed "angle-frames" (frames × angles).
+
+### Amendment 3 (2026-12-06, after the first full results and a second audit)
+Everything below was decided after all test-person results had been computed and seen. Rules, literature thresholds,
+the calibration procedure and every E1-E3 number are unchanged.
+- **Demo thresholds per exercise from the camera that matches the recommended view.** Until now the demo took every
+  threshold, validation flag and counter parameter from camera 18. That was a mismatch: the demo told users to film arm
+  abduction, arm VW and leg abduction from the front, but camera 18 sees the standing exercises from the side. We
+  measured the view of each camera geometrically, from the ratio of image shoulder width to torso length in the mocap 2D
+  projections (no correctness label used): camera 17 sees the standing exercises from the front (about 0.68-0.82) and
+  the push-up from the side (0.29); camera 18 sees the standing exercises from the side (0.13-0.21) and the push-up
+  head-on (0.95). The demo now uses camera 17 for arm abduction, arm VW, leg abduction and push-up, and camera 18 for
+  lunge and squat (`eval/export_demo_config.py`, `SOURCE_CAMERA`). The mapping follows from the geometry and the
+  recommended views, but we chose to make this change knowing the per-camera results, so it is not blind. Consequences:
+  arm abduction is no longer validated (camera 17 within-person AUROC 0.60 [0.46, 0.71]) and gets no feedback in the
+  demo; push-up is validated on camera 17 (1.00 [1.00, 1.00]) and now gets feedback.
+- **Push-up camera 17 CI is degenerate.** The AUROC of 1.00 rests on 5 test persons with both classes (person 5: all 10
+  push-up reps incorrect; person 7: no push-up data). Every one of the 5 is ranked perfectly, so every bootstrap resample
+  gives 1.00 and the CI [1.00, 1.00] says nothing about uncertainty. At the literature threshold the rule flags 48% of
+  correct push-up reps on camera 17 (sensitivity 0.71, specificity 0.52).
+- **Rule source verification.** S3 (leg abduction, South Tees NHS "Hip abduction in standing") was checked: it says to
+  keep the upper body straight and not lean. S4 (NHS shoulder leaflets; arm abduction "keep body still" and arm VW
+  "full arm raise") could not be verified: the readable part of the cited WWL leaflet has no trunk-lean or "as far as
+  comfortable" instruction, and the other pages checked have no matching cue. Both S4 rules are therefore labelled
+  "common physiotherapy cue; cited leaflet wording could not be verified". S1, S2 and S5 were not re-checked. Details:
+  `docs/rules.md`. The rules themselves are unchanged.
+- **Pre-registration evidence.** The git tags `prereg-v1` and `rules-frozen` were never created (the tag push failed).
+  The evidence is the commit order: `4cb38ae` (this protocol, 13:18:05 UTC), `3c8b0b1` (rules frozen, 13:19:50 UTC),
+  `d5aadc5` (first test-person result, 13:21:03 UTC), all on 2026-12-06, minutes apart. Commit order shows the rules were
+  committed before the first test result was committed; it cannot independently prove that test-person data were not
+  inspected before the freeze.
+- **Reproducibility.** The MediaPipe landmarks of all 130 videos are published as a GitHub release asset
+  (`landmarks-v1`, `mp_full_landmarks.zip`, SHA-256 `496f624f9d0305ec5765fb8c2aea7feb53027d19d33cefe501c4e85426f3e9d5`,
+  derived from REHAB24-6, CC BY-NC 4.0), so E1-E3 can be re-run without the videos and without running MediaPipe.

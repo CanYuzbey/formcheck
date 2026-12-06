@@ -117,7 +117,7 @@ def summary():
               'Python port of the browser counter (src/formcheck/stream_reps.py), same E2 protocol. "raw" = first demo version '
               '(per-frame signal, no smoothing); "smoothed" = current demo (0.3 s causal moving average, 1.0 s minimum period, '
               'taken from the offline counter). min_depth (a) = offline counter\'s dev pick, (b) = dev pick for the streaming counter '
-              '(the demo uses (b) of the smoothed counter, camera 18). The smoothing was added after the raw version\'s test numbers '
+              '(the demo uses (b) of the smoothed counter, from the source camera of each exercise; see the demo configuration below). The smoothing was added after the raw version\'s test numbers '
               'were seen (prereg Amendment 2). Browser frame drops are not modelled. Mean over 6 exercises; per exercise: results/e2_stream.md.', '']
         rows = []
         for src, r in S.items():
@@ -139,6 +139,25 @@ def summary():
               f"{J['rule_score_max_abs_diff']:.1e}; rep counts equal: {J['counts_equal']}; rep frames identical: {J['rep_frames_identical']}. "
               f"Squat count: full video {J['squat_counts']['full_video']}, sample clip {J['squat_counts']['sample_clip']} "
               f"(annotated {J['sample_clip_annotated_reps']}). This checks the code, not the browser's own MediaPipe run on the downscaled clip.", '']
+    p = os.path.join(REPO, 'demo', 'config.json')
+    if os.path.exists(p):
+        C = json.load(open(p, encoding='utf-8'))
+        L += ['## Demo configuration (demo/config.json)', '',
+              'Each exercise takes its threshold, validation flag and streaming-counter parameter from the lab camera that films it '
+              'from the view the demo recommends (eval/export_demo_config.py, SOURCE_CAMERA). This per-exercise mapping replaced an '
+              'all-camera-18 choice after the first full results were known (prereg Amendment 3). validated = lower end of the 95% CI '
+              'of the MediaPipe test AUROC > 0.5; exercises that are not validated get no feedback in the demo. source verified: '
+              'true = cited wording checked, false = could not be verified, null = not re-checked (docs/rules.md).', '']
+        rows = []
+        for k, e in C['exercises'].items():
+            ci = e.get('auroc_ci')
+            rows.append([f"Ex{k} {e['name_en']}", e['rule'], e['source_camera'], f"{e['threshold']} ({e['threshold_kind']})",
+                         f"{e['auroc']:.2f} [{ci[0]:.2f}, {ci[1]:.2f}]" if ci else e['auroc'], e['validated'],
+                         f"{e['sens']:.2f} / {e['spec']:.2f}", e.get('stream_min_depth'), e.get('source_verified')])
+        L += [md_table(['exercise', 'rule', 'source camera', 'threshold', 'test AUROC [95% CI]', 'validated', 'sens / spec', 'stream min_depth', 'source verified'], rows), '',
+              'Push-up, camera 17: the AUROC of 1.00 [1.00, 1.00] rests on 5 test persons with both classes (person 5 has only incorrect '
+              'push-up reps, person 7 has no push-up data); every one of them is ranked perfectly, so the bootstrap CI is degenerate and '
+              'says nothing about uncertainty.', '']
     with open(os.path.join(REPO, 'results', 'SUMMARY.md'), 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(L) + '\n')
     print('\n'.join(L))

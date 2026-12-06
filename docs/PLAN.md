@@ -1,8 +1,12 @@
 # FormCheck: plan skeleton
 
+> **Original plan written before evaluation; kept for transparency. Current method and results: README.md;
+> deviations: docs/prereg.md amendments.** Outright errors are marked inline with [not done] or [changed: ...]
+> (2026-12-06); everything else is left as originally written.
+
 > Home physiotherapy form feedback from a phone camera. Off-the-shelf pose estimation → joint angles →
 > guideline rules. No model is trained for the product. ML appears only as an evaluation baseline.
-> Status: plan v1, 2026-12-06. Numbers marked **TBD** are not measured yet. We do not write a number
+> Status: plan v1, 2026-12-06. Numbers marked **TBD** are not measured yet [changed: all evaluation numbers are now in README.md / results/]. We do not write a number
 > here until code in this repo has produced it.
 
 ## 1. Problem and who has it
@@ -20,12 +24,12 @@ phone video ──► MediaPipe Pose Landmarker (33 landmarks, 2D + 3D) [R7]
             ──► joint angles (knee, hip, elbow, shoulder, trunk lean, body line, knee-over-ankle)
             ──► repetition segmentation (primary angle per exercise)
             ──► per-rep guideline rules  ──► feedback ("bend your front knee to ~90°")
-                                         ──► "unsure, ask your physiotherapist" when the margin is small
+                                         ──► "unsure, ask your physiotherapist" when the margin is small [not done: only a visibility gate exists, and it is not evaluated]
 ```
 Why rules and not a trained classifier:
 1. **Data.** Public labelled rehab data is small: 10 subjects in REHAB24-6, 78 in KIMORE. Learned classifiers on such data pick up person-specific shortcuts [R8, R9].
 2. **Explainability.** Each rule maps to a sentence a physiotherapist already says, and every threshold cites a source.
-3. **Safety and editing.** A physio can change a threshold for one patient (e.g. limited range after knee replacement) without retraining anything.
+3. **Safety and editing.** A physio can change a threshold for one patient (e.g. limited range after knee replacement) without retraining anything. [changed: thresholds are explicit numbers in demo/config.json that a physio could adjust; there is no editing interface]
 
 ## 3. Repository layout
 ```
@@ -33,9 +37,9 @@ README.md            how to run the demo and reproduce every number
 docs/PLAN.md         this file
 docs/spec.md         short product spec
 docs/rules.md        rule registry: every threshold with its source
-src/formcheck/       angles.py, reps.py, rules.py, metrics.py, data.py (loaders)
+src/formcheck/       angles.py, reps.py, rules.py, metrics.py, data.py (loaders) [changed: also features.py, mp.py, stream_reps.py]
 scripts/             extract_pose.py (MediaPipe over videos), download notes
-eval/                e1_pose_validity.py, e2_reps.py, e3_correctness.py, e4_kimore.py, run_all.py
+eval/                e1_pose_validity.py, e2_reps.py, e3_correctness.py, e4_kimore.py, run_all.py [changed: E1 is e1_angles.py; e4_kimore.py not written (no KIMORE data); see README for the script list]
 results/             tables/figures written by eval/ (committed), raw caches ignored
 demo/                static web page (MediaPipe Tasks JS), sample clip, no install
 tests/               unit tests (pytest)
@@ -44,7 +48,7 @@ tests/               unit tests (pytest)
 
 ## 4. Method details
 ### 4.1 Pose
-- MediaPipe Pose Landmarker "full" (float16) [R7]. "heavy" is used as a sensitivity check.
+- MediaPipe Pose Landmarker "full" (float16) [R7]. "heavy" is used as a sensitivity check. [not done]
 - Per frame we store 2D image landmarks, 3D world landmarks and per-landmark visibility.
 - We use only the 2D image landmarks for primary angles, because monocular depth is MediaPipe's weakest axis; the REHAB24-6 authors report depth as the main limitation [R5].
 
@@ -68,27 +72,27 @@ tests/               unit tests (pytest)
 ### 4.4 Rules
 - See docs/rules.md. A rule has a measure, a direction and a threshold.
 - **Arm A (literature):** thresholds taken directly from the sources where they give a number (e.g. front knee ≈90° [R4], trunk–tibia within ±10° [R3], elbow 90° and straight body line [R6]).
-- **Arm B (calibrated):** where the sources give only a direction (e.g. "do not lean"), the threshold is fitted on training subjects only, inside each leave-one-subject-out fold.
-- **Rep score:** the largest normalised violation across rules. The rep is labelled incorrect if score > 0.
-- **Rule freeze:** rules are frozen after looking only at training subjects' videos. The freeze commit is tagged before any test-subject numbers are computed.
+- **Arm B (calibrated):** where the sources give only a direction (e.g. "do not lean"), the threshold is fitted on training subjects only, inside each leave-one-subject-out fold. [changed: fitted once on development persons 1-3 (Youden), per prereg]
+- **Rep score:** the largest normalised violation across rules. The rep is labelled incorrect if score > 0. [changed: one rule per exercise; the rep score is that rule's score and a rep is flagged when score > threshold; see docs/rules.md]
+- **Rule freeze:** rules are frozen after looking only at training subjects' videos. The freeze commit is tagged before any test-subject numbers are computed. [changed: no tag exists (tag push failed); freeze is commit 3c8b0b1, see prereg Amendment 3]
 
 ## 5. Evaluation (the hackathon requirement: "a demo is not evidence")
-Pre-registration: this section and docs/rules.md are committed and tagged `prereg-v1` before evaluation code runs on test subjects. Any later change is a dated amendment.
+Pre-registration: this section and docs/rules.md are committed and tagged `prereg-v1` before evaluation code runs on test subjects [changed: protocol is docs/prereg.md, commit 4cb38ae; no tag exists]. Any later change is a dated amendment.
 
 | ID | Question | Data | Metric (units) | Baseline / comparison |
 |---|---|---|---|---|
-| E1 | Can a single RGB camera measure the angles? | REHAB24-6 video vs mocap | Mean absolute angle error (°), median, 90th percentile; by exercise, camera, view, lighting | MediaPipe full vs heavy |
+| E1 | Can a single RGB camera measure the angles? | REHAB24-6 video vs mocap | Mean absolute angle error (°), median, 90th percentile; by exercise, camera, view, lighting | MediaPipe full vs heavy [heavy not done] |
 | E2 | Does it count repetitions? | REHAB24-6 Segmentation | Count error per set; % sets exact; temporal IoU of matched reps | Fixed-threshold counter |
 | E3 | Does it tell correct from incorrect reps? | REHAB24-6 labels | **Within-person AUROC (primary)**, pooled AUROC, sensitivity/specificity at the frozen threshold, subject-bootstrap 95% CI | Arm A vs Arm B vs ML baseline (logistic regression and gradient boosting on the same angle features); each on mocap angles and on MediaPipe angles |
-| E4 | Does the rule score track a clinician's judgement in patients? | KIMORE | Spearman ρ with clinician total score (0–50), 95% CI; separately for patients | Kinect skeleton vs MediaPipe-from-RGB |
+| E4 | Does the rule score track a clinician's judgement in patients? | KIMORE | Spearman ρ with clinician total score (0–50), 95% CI; separately for patients | Kinect skeleton vs MediaPipe-from-RGB [E4 not done: KIMORE download failed] |
 
 Design choices and why:
 - **Leave-one-subject-out:** no person appears in both train and test.
 - **Within-person AUROC:** pooled AUROC can be inflated by differences between people. An audit of REHAB24-6 found a method's gain falling from 0.055 (pooled) to 0.020 (within-person) [R8].
 - **Mocap vs MediaPipe arms:** the gap between them is the cost of using a phone instead of a lab, measured directly.
-- **Seeds and configs:** fixed seeds and configs are kept in `eval/config.yaml`. `python eval/run_all.py` reproduces every table.
+- **Seeds and configs:** fixed seeds and configs are kept in `eval/config.yaml`. `python eval/run_all.py` reproduces every table. [changed: there is no eval/config.yaml; seeds (0) are set in the scripts]
 - **Success criteria (pre-registered, honest either way):**
-  - E1 median error is reported per angle against the ±5–10° range typical of clinical goniometry [to cite].
+  - E1 median error is reported per angle against the ±5–10° range typical of clinical goniometry [to cite]. [not done: no source was cited, so no such comparison is made]
   - E3: the rules arm is "useful" if its within-person AUROC lower CI is > 0.5. It is "as good as ML" if the CIs overlap.
 
 ## 6. Data and licences
@@ -108,9 +112,9 @@ Data is not committed. `scripts/` documents where to download it and the expecte
   - False alarms could discourage people from exercising.
   - Rules tuned on healthy adults may not fit people with limited range of motion.
 - **Mitigations:**
-  - An "unsure" outcome when the margin is small.
+  - An "unsure" outcome when the margin is small. [not done]
   - A visibility gate.
-  - Per-patient thresholds set by the physio.
+  - Per-patient thresholds set by the physio. [not done: no interface]
   - No diagnosis and no exercise prescription.
 
 ## 8. Limitations (to keep in the write-up)
@@ -124,9 +128,9 @@ Data is not committed. `scripts/` documents where to download it and the expecte
 1. 01 angles ✓, 02 reps ✓, 03 metrics ✓ (unit tests pass).
 2. 04 data loader. Blocked by: data download.
 3. 05 pose extraction, then 06 E1.
-4. 07 rules, then the `prereg-v1` tag.
+4. 07 rules, then the `prereg-v1` tag. [changed: commits 4cb38ae/3c8b0b1, no tag]
 5. 08 E2/E3.
-6. 09 E4 (KIMORE).
+6. 09 E4 (KIMORE). [not done]
 7. 10 demo, README, Devpost write-up. Due before the deadline (~08:00 TR, 7 Dec).
 
 ## References
@@ -134,7 +138,7 @@ Data is not committed. `scripts/` documents where to download it and the expecte
 - R2. Şikayetvar, Sağlık Bakanlığı "fizik tedavi" complaints category (accessed 2026-12-06).
 - R3. Straub RK, Powers CM. A Biomechanical Review of the Squat Exercise: Implications for Clinical Practice. Int J Sports Phys Ther. 2024;19(4):490-501. PMID 38576836.
 - R4. Boyd J, Milton K. The Undervalued Lunge. NSCA Personal Training Quarterly 4(4):44-49.
-- R5. (authors to verify) REHAB24-6: Physical Therapy Dataset for Analyzing Pose Estimation Methods. SISAP 2024, LNCS. doi:10.1007/978-3-031-75823-2_2. Data: doi:10.5281/zenodo.13305826.
+- R5. Černek A., Sedmidubsky J., Budikova P. REHAB24-6: Physical Therapy Dataset for Analyzing Pose Estimation Methods. SISAP 2024, LNCS. doi:10.1007/978-3-031-75823-2_2. Data: doi:10.5281/zenodo.13305826 (Zenodo authors: Černek, Sedmidubsky, Budikova, Jánošová, Katzer, Procházka; verified on the Zenodo record).
 - R6. FitnessGram 90° push-up test protocol (Cooper Institute).
 - R7. Google MediaPipe Pose Landmarker (BlazePose). Bazarevsky V. et al., BlazePose: On-device Real-time Body Pose tracking, arXiv:2006.10204 (2020).
 - R8. When Does Exercise-Specific Joint Selection Help? An Audit of Evaluation and Control Design. arXiv:2610.01188 (2026).
