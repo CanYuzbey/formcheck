@@ -1,4 +1,5 @@
-"""Evaluation metrics. Within-person AUROC is primary (see arXiv 2610.01188)."""
+"""Evaluation metrics. Within-person AUROC is primary: pooled AUROC can reward telling people apart rather than reps; arXiv 2610.01188
+reports such a gap for one learner but does not claim either metric is universally right."""
 import numpy as np
 from sklearn.metrics import roc_auc_score
 

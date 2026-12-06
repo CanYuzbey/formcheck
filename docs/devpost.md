@@ -5,7 +5,8 @@
 ## Inspiration: the problem and whose problem it is
 In Turkey, getting a hospital appointment is hard: in a 2026 survey of 1,279 family physicians by the Turkish Medical
 Association (TTB), 95.7% said they always or sometimes cannot find a hospital appointment for their patients (the
-survey covers hospital appointments in general, not physiotherapy specifically). Physiotherapy waits are a complaint
+survey covers hospital appointments in general, not physiotherapy specifically; TTB itself says it is not nationally
+representative, and we know the survey through a news report, not its own page). Physiotherapy waits are a complaint
 category of their own on the Turkish consumer-complaint site Şikayetvar. Meanwhile patients are sent home with a sheet of exercises, and nobody checks whether
 the squat, lunge or arm raise is done correctly until the next visit.
 
@@ -45,9 +46,12 @@ correct/incorrect label shown next to FormCheck's verdict for every repetition.
 - **Rules:** one rule per exercise with a cited source (NSCA lunge guide, NHS exercise leaflets, FitnessGram push-up
   protocol, Straub & Powers 2024 squat review). If the source gives a number we use it; if it gives only a direction
   ("do not lean"), the threshold is fitted on three development people only. Source check (2026-12-06): the leg
-  abduction leaflet (South Tees NHS, "keep the upper body straight and do not lean") is verified; the arm abduction and
-  arm VW rules are a common physiotherapy cue, but the cited leaflet wording could not be verified; the squat, lunge
-  and push-up sources were not re-checked. No physiotherapist has reviewed the rules or the Turkish texts yet.
+  abduction leaflet (South Tees NHS, "keep the upper body straight and do not lean") and the lunge source (NSCA: lower
+  until both knees are at about 90 degrees) support their rules; the squat "knees not past toes" cue is a common coaching
+  cue that Straub & Powers 2024 does not support (the NSCA text states it for the lunge), and current literature does not
+  treat forward knee travel as an error in itself; the push-up 160 degree line is our own threshold (FitnessGram gives
+  only "straight line"); the arm abduction and arm VW rules are common physiotherapy cues that are not in the cited
+  NHS shoulder leaflet. No physiotherapist has reviewed the rules or the Turkish texts yet.
 - **No model trained for the product.** With 10 people in the only public labelled dataset with video and motion
   capture, learned classifiers pick up person-specific shortcuts; rules are explainable, and each threshold is an
   explicit number a physiotherapist could adjust for one patient (there is no editing interface yet).
@@ -90,7 +94,11 @@ data); all 5 are ranked perfectly, so the bootstrap CI is degenerate, not a sign
 
 - **Validated (95% CI lower bound > 0.5):** push-up (camera 17 CI degenerate), squat, leg abduction on both cameras;
   arm abduction on camera 18 only, so with the camera the demo now uses (17) it is not validated and gets no
-  feedback. Arm VW and lunge are not validated; the lunge rule points the wrong way. With 7 test people the bootstrap
+  feedback. Arm VW and lunge are not validated; the lunge rule flags incorrect reps less often than correct ones on camera 17.
+  Exploratory, post hoc explanation (not a code bug): in motion capture the incorrect lunges differ in the front leg (front
+  knee over ankle: test AUROC 0.97), while the rule measures the rear knee (0.585; from 0.03 to 0.84 across test people);
+  in 2D the rear knee is the far leg. We did not swap the rule. The rule was designed on one informative development
+  person (only person 2 has both correct and incorrect lunges). With 7 test people the bootstrap
   CIs may be too narrow.
 - **Pre-registered rule test** (Fisher exact, violation at the deployed threshold more frequent in incorrect reps; run
   late, after the first results): supported for 2/6 rules on camera 17 (squat, leg abduction) and 4/6 on camera 18
@@ -150,8 +158,8 @@ Turkish texts.
   - *Camera angle:* accuracy depends on where the phone is placed (E1); a bad angle silently degrades results unless
     the visibility gate catches it (the gate itself is not evaluated). Our placement guidance follows the rule
     definitions and is untested.
-  - *Unreviewed advice:* no physiotherapist has reviewed the rules or the Turkish sentences; two rules rest on a source
-    whose wording we could not verify.
+  - *Unreviewed advice:* no physiotherapist has reviewed the rules or the Turkish sentences; the arm rules are not in
+    their cited leaflet, and the squat cue (knees not past toes) is not supported by the squat review we cite.
   - *False alarms on push-ups:* at the literature threshold the push-up rule flags 48% of correct reps on camera 17.
   - *Different cameras:* thresholds were calibrated on the two lab cameras, never on a laptop or phone.
 - **Mitigations in the demo:** visibility gate with "not sure, ask your physiotherapist"; no feedback at all for
@@ -167,7 +175,8 @@ Turkish texts.
   source camera was chosen after the results were known. All listed in Amendments 2 and 3.
 - Pre-registration evidence is commit order only (no tags, commits minutes apart).
 - No physiotherapist or clinician has reviewed the rules, thresholds or Turkish feedback texts.
-- Rule sources: one verified (leg abduction), one could not be verified (arm abduction, arm VW), three not re-checked.
+- Rule sources: leg abduction and lunge are supported by their sources; the squat cue is not supported by S1; the
+  push-up 160 degrees is our own threshold; the arm rules are not in the cited shoulder leaflet.
 - The visibility gate is not evaluated; the push-up result on camera 17 rests on 5 people.
 - Rep-count numbers use a counting window derived from the annotations (optimistic); full-video counts are higher.
 - One lab, two fixed cameras, one set of clothes and rooms. No test on Turkish home videos or real phones.

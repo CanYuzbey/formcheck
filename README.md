@@ -13,8 +13,10 @@ Built for *AI for Medicine: A Global Student Hackathon on the Future of Care* (D
   order is our only evidence that the rules were frozen before test results; it cannot prove that test data were not
   looked at earlier.
 - **Rule registry and sources:** [docs/rules.md](docs/rules.md), [src/formcheck/rules.py](src/formcheck/rules.py).
-  One source is verified (leg abduction), the shoulder-leaflet source of two rules could not be verified, three were
-  not re-checked (details in docs/rules.md). No physiotherapist has reviewed the rules or the Turkish texts.
+  Source check (2026-12-06, details in docs/rules.md): leg abduction (S3) and lunge (S2: both knees about 90°) are
+  supported by their sources; the squat cue is a common coaching cue, not supported by S1 (S2 states it for the lunge);
+  the push-up line is from S5 but the 160° threshold is our own; the shoulder leaflet (S4) does not contain the arm
+  rules. No physiotherapist has reviewed the rules or the Turkish texts.
 
 ## Results at a glance
 
@@ -57,8 +59,19 @@ Fisher p; CMH is mentioned where it disagrees or points the other way. All input
 
 What this shows:
 - **Validated (CI lower bound > 0.5):** push-up (camera 17 CI degenerate, see \*), squat and leg abduction on both
-  cameras; arm abduction on camera 18 only (camera 17: [0.46, 0.71]). Arm VW and lunge are not; the lunge rule points
-  the wrong way (incorrect reps violate it *less* often). With 7 test persons the bootstrap CIs may be too narrow, so
+  cameras; arm abduction on camera 18 only (camera 17: [0.46, 0.71]). Arm VW and lunge are not; on camera 17 the lunge rule
+  flags incorrect reps *less* often than correct ones (Fisher, CMH OR 0.34). **Why (exploratory, post hoc; not a bug in
+  the code, checked after the test results were seen):** in mocap 3D the incorrect lunges differ in the *front* leg, not
+  the rear leg the rule measures. Rear-knee minimum (the rule): dev AUROC 0.77, test 0.585, and per test person from 0.03
+  (person 7) to 0.84 (person 8). Front knee over ankle, maximum: dev 1.00, test 0.97; front-knee minimum: 0.06 / 0.06
+  (i.e. lower in incorrect reps). In 2D the rear knee is the far leg, probably partly hidden (not tested), and the rule
+  falls below 0.5 (0.40-0.46 across the four 2D inputs). Front knee over ankle was in the v0 candidate list
+  ([docs/rules.md](docs/rules.md)); on MediaPipe it reaches only 0.68 (camera 18) and 0.67 (camera 17), against 0.93 on mocap 2D camera 18.
+  We did not swap the rule and report it as validated. Limitation: the rule was designed on one informative development
+  person (person 1 has no lunge data, person 3 did every lunge incorrectly, so only person 2 has both classes). The
+  dataset page, as read in the audit, says a physiotherapist suggested different mistakes for each subject, so
+  "incorrect" is not one error per exercise, which fits the per-person spread here; one fixed rule per exercise cannot
+  capture that. With 7 test persons the bootstrap CIs may be too narrow, so
   "validated" here means "separated reps on these 7 people", not more.
 - **What the demo uses (changed after the results, Amendment 3):** each exercise takes its threshold from the lab
   camera that mostly films it from near the recommended view: camera 17 (front) for arm abduction, arm VW and leg
@@ -240,9 +253,11 @@ so E3 can be re-run without the videos: `python eval/e3_correctness.py results/c
    ahead, so the demo uses a streaming version (causal 0.3 s moving average, same 1 s minimum period, its own
    dev-selected prominence; `src/formcheck/stream_reps.py` is its Python port).
 4. **Rules:** one frozen rule per exercise, each tied to a cited source (NSCA, NHS leaflets, FitnessGram, Straub &
-   Powers 2024). Verification (2026-12-06): the leg abduction source (South Tees NHS) is verified; for arm abduction
-   and arm VW the rule is a common physiotherapy cue, but the cited leaflet wording could not be verified; the squat,
-   lunge and push-up sources were not re-checked ([docs/rules.md](docs/rules.md)). Thresholds are either the
+   Powers 2024). Verification (2026-12-06): the leg abduction source (South Tees NHS) and the lunge source (S2, both
+   knees about 90°) support their rules; arm abduction and arm VW are common physiotherapy cues that are not in the cited
+   leaflet; the squat cue is a common coaching cue that S1 does not support (S2 states it for the lunge) and current
+   literature does not treat forward knee travel as an error in itself; the push-up 160° is our own threshold
+   (S5 gives only "straight line") ([docs/rules.md](docs/rules.md)). Thresholds are either the
    literature number or, where the source gives only a direction ("do not lean"), fitted on development persons 1–3
    only (Youden).
 5. **Feedback:** the rule's Turkish sentence; "not sure, ask your physiotherapist" when the landmarks the rule needs
@@ -266,7 +281,7 @@ Thresholds come from `demo/config.json`, produced by `eval/export_demo_config.py
   known (Amendment 3). That camera films the recommended view in only about half of the reps (Amendment 4). Feedback is
   given for push-up, leg abduction and squat; arm abduction, arm VW and lunge show "rule not validated, no feedback".
 - **Rule panel:** shows the rule, its source with a "source verified" or "unverified source" badge (arm abduction, arm
-  VW), the source camera, the threshold, test AUROC with CI, and sensitivity/specificity at that threshold. (right/left) can be chosen for arm abduction, leg abduction and lunge; default right, as in the dataset.
+  VW and squat), the source camera, the threshold, test AUROC with CI, and sensitivity/specificity at that threshold. (right/left) can be chosen for arm abduction, leg abduction and lunge; default right, as in the dataset.
 - **Camera placement** is shown per exercise: side view for squat, lunge and push-up, because those rules measure
   sagittal quantities (knee over ankle, knee angle, body line); front view for leg abduction, arm abduction and arm VW
   (sideways trunk lean, arm height). This guidance comes from the rule definitions, not from our evaluation, and it has
@@ -287,8 +302,8 @@ Serve locally: `python -m http.server -d demo 8000` → http://localhost:8000. H
   demo's per-exercise source camera was chosen after the results were known (Amendment 3).
 - Pre-registration rests on commit order only (no tags; commits minutes apart).
 - No physiotherapist or clinician has reviewed the rules, thresholds or Turkish feedback texts.
-- Rule sources: only S3 (leg abduction) is verified; the S4 wording behind arm abduction and arm VW could not be
-  verified; S1, S2, S5 were not re-checked.
+- Rule sources: S3 (leg abduction) and S2 (lunge) support their rules; the squat cue is not supported by S1; the
+  push-up 160° is our own threshold; the arm rules are not in the cited S4 leaflet (levels 2 and 3 not checked).
 - Push-up on camera 17: AUROC 1.00 from 5 test persons, degenerate CI; at the literature threshold it flags 48% of
   correct push-up reps (specificity 0.52).
 - The visibility gate ("not sure, ask your physiotherapist") is not evaluated.

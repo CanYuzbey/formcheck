@@ -68,18 +68,26 @@ SOURCE_CAMERA = {1: 17, 2: 17, 3: 17, 4: 17, 5: 18, 6: 18}
 VIEW_REPS = {1: (88, 178), 2: (109, 208), 3: (96, 96), 4: (116, 210), 5: (88, 174), 6: (98, 191)}
 VIEW_TR = {1: 'önden', 2: 'önden', 3: 'yandan', 4: 'önden', 5: 'yandan', 6: 'yandan'}
 VIEW_EN = {1: 'from the front', 2: 'from the front', 3: 'from the side', 4: 'from the front', 5: 'from the side', 6: 'from the side'}
-# Whether the cited source's wording was checked in the audit (True / False / None = not re-checked).
-SOURCE_VERIFIED = {1: False, 2: False, 3: None, 4: True, 5: None, 6: None}
-_S4_TR = ('S4 (NHS omuz egzersizi broşürleri) ifadesi doğrulanamadı: WWL "Shoulder Exercises Level 1" broşürünün okunabilen '
-          'kısmında gövdeyi yana yatırmama ya da "rahatça gidebildiğin kadar" talimatı yok.')
-_S4_EN = ('Source S4 (NHS shoulder leaflets) could not be verified: the readable part of the WWL "Shoulder Exercises Level 1" '
-          'leaflet has no trunk-lean or "as far as comfortable" instruction.')
-_NC_TR = 'Kaynak bu denetimde yeniden kontrol edilmedi.'
-_NC_EN = 'Source not re-checked in this audit.'
-SOURCE_NOTE_TR = {1: _S4_TR, 2: _S4_TR, 3: _NC_TR, 5: _NC_TR, 6: _NC_TR,
+# Whether the cited source's wording supports the rule (True / False / None = partly: see the note).
+# Checked 2026-12-06 (web pass against the primary pages): S2 and S3 support their rules; the S4 leaflet has no matching cue;
+# the squat cue is not in S1; S5 gives the straight line but not the 160 deg number.
+SOURCE_VERIFIED = {1: False, 2: False, 3: None, 4: True, 5: True, 6: False}
+_S4_TR = ('Kural, alıntılanan S4 broşüründe yok: WWL "Shoulder Exercises Level 1" broşüründe ayakta kol kaldırma, gövdeyi yana '
+          'yatırmama ya da "rahatça gidebildiğin kadar" talimatı yok (Seviye 2 ve 3 kontrol edilmedi). Kural yaygın bir fizyoterapi ipucu.')
+_S4_EN = ('The rule is not in the cited S4 leaflet: WWL "Shoulder Exercises Level 1" has no standing arm raise, trunk-lean or '
+          '"as far as comfortable" instruction (levels 2 and 3 not checked). The rule is a common physiotherapy cue.')
+SOURCE_NOTE_TR = {1: _S4_TR, 2: _S4_TR,
+                  3: 'S5 (FitnessGram): "baştan ayak parmaklarına düz çizgi" ve dirsekler 90° var; 160° eşiği S5\'te yok, projenin kendi seçimi.',
+                  5: 'S2 (NSCA, Boyd ve Milton): inerken iki diz de yaklaşık 90° olmalı; arka diz kuralı bununla uyumlu.',
+                  6: 'Yaygın bir koçluk ipucu; S1\'de (Straub ve Powers 2024) yok: öne eğik kaval kemiği orada bir doz değişkeni, başlı başına hata değil. '
+                     'S2 aynı ipucunu hamle için söylüyor.',
                   4: 'S3 doğrulandı: South Tees NHS "Hip abduction in standing" broşürü, "Keep the upper body straight and do not lean" '
                      '(https://www.southtees.nhs.uk/resources/hip-abduction-in-standing/).'}
-SOURCE_NOTE_EN = {1: _S4_EN, 2: _S4_EN, 3: _NC_EN, 5: _NC_EN, 6: _NC_EN,
+SOURCE_NOTE_EN = {1: _S4_EN, 2: _S4_EN,
+                  3: 'S5 (FitnessGram) says straight line head to toes and elbows to 90 deg; the 160 deg threshold is not in S5, it is our own choice.',
+                  5: 'S2 (NSCA, Boyd and Milton) says lower until both knees are at about 90 deg; the rear-knee rule is consistent with it.',
+                  6: 'A common coaching cue, not supported by S1 (Straub and Powers 2024): forward tibial inclination is a dosing variable there, '
+                     'not an error in itself. S2 states the cue for the lunge.',
                   4: 'S3 verified: South Tees NHS "Hip abduction in standing": "Keep the upper body straight and do not lean" '
                      '(https://www.southtees.nhs.uk/resources/hip-abduction-in-standing/).'}
 # demo clip: demo/assets/squat_PM105_c18.mp4 = frames 780-1300 and 1690-2380 of PM_105 camera 18 (see README)
