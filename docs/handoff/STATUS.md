@@ -49,3 +49,14 @@ Telefon kamerasıyla evde yapılan fizik tedavi egzersizinin formunu kontrol ede
 6. **Demo:** statik sayfa, MediaPipe Tasks JS, kamera veya örnek klip, Türkçe geri bildirim, kurulum yok. **README** ve **Devpost metni** de yazılacak.
 7. Repo görünürlüğü (Can) ve Emir daveti (Can).
 8. Teslim: proje sayfasına göre ~7 Aralık 08:00 TR.
+
+## Güncelleme (6 Aralık 2026 akşam): MediaPipe kolu tamamlandı
+- 130 video MediaPipe full ile işlendi (`results/cache/mp_full`, git dışı). GT 2D ile kare farkı en fazla 1 (son kare); kamera 18 "transposed" videolar GT 2D ile aynı koordinat düzleminde.
+- `python eval/run_all.py` tüm sonuçları üretiyor; özet `results/SUMMARY.md`, README "Results at a glance".
+- E3 kural ortalaması: mocap 3D 0,773; mocap 2D 0,694/0,695; MediaPipe 2D 0,686 (c17) / 0,689 (c18). Kaybın çoğu 3D→2D'den geliyor, MediaPipe'ın ek maliyeti çok küçük.
+- 4/6 kural MediaPipe ile test kişilerinde çalışıyor (CI > 0,5 en az bir kamerada): şınav, squat, bacak açma, kol açma. Kol VW ve lunge çalışmıyor.
+- Sabit eşikte duyarlılık düşük (squat c18: 0,46 / 0,87). Kişiler arası taban farkı büyük.
+- E1: genel medyan 4,8°, MAE 8,4°, p90 15,7°. Profil görüşte ve dirsek/omuzda hata büyük.
+- E2: MediaPipe sayım hatası set başına 2,6 (c17) / 3,0 (c18); squat c18 0,33.
+- Demo: tarayıcı skorları Python ile uyumlu; örnek klipte 11/11 tekrar sayılıyor, sabit eşik 6 yanlış tekrarın hiçbirini işaretlemiyor (README'de açıkça yazıyor).
+- Prereg Amendment 1 (`docs/prereg.md`): mocap-2D kolu, MediaPipe-3D keşif kolu, E2 ayrıntıları, tekrar sınırı değişikliği (test IoU görüldükten sonra).

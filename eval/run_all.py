@@ -23,7 +23,7 @@ def summary():
     arms = [('mocap3d', 'mocap 3D'), ('mocap2d_c17', 'mocap 2D cam17'), ('mocap2d_c18', 'mocap 2D cam18'),
             ('mp_c17', 'MediaPipe 2D cam17'), ('mp_c18', 'MediaPipe 2D cam18'), ('mpworld_c17', 'MediaPipe 3D world cam17 (exploratory)'),
             ('mpworld_c18', 'MediaPipe 3D world cam18 (exploratory)')]
-    E3 = {a: json.load(open(os.path.join(REPO, 'results', f'e3_{a}.json', encoding='utf-8'))) for a, _ in arms if os.path.exists(os.path.join(REPO, 'results', f'e3_{a}.json'))}
+    E3 = {a: json.load(open(os.path.join(REPO, 'results', f'e3_{a}.json'), encoding='utf-8')) for a, _ in arms if os.path.exists(os.path.join(REPO, 'results', f'e3_{a}.json'))}
     exs = [k for k in next(iter(E3.values())) if k.startswith('Ex')]
     L += ['## E3: rule score, within-person AUROC by input (primary metric)', '']
     hdr = ['Exercise', 'rule'] + [lab for a, lab in arms if a in E3]

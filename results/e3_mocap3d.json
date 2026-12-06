@@ -44,12 +44,12 @@
    "pooled_auroc": 0.597
   },
   "ml_gbm_loso": {
-   "within_auroc": 0.671,
+   "within_auroc": 0.663,
    "ci": [
-    0.443,
-    0.867
+    0.435,
+    0.862
    ],
-   "pooled_auroc": 0.609
+   "pooled_auroc": 0.605
   }
  },
  "Ex2 arm VW": {
@@ -314,12 +314,12 @@
     0.825,
     0.968
    ],
-   "pooled_auroc": 0.882
+   "pooled_auroc": 0.883
   }
  },
  "mean_rule_within_auroc": 0.773,
  "mean_ml_lr_loso_within_auroc": 0.928,
- "mean_ml_gbm_loso_within_auroc": 0.814,
+ "mean_ml_gbm_loso_within_auroc": 0.812,
  "mean_ml_lr_devtrained_within_auroc": 0.844,
  "mean_ml_gbm_devtrained_within_auroc": 0.667
 }

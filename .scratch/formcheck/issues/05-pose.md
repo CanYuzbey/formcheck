@@ -5,3 +5,4 @@ Blocked by: 04
 Container CPU; subsample if needed; record per-frame visibility.
 
 ## Comments
+- 2026-12-06: done; see results/SUMMARY.md and docs/handoff/STATUS.md (Güncelleme).

@@ -1,0 +1,239 @@
+{
+ "visibility_min": 0.5,
+ "source_camera": 18,
+ "exercises": {
+  "1": {
+   "name_tr": "Kol yana açma",
+   "name_en": "arm abduction",
+   "rule": "keep_body_still",
+   "source": "S4 (NHS shoulder leaflet: no trunk lean)",
+   "feedback_tr": "Kolunu kaldırırken gövdeni sabit tut, yana yatma.",
+   "feedback_en": "Keep your trunk still while raising the arm; do not lean.",
+   "threshold": 2.209,
+   "threshold_kind": "calibrated",
+   "auroc": 0.645,
+   "auroc_ci": [
+    0.6,
+    0.686
+   ],
+   "auroc_source": "camera 18, test persons 4-10",
+   "validated": true,
+   "sens": 0.707,
+   "spec": 0.5,
+   "direction": "max",
+   "min_depth": 25,
+   "side": "r",
+   "vis_joints": [
+    "r_shoulder",
+    "r_hip",
+    "r_ankle"
+   ]
+  },
+  "2": {
+   "name_tr": "Kol V-W",
+   "name_en": "arm VW",
+   "rule": "full_arm_raise",
+   "source": "S4 (raise arms as far as comfortable)",
+   "feedback_tr": "Kollarını daha yukarı kaldır.",
+   "feedback_en": "Raise your arms higher.",
+   "threshold": -0.944,
+   "threshold_kind": "calibrated",
+   "auroc": 0.557,
+   "auroc_ci": [
+    0.364,
+    0.763
+   ],
+   "auroc_source": "camera 18, test persons 4-10",
+   "validated": false,
+   "sens": 0.455,
+   "spec": 0.569,
+   "direction": "max",
+   "min_depth": 50,
+   "side": "r",
+   "vis_joints": [
+    "l_shoulder",
+    "r_shoulder",
+    "l_wrist",
+    "r_wrist"
+   ]
+  },
+  "3": {
+   "name_tr": "Şınav",
+   "name_en": "push-up",
+   "rule": "straight_body_line",
+   "source": "S5 (FitnessGram: straight line head to heels)",
+   "feedback_tr": "Kalçanı düşürme ya da kaldırma; omuz-kalça-ayak bileği düz bir çizgi olsun.",
+   "feedback_en": "Do not let the hips sag or pike; keep shoulder-hip-ankle in a straight line.",
+   "threshold": 0.0,
+   "threshold_kind": "literature",
+   "auroc": 0.942,
+   "auroc_ci": [
+    0.83,
+    1.0
+   ],
+   "auroc_source": "camera 18, test persons 4-10",
+   "validated": true,
+   "sens": 0.294,
+   "spec": 1.0,
+   "direction": "min",
+   "min_depth": 40,
+   "side": "r",
+   "vis_joints": [
+    "l_shoulder",
+    "l_hip",
+    "l_ankle",
+    "r_shoulder",
+    "r_hip",
+    "r_ankle"
+   ]
+  },
+  "4": {
+   "name_tr": "Bacak yana açma",
+   "name_en": "leg abduction",
+   "rule": "no_trunk_lean",
+   "source": "S3 (NHS hip abduction: keep upper body straight, do not lean)",
+   "feedback_tr": "Bacağını açarken gövdeni dik tut, yana eğilme.",
+   "feedback_en": "Keep your upper body upright while lifting the leg; do not lean sideways.",
+   "threshold": 12.101,
+   "threshold_kind": "calibrated",
+   "auroc": 0.771,
+   "auroc_ci": [
+    0.706,
+    0.827
+   ],
+   "auroc_source": "camera 18, test persons 4-10",
+   "validated": true,
+   "sens": 0.469,
+   "spec": 0.855,
+   "direction": "min",
+   "min_depth": 10,
+   "side": "r",
+   "vis_joints": [
+    "l_shoulder",
+    "r_shoulder",
+    "l_hip",
+    "r_hip"
+   ]
+  },
+  "5": {
+   "name_tr": "Hamle (lunge)",
+   "name_en": "lunge",
+   "rule": "rear_knee_90",
+   "source": "S2 (NSCA lunge: lower until knees ~90 deg)",
+   "feedback_tr": "Arka dizini daha çok bük, yaklaşık 90 dereceye kadar in.",
+   "feedback_en": "Bend the rear knee more, down to about 90 degrees.",
+   "threshold": 0.0,
+   "threshold_kind": "literature",
+   "auroc": 0.419,
+   "auroc_ci": [
+    0.232,
+    0.564
+   ],
+   "auroc_source": "camera 18, test persons 4-10",
+   "validated": false,
+   "sens": 0.323,
+   "spec": 0.574,
+   "direction": "min",
+   "min_depth": 30,
+   "side": "r",
+   "vis_joints": [
+    "l_hip",
+    "l_knee",
+    "l_ankle",
+    "r_hip",
+    "r_knee",
+    "r_ankle"
+   ]
+  },
+  "6": {
+   "name_tr": "Squat (çömelme)",
+   "name_en": "squat",
+   "rule": "knee_over_ankle",
+   "source": "S1/S2 (tibia position; knee not past toes)",
+   "feedback_tr": "Dizlerini ayak parmaklarının önüne çok taşıma, kalçanı geriye it.",
+   "feedback_en": "Do not push the knees far past the toes; sit the hips back.",
+   "threshold": 0.559,
+   "threshold_kind": "calibrated",
+   "auroc": 0.8,
+   "auroc_ci": [
+    0.693,
+    0.926
+   ],
+   "auroc_source": "camera 18, test persons 4-10",
+   "validated": true,
+   "sens": 0.455,
+   "spec": 0.872,
+   "direction": "min",
+   "min_depth": 20,
+   "side": "r",
+   "vis_joints": [
+    "l_knee",
+    "l_ankle",
+    "r_knee",
+    "r_ankle"
+   ]
+  }
+ },
+ "sample": {
+  "src": "assets/squat_PM105_c18.mp4",
+  "exercise": 6,
+  "reps": [
+   [
+    10,
+    105,
+    1
+   ],
+   [
+    135,
+    235,
+    1
+   ],
+   [
+    236,
+    340,
+    1
+   ],
+   [
+    341,
+    430,
+    1
+   ],
+   [
+    431,
+    515,
+    1
+   ],
+   [
+    531,
+    621,
+    0
+   ],
+   [
+    681,
+    781,
+    0
+   ],
+   [
+    782,
+    891,
+    0
+   ],
+   [
+    892,
+    1006,
+    0
+   ],
+   [
+    1007,
+    1111,
+    0
+   ],
+   [
+    1112,
+    1201,
+    0
+   ]
+  ],
+  "caption": "Örnek: REHAB24-6, kişi 6 (test kişisi), squat, kamera 18; 5 doğru + 6 yanlış tekrar (veri etiketi). Sample: REHAB24-6 person 6 (held-out), squat, camera 18."
+ }
+}

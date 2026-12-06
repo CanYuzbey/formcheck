@@ -206,7 +206,8 @@ function logRep(res, frame){
 function reset(){ state = newState(); $('count').textContent = '0'; $('log').querySelector('tbody').innerHTML = '';
   const e = CFG.exercises[curEx()];
   $('ruleinfo').innerHTML = `Kural / rule: <b>${e.rule}</b> (${e.source}). Eşik / threshold ${e.threshold.toFixed(2)} (${e.threshold_kind}). ` +
-    `Test AUROC (MediaPipe, ${e.auroc_source}): ${e.auroc.toFixed(2)} ` + (e.validated ? '<span class="badge">validated</span>' : '<span class="badge no">not validated</span>');
+    `Test AUROC (MediaPipe, ${e.auroc_source}): ${e.auroc.toFixed(2)} ` + (e.validated ? '<span class="badge">validated</span>' : '<span class="badge no">not validated</span>') +
+    `<br>Bu eşikte, test kişilerinde yakalanan yanlış tekrar: %${Math.round(e.sens*100)} · doğru olarak bırakılan doğru tekrar: %${Math.round(e.spec*100)}. "İyi" demesi formun kesin doğru olduğu anlamına gelmez. / At this threshold on held-out people: sensitivity ${e.sens.toFixed(2)}, specificity ${e.spec.toFixed(2)}.`;
   showFeedback({cls:'', tr:'Hazır. Egzersize başla.', en:'Ready. Start exercising.'}); }
 
 function draw(lms, w, h){

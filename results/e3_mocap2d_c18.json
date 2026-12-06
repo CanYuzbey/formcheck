@@ -1,0 +1,325 @@
+{
+ "Ex1 arm abduction": {
+  "n_test": 114,
+  "incorrect_rate": 0.509,
+  "rule": "keep_body_still",
+  "rule_source": "S4 (NHS shoulder leaflet: no trunk lean)",
+  "threshold_kind": "calibrated",
+  "threshold": 3.758,
+  "calibrated_threshold": 3.758,
+  "rule_auc": {
+   "within_auroc": 0.509,
+   "ci": [
+    0.364,
+    0.615
+   ],
+   "pooled_auroc": 0.494
+  },
+  "sens_deployed": 0.328,
+  "spec_deployed": 0.679,
+  "sens_calibrated": 0.328,
+  "spec_calibrated": 0.679,
+  "ml_lr_devtrained": {
+   "within_auroc": 0.792,
+   "ci": [
+    0.664,
+    0.906
+   ],
+   "pooled_auroc": 0.697
+  },
+  "ml_lr_loso": {
+   "within_auroc": 0.797,
+   "ci": [
+    0.676,
+    0.918
+   ],
+   "pooled_auroc": 0.647
+  },
+  "ml_gbm_devtrained": {
+   "within_auroc": 0.536,
+   "ci": [
+    0.413,
+    0.648
+   ],
+   "pooled_auroc": 0.545
+  },
+  "ml_gbm_loso": {
+   "within_auroc": 0.735,
+   "ci": [
+    0.559,
+    0.901
+   ],
+   "pooled_auroc": 0.669
+  }
+ },
+ "Ex2 arm VW": {
+  "n_test": 135,
+  "incorrect_rate": 0.57,
+  "rule": "full_arm_raise",
+  "rule_source": "S4 (raise arms as far as comfortable)",
+  "threshold_kind": "calibrated",
+  "threshold": -0.955,
+  "calibrated_threshold": -0.955,
+  "rule_auc": {
+   "within_auroc": 0.543,
+   "ci": [
+    0.363,
+    0.739
+   ],
+   "pooled_auroc": 0.493
+  },
+  "sens_deployed": 0.571,
+  "spec_deployed": 0.466,
+  "sens_calibrated": 0.571,
+  "spec_calibrated": 0.466,
+  "ml_lr_devtrained": {
+   "within_auroc": 0.831,
+   "ci": [
+    0.722,
+    0.903
+   ],
+   "pooled_auroc": 0.683
+  },
+  "ml_lr_loso": {
+   "within_auroc": 0.924,
+   "ci": [
+    0.82,
+    0.988
+   ],
+   "pooled_auroc": 0.808
+  },
+  "ml_gbm_devtrained": {
+   "within_auroc": 0.535,
+   "ci": [
+    0.36,
+    0.677
+   ],
+   "pooled_auroc": 0.406
+  },
+  "ml_gbm_loso": {
+   "within_auroc": 0.828,
+   "ci": [
+    0.717,
+    0.942
+   ],
+   "pooled_auroc": 0.791
+  }
+ },
+ "Ex3 push-up": {
+  "n_test": 59,
+  "incorrect_rate": 0.576,
+  "rule": "straight_body_line",
+  "rule_source": "S5 (FitnessGram: straight line head to heels)",
+  "threshold_kind": "literature",
+  "threshold": 0.0,
+  "calibrated_threshold": 4.251,
+  "rule_auc": {
+   "within_auroc": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ],
+   "pooled_auroc": 0.707
+  },
+  "sens_deployed": 0.559,
+  "spec_deployed": 1.0,
+  "sens_calibrated": 0.5,
+  "spec_calibrated": 1.0,
+  "ml_lr_devtrained": {
+   "within_auroc": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ],
+   "pooled_auroc": 0.984
+  },
+  "ml_lr_loso": {
+   "within_auroc": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ],
+   "pooled_auroc": 0.782
+  },
+  "ml_gbm_devtrained": {
+   "within_auroc": 0.958,
+   "ci": [
+    0.87,
+    1.0
+   ],
+   "pooled_auroc": 0.816
+  },
+  "ml_gbm_loso": {
+   "within_auroc": 0.825,
+   "ci": [
+    0.621,
+    1.0
+   ],
+   "pooled_auroc": 0.706
+  }
+ },
+ "Ex4 leg abduction": {
+  "n_test": 132,
+  "incorrect_rate": 0.371,
+  "rule": "no_trunk_lean",
+  "rule_source": "S3 (NHS hip abduction: keep upper body straight, do not lean)",
+  "threshold_kind": "calibrated",
+  "threshold": 5.454,
+  "calibrated_threshold": 5.454,
+  "rule_auc": {
+   "within_auroc": 0.848,
+   "ci": [
+    0.778,
+    0.917
+   ],
+   "pooled_auroc": 0.776
+  },
+  "sens_deployed": 0.857,
+  "spec_deployed": 0.578,
+  "sens_calibrated": 0.857,
+  "spec_calibrated": 0.578,
+  "ml_lr_devtrained": {
+   "within_auroc": 0.668,
+   "ci": [
+    0.609,
+    0.736
+   ],
+   "pooled_auroc": 0.67
+  },
+  "ml_lr_loso": {
+   "within_auroc": 0.843,
+   "ci": [
+    0.745,
+    0.928
+   ],
+   "pooled_auroc": 0.852
+  },
+  "ml_gbm_devtrained": {
+   "within_auroc": 0.81,
+   "ci": [
+    0.702,
+    0.915
+   ],
+   "pooled_auroc": 0.761
+  },
+  "ml_gbm_loso": {
+   "within_auroc": 0.876,
+   "ci": [
+    0.801,
+    0.939
+   ],
+   "pooled_auroc": 0.841
+  }
+ },
+ "Ex5 lunge": {
+  "n_test": 133,
+  "incorrect_rate": 0.489,
+  "rule": "rear_knee_90",
+  "rule_source": "S2 (NSCA lunge: lower until knees ~90 deg)",
+  "threshold_kind": "literature",
+  "threshold": 0.0,
+  "calibrated_threshold": -17.872,
+  "rule_auc": {
+   "within_auroc": 0.462,
+   "ci": [
+    0.268,
+    0.639
+   ],
+   "pooled_auroc": 0.483
+  },
+  "sens_deployed": 0.215,
+  "spec_deployed": 0.647,
+  "sens_calibrated": 0.754,
+  "spec_calibrated": 0.368,
+  "ml_lr_devtrained": {
+   "within_auroc": 0.692,
+   "ci": [
+    0.504,
+    0.847
+   ],
+   "pooled_auroc": 0.691
+  },
+  "ml_lr_loso": {
+   "within_auroc": 0.821,
+   "ci": [
+    0.684,
+    0.912
+   ],
+   "pooled_auroc": 0.757
+  },
+  "ml_gbm_devtrained": {
+   "within_auroc": 0.505,
+   "ci": [
+    0.293,
+    0.659
+   ],
+   "pooled_auroc": 0.47
+  },
+  "ml_gbm_loso": {
+   "within_auroc": 0.907,
+   "ci": [
+    0.845,
+    0.96
+   ],
+   "pooled_auroc": 0.774
+  }
+ },
+ "Ex6 squat": {
+  "n_test": 122,
+  "incorrect_rate": 0.361,
+  "rule": "knee_over_ankle",
+  "rule_source": "S1/S2 (tibia position; knee not past toes)",
+  "threshold_kind": "calibrated",
+  "threshold": 0.633,
+  "calibrated_threshold": 0.633,
+  "rule_auc": {
+   "within_auroc": 0.806,
+   "ci": [
+    0.709,
+    0.922
+   ],
+   "pooled_auroc": 0.853
+  },
+  "sens_deployed": 0.659,
+  "spec_deployed": 0.859,
+  "sens_calibrated": 0.659,
+  "spec_calibrated": 0.859,
+  "ml_lr_devtrained": {
+   "within_auroc": 0.907,
+   "ci": [
+    0.828,
+    0.97
+   ],
+   "pooled_auroc": 0.849
+  },
+  "ml_lr_loso": {
+   "within_auroc": 0.971,
+   "ci": [
+    0.95,
+    0.989
+   ],
+   "pooled_auroc": 0.846
+  },
+  "ml_gbm_devtrained": {
+   "within_auroc": 0.599,
+   "ci": [
+    0.428,
+    0.763
+   ],
+   "pooled_auroc": 0.635
+  },
+  "ml_gbm_loso": {
+   "within_auroc": 0.829,
+   "ci": [
+    0.711,
+    0.934
+   ],
+   "pooled_auroc": 0.832
+  }
+ },
+ "mean_rule_within_auroc": 0.695,
+ "mean_ml_lr_loso_within_auroc": 0.893,
+ "mean_ml_gbm_loso_within_auroc": 0.833,
+ "mean_ml_lr_devtrained_within_auroc": 0.815,
+ "mean_ml_gbm_devtrained_within_auroc": 0.657
+}

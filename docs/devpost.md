@@ -16,7 +16,17 @@ that each cite a source, an evaluation anyone can re-run against motion capture,
 the browser with no install and no upload.
 
 ## What it does
-METHOD_PLACEHOLDER
+Point a phone or laptop camera at yourself, pick the exercise, and exercise. FormCheck:
+1. finds 33 body landmarks per frame with MediaPipe Pose (in the browser; the video never leaves the device),
+2. turns them into joint angles (knee, hip, elbow, shoulder, trunk lean, body line, knee-over-ankle),
+3. counts repetitions from the main angle of the exercise,
+4. checks each repetition against one rule with a cited source, and says in Turkish what to fix
+   ("Bacağını açarken gövdeni dik tut, yana eğilme" - keep your upper body upright while lifting the leg),
+5. says "not sure, ask your physiotherapist" when the body parts the rule needs are not clearly visible, and gives no
+   feedback at all for the two exercises whose rule failed our evaluation.
+
+The demo opens with a held-out clip from the dataset (a person the rules never saw), with the dataset's own
+correct/incorrect label shown next to FormCheck's verdict for every repetition.
 
 ## How we built it
 - **Pose:** Google MediaPipe Pose Landmarker (full), 33 landmarks per frame, in Python for evaluation and in the
@@ -32,7 +42,50 @@ METHOD_PLACEHOLDER
   change a threshold for one patient.
 
 ## Evaluation
-EVAL_PLACEHOLDER
+Everything below is reproducible with one command (`python eval/run_all.py`) from public data; the protocol was
+pre-registered and the rules frozen (commits `4cb38ae`, `3c8b0b1`) before any held-out number was computed. Changes
+made later are listed as dated amendments in `docs/prereg.md`, including one made after seeing a test metric.
+
+**Data.** REHAB24-6: 10 healthy adults, 6 exercises, 2 RGB cameras and motion capture, 1,057 usable repetitions
+labelled correct/incorrect. Development persons 1-3 (rule design, threshold fitting); test persons 4-10.
+
+**E3 - correct vs incorrect reps (primary metric: within-person AUROC, person-bootstrap 95% CI).** Within-person,
+because pooled AUROC rewards telling people apart rather than reps.
+
+| Exercise (rule) | Mocap 3D | Mocap 2D cam17 / cam18 | MediaPipe cam17 | MediaPipe cam18 |
+|---|---|---|---|---|
+| Push-up (straight body line) | 1.00 | 1.00 / 1.00 | 1.00 [1.00, 1.00] | 0.94 [0.83, 1.00] |
+| Squat (knee over ankle) | 0.94 | 0.74 / 0.81 | 0.79 [0.58, 0.94] | 0.80 [0.69, 0.93] |
+| Leg abduction (no trunk lean) | 0.86 | 0.85 / 0.85 | 0.84 [0.74, 0.96] | 0.77 [0.71, 0.83] |
+| Arm abduction (keep body still) | 0.76 | 0.69 / 0.51 | 0.60 [0.46, 0.71] | 0.65 [0.60, 0.69] |
+| Arm VW (full arm raise) | 0.50 | 0.44 / 0.54 | 0.49 [0.38, 0.55] | 0.56 [0.36, 0.76] |
+| Lunge (rear knee 90 deg) | 0.58 | 0.45 / 0.46 | 0.40 [0.25, 0.53] | 0.42 [0.23, 0.56] |
+| Mean of 6 | 0.773 | 0.694 / 0.695 | 0.686 | 0.689 |
+| ML baseline: logistic regression, same 3 dev persons | 0.844 | 0.759 / 0.815 | 0.778 | 0.658 |
+| ML baseline: logistic regression, leave-one-subject-out | 0.928 | 0.865 / 0.893 | 0.820 | 0.777 |
+
+- 4 of 6 rules work on held-out people from ordinary video; arm VW and lunge do not (lunge is below chance).
+- The phone's cost is mostly the loss of depth (3D 0.773 to 2D ~0.69); MediaPipe adds almost nothing on top of a
+  perfect 2D projection (0.686/0.689 vs 0.694/0.695).
+- Rules are not better than ML: logistic regression on the same 3 people wins on one camera and loses on the other,
+  and wins clearly with more training people. We use rules for explainability and per-patient editing.
+- At the deployed thresholds sensitivity is low (squat, camera 18: sensitivity 0.46, specificity 0.87). Baselines
+  differ between people, so one threshold for everyone misses incorrect reps.
+
+**E1 - angle accuracy, MediaPipe vs motion capture projected into the same camera (degrees).** Median error: trunk
+lean 1.4/2.3, hip 3.5/3.5, knee 3.9/5.5, shoulder 7.0/7.0, elbow 6.5/8.2 (camera 17/18); overall median 4.8, MAE 8.4,
+90th percentile 15.7. Error is larger when the camera sees the body from the side (camera 17 MAE: front 6.5,
+profile 10.4) and for elbow and shoulder (90th percentile up to 36). Lights on/off did not change error on camera 17.
+
+**E2 - repetition counting.** Mean absolute count error per set (~20 reps): 2.6 (camera 17) and 3.0 (camera 18) with
+MediaPipe, 1.6 with motion capture. Best: squat on camera 18 (0.33; exact in 5 of 6 sets). Worst: leg abduction and
+arm exercises.
+
+**Demo check.** The browser code reproduces the Python rule scores on the sample clip and counts all 11 reps. At the
+fixed threshold it flags none of the 6 incorrect reps, even though 5 of them score above every correct rep of the same
+person. We left this visible.
+
+**Not done:** no patient data (KIMORE download failed), no MediaPipe "heavy" comparison, no home or phone videos.
 
 ## Who benefits, and who could be harmed
 - **Benefits:** patients waiting for or between physiotherapy visits get a rep count and form hints at home; their

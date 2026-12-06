@@ -42,7 +42,7 @@ def main(cam=18):
             name_tr=NAMES_TR[ex], name_en=EXERCISES[ex], rule=rule['name'], source=rule['source'],
             feedback_tr=rule['feedback_tr'], feedback_en=FEEDBACK_EN[ex], threshold=r['threshold'], threshold_kind=r['threshold_kind'],
             auroc=r['rule_auc']['within_auroc'], auroc_ci=r['rule_auc']['ci'], auroc_source=f'camera {cam}, test persons 4-10',
-            validated=bool(r['rule_auc']['ci'][0] > 0.5), direction=DIRECTION[ex], min_depth=e2[k]['min_depth_dev'],
+            validated=bool(r['rule_auc']['ci'][0] > 0.5), sens=r['sens_deployed'], spec=r['spec_deployed'], direction=DIRECTION[ex], min_depth=e2[k]['min_depth_dev'],
             side='r', vis_joints=VIS_JOINTS[ex])
     reps = sample_reps()
     cfg['sample'] = dict(src=SAMPLE['src'], exercise=SAMPLE['exercise'], reps=reps,
