@@ -247,8 +247,8 @@ Thresholds come from `demo/config.json`, produced by `eval/export_demo_config.py
   squat and lunge rules only measure what they claim from the side.
 - **Calibration note:** the thresholds come from the lab cameras of the dataset; none was tested on a laptop or phone
   camera.
-- **Live overlay (camera and sample clip):** dots and lines on the tracked joints, green when MediaPipe's visibility is
-  at least 0.5 and amber/dashed below; the live value of what the current rule measures next to its joint; the rep
+- **Live overlay (camera and sample clip):** thin green lines with small red dots on the tracked joints when MediaPipe's
+  visibility is at least 0.5, amber and dashed below; the live value of what the current rule measures next to its joint; the rep
   count; and a banner with the rule's verdict when a rep ends. Drawing only: the five parity-checked functions are
   unchanged and the sample clip still counts 11 of 11.
 - **Frame outline (live camera only, not evaluated):** the outline is green when head, shoulders, hips, knees and

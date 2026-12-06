@@ -256,9 +256,8 @@ function reset(){ state = newState(); ov = newOverlay(); $('count').textContent 
 
 // ---------- overlay (display only; nothing here feeds the rule score or the evaluated counter) ----------
 const DRAWN = [0,11,12,13,14,15,16,23,24,25,26,27,28,31,32];   // joints that get a dot
-const HOLLOW = new Set([0,15,16,27,28]);                       // head, hands, feet: larger hollow circles
 const FRAME_CORE = [0,11,12,23,24,25,26,27,28], FRAME_PAIRS = [[11,12],[23,24],[25,26],[27,28]];
-const COL = { ok:'#22c55e', unsure:'#fbbf24', bad:'#ef4444', ink:'rgba(10,12,14,.72)' };
+const COL = { bone:'#39ff14', joint:'#ff2d2d', ok:'#22c55e', unsure:'#fbbf24', bad:'#ef4444', ink:'rgba(10,12,14,.72)' };
 const FRAME_OK_MS = 600, FRAME_BAD_MS = 300, JIT_STEP_MS = 90, JIT_WIN_MS = 1000, JIT_MIN_MOVE = 0.04, JIT_REVERSALS = 4, JIT_HOLD_MS = 1500, FLASH_MS = 3000;
 let ov = newOverlay();
 function newOverlay(){ return { frame:'bad', okSince:null, badSince:null, jit:[], jitUntil:-Infinity, flash:null, t:0 }; }
@@ -326,26 +325,16 @@ function liveMeasure(ex, s, lms, side){
 
 function drawSkeleton(lms, w, h){
   const u = Math.min(w, h) / 100, X = i => lms[i].x * w, Y = i => lms[i].y * h;
-  ctx.lineCap = 'round';
-  for (const pass of [0, 1]) for (const [a, b] of EDGES){
+  ctx.lineCap = 'round'; ctx.lineWidth = 0.55 * u;
+  for (const [a, b] of EDGES){
     const sure = confident(lms[a]) && confident(lms[b]);
-    ctx.setLineDash(sure ? [] : [1.6*u, 1.6*u]);
-    ctx.lineWidth = pass ? 0.9*u : 1.5*u; ctx.strokeStyle = pass ? (sure ? COL.ok : COL.unsure) : 'rgba(0,0,0,.45)';
+    ctx.setLineDash(sure ? [] : [1.2*u, 1.2*u]); ctx.strokeStyle = sure ? COL.bone : COL.unsure;
     ctx.beginPath(); ctx.moveTo(X(a), Y(a)); ctx.lineTo(X(b), Y(b)); ctx.stroke();
   }
   ctx.setLineDash([]);
   for (const i of DRAWN){
-    const c = confident(lms[i]) ? COL.ok : COL.unsure;
-    if (HOLLOW.has(i)){
-      const r = (i === 0 ? 3.4 : 2.3) * u;
-      ctx.lineWidth = 1.3*u; ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.arc(X(i), Y(i), r, 0, 7); ctx.stroke();
-      ctx.lineWidth = 0.8*u; ctx.strokeStyle = c; ctx.beginPath(); ctx.arc(X(i), Y(i), r, 0, 7); ctx.stroke();
-    } else {
-      const r = (i > 28 ? 0.9 : 1.4) * u;
-      ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.arc(X(i), Y(i), r + 0.5*u, 0, 7); ctx.fill();
-      ctx.fillStyle = c; ctx.beginPath(); ctx.arc(X(i), Y(i), r, 0, 7); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(X(i), Y(i), r * 0.45, 0, 7); ctx.fill();
-    }
+    ctx.fillStyle = confident(lms[i]) ? COL.joint : COL.unsure;
+    ctx.beginPath(); ctx.arc(X(i), Y(i), (i > 28 ? 0.6 : 0.85) * u, 0, 7); ctx.fill();
   }
 }
 function box(x, y, bw, bh, r, fill){ ctx.fillStyle = fill; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, bw, bh, r); else ctx.rect(x, y, bw, bh); ctx.fill(); }
@@ -413,7 +402,7 @@ function drawHud(lms, s, w, h, mirror){
     const t1 = 'emin / confident', t2 = 'emin değil / uncertain', lw = ctx.measureText(t1).width + ctx.measureText(t2).width + f * 2.6;
     if (!(ov.flash && now < ov.flash.until)){
       box(pad, ly - pad * 0.4, lw, f * 0.55 + pad * 0.8, f * 0.2, COL.ink);
-      let x = pad * 1.6; ctx.fillStyle = COL.ok; ctx.beginPath(); ctx.arc(x + f * 0.2, ly + f * 0.26, f * 0.2, 0, 7); ctx.fill();
+      let x = pad * 1.6; ctx.fillStyle = COL.joint; ctx.beginPath(); ctx.arc(x + f * 0.2, ly + f * 0.26, f * 0.2, 0, 7); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.fillText(t1, x + f * 0.6, ly); x += f * 0.6 + ctx.measureText(t1).width + f * 0.6;
       ctx.fillStyle = COL.unsure; ctx.beginPath(); ctx.arc(x + f * 0.2, ly + f * 0.26, f * 0.2, 0, 7); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.fillText(t2, x + f * 0.6, ly); } }
