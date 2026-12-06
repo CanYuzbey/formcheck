@@ -211,7 +211,7 @@ function finishRep(ex){
   if (!e.validated) verdict = { cls:'warn', tr:'Bu egzersiz için kural doğrulanmadı; geri bildirim verilmiyor.', en:'Rule not validated for this exercise (test AUROC near chance); no feedback given.' };
   else if (!(vis >= CFG.visibility_min) || !Number.isFinite(sc)) verdict = { cls:'warn', tr:'Emin değilim: vücudun kamerada tam görünmüyor. Kameranı uzaklaştır ya da fizyoterapistine sor.', en:'Not sure: body not fully visible. Step back, or ask your physiotherapist.' };
   else if (sc > e.threshold) verdict = { cls:'bad', tr:e.feedback_tr, en:e.feedback_en, flag:true };
-  else verdict = { cls:'ok', tr:'Form iyi görünüyor.', en:'Form looks fine.' , flag:false };
+  else verdict = { cls:'ok', tr:'Bu kuralda sorun görmedim (yalnızca bir kural kontrol ediliyor).', en:'No problem found on this rule (only one rule is checked).' , flag:false };
   return { n: state.count, score: sc, verdict };
 }
 
