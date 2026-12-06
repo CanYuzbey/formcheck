@@ -223,6 +223,17 @@ Turkish texts.
 6. A physiotherapist screen to set per-patient thresholds and see the rep log (today thresholds live in a JSON file).
 7. Evaluate the visibility gate (does "not sure" fire when the pose is actually wrong?).
 
+### After the hackathon: a tool for physiotherapists and their patients
+The goal is an app that keeps physiotherapists in touch with their patients between visits. The physiotherapist would
+see each patient's rep scores and, with the patient's consent, the exercise videos; give feedback; suggest a different
+exercise; and tell the patient when a movement looks unsafe. Feedback would then come right after a set, or between
+sets, instead of at the next appointment. Clinics could offer closer supervision packages (up to seven days a week) to
+patients who want them or who need to be watched while they exercise.
+
+None of this exists yet. Today FormCheck runs only in the browser, stores nothing and sends no video anywhere. A version
+that shares videos would need explicit consent, secure storage and a check against health-data law (KVKK in Turkey),
+and its benefit (time to feedback, adherence, safety) would have to be measured, not assumed.
+
 ## Built with
 Python, NumPy, SciPy, pandas, scikit-learn, OpenCV, MediaPipe (Python and Tasks Vision JS), HTML/JavaScript.
 
