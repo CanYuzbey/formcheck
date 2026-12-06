@@ -453,3 +453,36 @@ test-person run).**
   a lower bound of 0.002 meets the criterion as written but is not robust. (g) The baseline threshold is 0.52
   degrees above the person's own first 3 reps, on an effect of 1-3 degrees in MediaPipe 2D; that is fragile to
   camera placement and landmark noise.
+
+### 4.9 Item 4: MediaPipe 3D world landmarks (specification, 2026-12-07, before the paired analysis)
+
+Written after the original test results were known.
+
+- **What already exists.** "Frozen rules on MediaPipe 3D world landmarks" was run on test persons in the original
+  evaluation as an exploratory arm (Amendment 1). Its point estimates are in `results/SUMMARY.md` and were known
+  before this section was written: squat 0.80 (2D, camera 18) and 0.85 (world, camera 18), against 0.94 on mocap 3D
+  and 0.81 on mocap 2D camera 18. So the squat loss is mostly the 3D -> 2D projection, not pose estimation, and world
+  landmarks appear to recover part of it. What is missing is a paired comparison with an interval.
+- **Dev analysis (dev persons only).** `eval/a4_world_dev.py` (output `results/amendment4/world_dev.txt`): on dev
+  persons the frozen rule is better on world landmarks than on 2D for arm abduction (0.72 against 0.58 on camera 17,
+  0.81 against 0.57 on camera 18) and for squat on camera 18 (0.92 against 0.81); it is worse for leg abduction
+  (0.83 against 0.88, 0.69 against 0.72) and lunge, and about equal elsewhere. `eval/a4_squat_dev.py` (output
+  `squat_dev.txt`): the dev persons' squat error is knees forward with a deeper, faster squat and more trunk lean.
+  Per-frame variants of the knee-over-ankle signal (smoothed maximum, 90th percentile, bottom-phase median, sagittal
+  part only, frontal part only, knee depth) were tried on the four MediaPipe inputs. **None beats the frozen
+  feature on dev** on any input (one frontal-part variant ties it on world camera 18 at 0.92). Dev person 2 has one
+  incorrect squat rep, so that person's AUROC rests on a single rep.
+- **Decision.** No new squat rule is proposed and no test-person run is made for one. A per-exercise mix of inputs
+  chosen on dev is not run as a candidate either: every test cell is already known, and the dev margins rest on 3
+  persons.
+- **Analysis specified here.** A paired re-analysis of the frozen test scores, `eval/a4_world.py`: MediaPipe 3D
+  world minus MediaPipe 2D, same camera, same reps (rows matched on video, start, end), frozen rules, deployed
+  thresholds (literature value for push-up and lunge, dev Youden per input otherwise, as in `eval/e3_fisher.py`).
+  It uses `compare()` from `eval/e3_paired.py` (person bootstrap, 2,000 resamples, seed 0, persons shared across
+  exercises) for the difference in within-person AUROC, and the same kind of bootstrap for the difference in Youden
+  J. The script asserts that AUROC, threshold, sensitivity and specificity reproduce `results/e3_mp*.json`, and it
+  writes only under `results/amendment4/`.
+- **Primary comparison.** Squat on its demo camera (18): world minus 2D within-person AUROC; "helped" if the 95% CI
+  is above 0. This is not a blind test, because both point estimates were known. The other five exercises, camera
+  17, the mean of 6 and Youden J are secondary and descriptive.
+- Switching the app's input to world landmarks would be a team decision. Nothing is deployed.
