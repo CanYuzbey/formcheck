@@ -90,8 +90,10 @@ SOURCE_NOTE_EN = {1: _S4_EN, 2: _S4_EN,
                      'not an error in itself. S2 states the cue for the lunge.',
                   4: 'S3 verified: South Tees NHS "Hip abduction in standing": "Keep the upper body straight and do not lean" '
                      '(https://www.southtees.nhs.uk/resources/hip-abduction-in-standing/).'}
-# demo clip: demo/assets/squat_PM105_c18.mp4 = frames 780-1300 and 1690-2380 of PM_105 camera 18 (see README)
-SAMPLE = dict(video='PM_105', exercise=6, cuts=[(780, 1300), (1690, 2380)], src='assets/squat_PM105_c18.mp4')
+# demo clip: demo/assets/squat_PM105_c18.mp4 = frames 10-480 and 2810-3270 of PM_105 camera 18, the two blocks filmed from
+# the side by camera 18 (cam17_orientation 'front'); chosen after the test scores of person 6 were known (see prereg, 2026-12-07 note).
+# Until 2026-12-07 the clip was frames 780-1300 and 1690-2380 (all half-profile).
+SAMPLE = dict(video='PM_105', exercise=6, cuts=[(10, 480), (2810, 3270)], src='assets/squat_PM105_c18.mp4')
 
 
 def sample_reps():
@@ -139,6 +141,7 @@ def main():
     order = sorted(cfg['exercises'], key=lambda k: -cfg['exercises'][k]['auroc'])
     rank = order.index(sx) + 1; n = len(order)
     a = cfg['exercises'][sx]['auroc']
+    SQ_SENS = cfg["exercises"][sx]["sens"]
     c17 = ', '.join(NAMES_TR[e] for e in RULES if SOURCE_CAMERA[e] == 17); c18 = ', '.join(NAMES_TR[e] for e in RULES if SOURCE_CAMERA[e] == 18)
     e17 = ', '.join(EXERCISES[e] for e in RULES if SOURCE_CAMERA[e] == 17); e18 = ', '.join(EXERCISES[e] for e in RULES if SOURCE_CAMERA[e] == 18)
     cfg['calibration_tr'] = ('Her egzersizin eşiği, laboratuvar veri setinde (REHAB24-6) o egzersizi çoğunlukla önerdiğimiz açıya yakın gören kameranın '
@@ -150,11 +153,13 @@ def main():
                              'of the reps and half-profile in the rest (push-up: all reps from the side). No threshold was calibrated or tested on a laptop or phone '
                              'camera. Results with your own camera may differ.')
     cfg['sample_note_tr'] = (f'Bu klip kolay bir örnek: squat kuralı, {n} egzersiz içinde test AUROC değeri en yüksek {rank}. kural '
-                             f'({a:.2f}), klip de squat eşiğinin ayarlandığı 18 numaralı kameradan. Klipteki 11 tekrarın hepsi yarı profilden; '
-                             'önerdiğimiz yan görünüm değil. Diğer egzersizlerde ve kendi kameranda sonuçlar daha zayıf olabilir.')
+                             f'({a:.2f}), klip de squat eşiğinin ayarlandığı 18 numaralı kameradan; tekrarlar tam yandan. Bu bloklar, '
+                             'eski (yarı profil) klip hiçbir hatayı işaretlemediği için test skorları bilinerek seçildi. Test kişilerinin genelinde bu eşik '
+                             f'yanlış tekrarların yalnızca %{round(SQ_SENS*100)} kadarını yakalıyor. Diğer egzersizlerde ve kendi kameranda sonuçlar daha zayıf olabilir.')
     cfg['sample_note_en'] = (f'This clip is a favourable case: the squat rule has the {rank}{"st" if rank == 1 else "nd" if rank == 2 else "rd" if rank == 3 else "th"}-highest '
                              f'test AUROC of the {n} exercises ({a:.2f}), and the clip comes from camera 18, the camera the squat threshold was calibrated on. '
-                             'All 11 reps in the clip are half-profile, not the side view we recommend. Other exercises and your own camera may do worse.')
+                             'All reps are filmed from the side. These two blocks were chosen knowing the test scores, because the earlier (half-profile) clip '
+                             f'flagged no error; across held-out people this threshold catches only {SQ_SENS:.2f} of incorrect reps. Other exercises and your own camera may do worse.')
     cfg['sample'] = dict(src=SAMPLE['src'], exercise=SAMPLE['exercise'], reps=reps,
                          caption=f"Örnek: REHAB24-6, kişi 6 (test kişisi), squat, kamera 18; {sum(r[2] for r in reps)} doğru + "
                                  f"{sum(1 - r[2] for r in reps)} yanlış tekrar (veri etiketi). Sample: REHAB24-6 person 6 (held-out), squat, camera 18.")

@@ -2,7 +2,7 @@
 scripts/js_parity.mjs extracts frameSignals, countSignal, ruleScore, newState, step from the live demo/index.html and
 runs them under Node on the MediaPipe landmarks of PM_105 camera 18 (pixel coordinates); this file runs the Python side
 on the same landmarks (counter timestamps i*1000/30 ms on both sides) and compares per-frame signals, per-rep rule scores (on identical frame sets) and rep counts.
-Sequences: the full video, and the demo's sample clip (frames 780-1300 + 1690-2380, eval/export_demo_config.py).
+Sequences: the full video, and the demo's sample clip (frames 10-480 + 2810-3270, eval/export_demo_config.py).
 Run directly (python tests/test_js_parity.py) to write results/js_parity.json. Skips when node is missing."""
 import json, os, shutil, subprocess, sys, tempfile
 import numpy as np
@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.join(ROOT, 'src')); sys.path.insert(0, os.path.join(R
 NPZ = os.path.join(ROOT, 'results', 'cache', 'mp_full', 'PM_105-Camera18-30fps-transposed.npz')
 MPI = dict(nose=0, l_shoulder=11, r_shoulder=12, l_elbow=13, r_elbow=14, l_wrist=15, r_wrist=16,
            l_hip=23, r_hip=24, l_knee=25, r_knee=26, l_ankle=27, r_ankle=28)  # as in demo/index.html
-SAMPLE_CUTS = [(780, 1300), (1690, 2380)]
+SAMPLE_CUTS = [(10, 480), (2810, 3270)]
 SIDE = 'r'  # demo default; only side 'r' is compared (the side selector is being added to the demo in parallel)
 TOL = 1e-6
 UNILATERAL = (1, 4, 5)  # exercises with a working side in Segmentation.csv (exercise_subtype)

@@ -39,9 +39,9 @@
  "signals_nan_mismatch": 0,
  "runs": {
   "full_video ex1": {
-   "stream_min_depth": 15,
-   "count_js": 26,
-   "count_py": 26,
+   "stream_min_depth": 10,
+   "count_js": 28,
+   "count_py": 28,
    "rep_frames_identical": true,
    "rule_score_max_abs_diff": 7.182165973063093e-11,
    "rule_score_nan_mismatch": 0
@@ -55,19 +55,19 @@
    "rule_score_nan_mismatch": 0
   },
   "full_video ex3": {
-   "stream_min_depth": 30,
-   "count_js": 6,
-   "count_py": 6,
+   "stream_min_depth": 50,
+   "count_js": 2,
+   "count_py": 2,
    "rep_frames_identical": true,
-   "rule_score_max_abs_diff": 2.85197643279389e-10,
+   "rule_score_max_abs_diff": 2.852118541341042e-10,
    "rule_score_nan_mismatch": 0
   },
   "full_video ex4": {
-   "stream_min_depth": 10,
-   "count_js": 24,
-   "count_py": 24,
+   "stream_min_depth": 15,
+   "count_js": 22,
+   "count_py": 22,
    "rep_frames_identical": true,
-   "rule_score_max_abs_diff": 2.852118541341042e-10,
+   "rule_score_max_abs_diff": 2.85197643279389e-10,
    "rule_score_nan_mismatch": 0
   },
   "full_video ex5": {
@@ -87,51 +87,51 @@
    "rule_score_nan_mismatch": 0
   },
   "sample_clip ex1": {
-   "stream_min_depth": 15,
-   "count_js": 11,
-   "count_py": 11,
+   "stream_min_depth": 10,
+   "count_js": 10,
+   "count_py": 10,
    "rep_frames_identical": true,
-   "rule_score_max_abs_diff": 5.4569682106375694e-12,
+   "rule_score_max_abs_diff": 7.182165973063093e-11,
    "rule_score_nan_mismatch": 0
   },
   "sample_clip ex2": {
    "stream_min_depth": 50,
-   "count_js": 8,
-   "count_py": 8,
+   "count_js": 10,
+   "count_py": 10,
    "rep_frames_identical": true,
-   "rule_score_max_abs_diff": 1.0019363116953173e-10,
+   "rule_score_max_abs_diff": 7.182165973063093e-11,
    "rule_score_nan_mismatch": 0
   },
   "sample_clip ex3": {
-   "stream_min_depth": 30,
-   "count_js": 3,
-   "count_py": 3,
+   "stream_min_depth": 50,
+   "count_js": 0,
+   "count_py": 0,
    "rep_frames_identical": true,
-   "rule_score_max_abs_diff": 1.4975043427511991e-10,
+   "rule_score_max_abs_diff": 0.0,
    "rule_score_nan_mismatch": 0
   },
   "sample_clip ex4": {
-   "stream_min_depth": 10,
-   "count_js": 11,
-   "count_py": 11,
+   "stream_min_depth": 15,
+   "count_js": 10,
+   "count_py": 10,
    "rep_frames_identical": true,
-   "rule_score_max_abs_diff": 3.382538693585957e-11,
+   "rule_score_max_abs_diff": 9.087841590371681e-12,
    "rule_score_nan_mismatch": 0
   },
   "sample_clip ex5": {
    "stream_min_depth": 25,
-   "count_js": 11,
-   "count_py": 11,
+   "count_js": 10,
+   "count_py": 10,
    "rep_frames_identical": true,
-   "rule_score_max_abs_diff": 5.4569682106375694e-12,
+   "rule_score_max_abs_diff": 7.182165973063093e-11,
    "rule_score_nan_mismatch": 0
   },
   "sample_clip ex6": {
    "stream_min_depth": 20,
-   "count_js": 11,
-   "count_py": 11,
+   "count_js": 10,
+   "count_py": 10,
    "rep_frames_identical": true,
-   "rule_score_max_abs_diff": 5.4569682106375694e-12,
+   "rule_score_max_abs_diff": 7.182165973063093e-11,
    "rule_score_nan_mismatch": 0
   }
  },
@@ -141,7 +141,7 @@
  "count_max_abs_diff": 0,
  "squat_counts": {
   "full_video": 21,
-  "sample_clip": 11
+  "sample_clip": 10
  },
- "sample_clip_annotated_reps": 11
+ "sample_clip_annotated_reps": 10
 }
