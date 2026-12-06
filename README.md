@@ -9,19 +9,21 @@ Built for *AI for Medicine: A Global Student Hackathon on the Future of Care* (D
 - **Live demo (no install):** https://canyuzbey.github.io/formcheck/ (sample clip starts with one click; camera optional). Source: `demo/index.html`.
 - **Evaluation results:** [results/SUMMARY.md](results/SUMMARY.md) (generated), details in `results/*.json`, `results/e1_angles.md`.
 - **Pre-registered protocol:** [docs/prereg.md](docs/prereg.md) (commit `4cb38ae`); rules frozen in commit `3c8b0b1`;
-  first test-person result in commit `d5aadc5` (13:18, 13:19 and 13:21 UTC on 2026-12-06; no git tags exist). Commit
+  first test-person result in commit `d5aadc5` (13:18, 13:19 and 13:21 UTC on 2026-12-06; no pre-registration tags exist; the only tag, `landmarks-v1`, marks the landmark release). Commit
   order is our only evidence that the rules were frozen before test results; it cannot prove that test data were not
   looked at earlier.
 - **Rule registry and sources:** [docs/rules.md](docs/rules.md), [src/formcheck/rules.py](src/formcheck/rules.py).
-  One source is verified (leg abduction), the shoulder-leaflet source of two rules could not be verified, three were
-  not re-checked (details in docs/rules.md). No physiotherapist has reviewed the rules or the Turkish texts.
+  Source check (2026-12-06, details in docs/rules.md): leg abduction (S3) and lunge (S2: both knees about 90°) are
+  supported by their sources; the squat cue is a common coaching cue, not supported by S1 (S2 states it for the lunge);
+  the push-up line is from S5 but the 160° threshold is our own; the shoulder leaflet (S4) does not contain the arm
+  rules. No physiotherapist has reviewed the rules or the Turkish texts.
 
 ## Results at a glance
 
 Data: REHAB24-6 (10 healthy adults, 6 exercises, 2 cameras + motion capture, 1,057 usable reps labelled
 correct/incorrect). Rules were designed on persons 1–3 and frozen; all numbers below are on held-out persons 4–10
 (E1 uses all persons because it fits nothing). Full tables: [results/SUMMARY.md](results/SUMMARY.md). Analyses added
-after the first full run are listed in Amendments 2 and 3 of [docs/prereg.md](docs/prereg.md) and marked here.
+after the first full run are listed in Amendments 2, 3 and 4 of [docs/prereg.md](docs/prereg.md) and marked here.
 
 **E3: does the rule tell correct from incorrect reps?** Within-person AUROC (primary, pre-registered), 95% person-bootstrap CI.
 
@@ -57,14 +59,32 @@ Fisher p; CMH is mentioned where it disagrees or points the other way. All input
 
 What this shows:
 - **Validated (CI lower bound > 0.5):** push-up (camera 17 CI degenerate, see \*), squat and leg abduction on both
-  cameras; arm abduction on camera 18 only (camera 17: [0.46, 0.71]). Arm VW and lunge are not; the lunge rule points
-  the wrong way (incorrect reps violate it *less* often). With 7 test persons the bootstrap CIs may be too narrow, so
+  cameras; arm abduction on camera 18 only (camera 17: [0.46, 0.71]). Arm VW and lunge are not; on camera 17 the lunge rule
+  flags incorrect reps *less* often than correct ones (Fisher, CMH OR 0.34). **Why (exploratory, post hoc; not a bug in
+  the code, checked after the test results were seen):** in mocap 3D the incorrect lunges differ in the *front* leg, not
+  the rear leg the rule measures. Rear-knee minimum (the rule): dev AUROC 0.77, test 0.585, and per test person from 0.03
+  (person 7) to 0.84 (person 8). Front knee over ankle, maximum: dev 1.00, test 0.97; front-knee minimum: 0.06 / 0.06
+  (i.e. lower in incorrect reps). In 2D the rear knee is the far leg, probably partly hidden (not tested), and the rule
+  falls below 0.5 (0.40-0.46 across the four 2D inputs). Front knee over ankle was in the v0 candidate list
+  ([docs/rules.md](docs/rules.md)); on MediaPipe it reaches only 0.68 (camera 18) and 0.67 (camera 17), against 0.93 on mocap 2D camera 18.
+  We did not swap the rule and report it as validated. Limitation: the rule was designed on one informative development
+  person (person 1 has no lunge data, person 3 did every lunge incorrectly, so only person 2 has both classes). The
+  dataset page, as read in the audit, says a physiotherapist suggested different mistakes for each subject, so
+  "incorrect" is not one error per exercise, which fits the per-person spread here; one fixed rule per exercise cannot
+  capture that. With 7 test persons the bootstrap CIs may be too narrow, so
   "validated" here means "separated reps on these 7 people", not more.
 - **What the demo uses (changed after the results, Amendment 3):** each exercise takes its threshold from the lab
-  camera that films it from the recommended view: camera 17 (front) for arm abduction, arm VW and leg abduction,
-  camera 17 (side) for push-up, camera 18 (side) for lunge and squat. So the demo gives feedback for push-up, leg
-  abduction and squat, and none for arm abduction (camera 17 not validated), arm VW and lunge. Before, every
-  threshold came from camera 18, which sees the standing exercises from the side while the demo asked for a front view.
+  camera that mostly films it from near the recommended view: camera 17 (front) for arm abduction, arm VW and leg
+  abduction, camera 17 (side) for push-up, camera 18 (side) for lunge and squat. So the demo gives feedback for leg
+  abduction and squat only. It gives none for push-up (camera 17: within-person AUROC 1.00 but the pre-registered Fisher
+  test is not supported, p = 0.107, specificity 0.52), arm abduction (camera 17 not validated), arm VW and lunge. The demo's
+  "validated" flag now requires both the CI lower bound > 0.5 and the pre-registered Fisher verdict (it required only the
+  CI until 2026-12-06; the protocol says feedback text is supported only if the Fisher test passes). Before, every
+  threshold came from camera 18, which sees the standing exercises mostly from the side while the demo asked for a front view.
+  **Correction (2026-12-06, [Amendment 4](docs/prereg.md)):** "films it from the recommended view" holds for only about half
+  of the reps. 35 of the 64 videos contain two body orientations and 462 of the 1,057 reps are labelled half-profile
+  (push-up is the exception: all 96 reps are profile). The camera view was measured at the first rep of each video only.
+  The per-view table below shows that this matters.
 - The pre-registered Fisher verdict agrees for squat and leg abduction, but not everywhere: push-up on camera 17 has
   within-person AUROC 1.00 yet pooled Fisher is not significant at the fixed literature threshold: within each person
   incorrect reps score higher, but the fixed threshold also flags 48% of correct reps (stratified by person, CMH p = 3.3e-05). Pooled and stratified tests can disagree in either
@@ -78,9 +98,29 @@ What this shows:
   and worse on camera 18 (0.658 vs 0.689). With more labelled people (LOSO) ML is clearly better. We keep rules for
   explainability and because each threshold is one explicit number a physiotherapist could adjust (there is no editing
   interface yet), not because they score higher.
-- **Fixed thresholds miss many incorrect reps.** At the deployed thresholds, squat on camera 18 has sensitivity 0.46,
-  specificity 0.87. People differ in their baseline score (squat, camera 18: median score of correct reps ranges from
-  0.28 to 0.49 across the 9 persons with squat data), so one threshold for everybody fits some people much better than others.
+- **Fixed thresholds miss many incorrect reps.** At the deployed thresholds, squat on camera 18 has sensitivity 0.45
+  (20/44), specificity 0.87. Two causes are both present: (a) people differ in their baseline score (squat, camera 18:
+  median score of correct reps ranges from 0.285 to 0.486 across the 9 persons with squat data, 0.285 to 0.427 across the
+  test persons; computed from `results/cache/features_mp_c18.pkl`, no results file lists the per-person medians), and (b) the view: the same person scores lower in the half-profile block than in the side-view block
+  (correct reps only, all 9 persons including dev persons 1-3: lower in 8 of 9, by 0.03 to 0.21, and higher by 0.05 in person 8). Within the side view alone the
+  median score of correct reps still ranges from 0.31 to 0.54 across the 9 persons. So one threshold for everybody
+  fits some people, and some views, much better than others.
+- **Per-view split (Amendment 4: exploratory, post hoc, no confidence intervals; 61 reps and 6 test persons per row).**
+  Test persons 4-10, deployed thresholds. "Side view" = reps the dataset labels `front` on camera 17 (camera 18 sees
+  them from the side); "half-profile" = reps labelled half-profile.
+
+  | Rule, camera | Reps | n (incorrect / correct) | Within-person AUROC | Sensitivity | Specificity | Median score, correct / incorrect |
+  |---|---|---|---|---|---|---|
+  | Squat, camera 18, side view | 61 | 20 / 41 | 1.00 | 0.80 (16/20) | 0.76 (31/41) | 0.43 / 0.63 |
+  | Squat, camera 18, half-profile | 61 | 24 / 37 | 0.92 | 0.17 (4/24) | 1.00 (37/37) | 0.32 / 0.44 |
+  | Squat, camera 18, both (reported) | 122 | 44 / 78 | 0.80 | 0.45 (20/44) | 0.87 (68/78) | 0.36 / 0.55 |
+  | Leg abduction, camera 17, front view | 69 | 27 / 42 | 0.88 | 0.78 (21/27) | 0.86 (36/42) | 8.5 / 16.9 deg |
+  | Leg abduction, camera 17, half-profile | 63 | 22 / 41 | 0.95 | 0.32 (7/22) | 0.95 (39/41) | 3.5 / 8.7 deg |
+  | Leg abduction, camera 17, both (reported) | 132 | 49 / 83 | 0.84 | 0.57 (28/49) | 0.90 (75/83) | 5.2 / 14.7 deg |
+
+  Within a view the rule separates correct from incorrect reps well; across views the same threshold does not fit.
+  Reproduce: `python eval/e3_per_view.py` (needs pandas >= 3 to read the cached tables) -> [results/e3_per_view.md](results/e3_per_view.md).
+  The squat clip in the demo is entirely half-profile, which is why it flags nothing.
 
 **E1: angle accuracy of MediaPipe vs motion capture projected into the same camera** (all frames inside reps; degrees).
 
@@ -96,7 +136,9 @@ Overall median 4.8°, MAE 8.4°, 90th percentile 15.7°. On camera 17, MAE is 6.
 half-profile and 10.4° in profile; profile sessions are all push-ups, so view and exercise are confounded there
 (within arm and leg abduction, half-profile is also worse than front). Error is larger for landmarks MediaPipe marks
 as poorly visible (14.6% of angle-frames have a landmark with visibility < 0.5). Room lights on/off made no difference
-on camera 17 (MAE 7.0° both). A pose was detected in every frame. Mocap joint centres and MediaPipe landmarks are not
+on camera 17 (MAE 7.0° both), but on camera 18 MAE is 11.0° with lights off against 9.2° with lights on; the comparison is
+not adjusted for exercise or view, which are distributed differently between the lighting sessions (e.g. lunge: 20 reps
+with lights off, 154 on). A pose was detected in every frame. Mocap joint centres and MediaPipe landmarks are not
 defined identically (e.g. hip joint centre vs surface landmark), so part of this error is definitional.
 
 **E2: repetition counting** (one set = one video, held-out persons). The primary counting window (1 s before the first
@@ -118,13 +160,15 @@ the demo now uses for four exercises). This change was made after looking at tes
 **Demo check.** (1) *Code:* the functions `frameSignals`, `countSignal`, `ruleScore`, `newState`, `step` are extracted
 from `demo/index.html` and run under Node on the cached MediaPipe landmarks of the sample person (camera 18); against
 the Python pipeline the per-frame signals differ by at most 8.8e-10, rule scores by 2.9e-10, and rep counts and rep
-frames are identical for all 6 exercises ([results/js_parity.json](results/js_parity.json)). (2) *Browser:* the page
+frames are identical for all 6 exercises ([results/js_parity.json](results/js_parity.json); caveat: the committed parity result was produced before Amendment 3 changed the demo config (streaming min_depth of exercises 1, 3, 4 was 15/30/10, now 10/50/15) and has not been re-run since (needs the landmark cache); it describes the previous config). (2) *Browser:* the page
 processes the sample clip frame by frame (deterministic seeking, not real-time playback) and counts 11 of 11 reps; a
-second run in the same page changed three rep scores by 0.01 (MediaPipe keeps tracking state between runs). The page
+second run in the same page changed three rep scores by 0.01 (MediaPipe keeps tracking state between runs; not logged). The page
 runs MediaPipe on a downscaled copy of the clip, so its scores differ slightly from Python on the original video.
-(3) *What it shows:* at the fixed squat threshold 0.559 no rep of the clip is flagged (scores about 0.29–0.54),
-although the incorrect reps score higher than the correct ones (Python on the original video: 5 of the 6 incorrect
-reps above every correct rep). This is the sensitivity problem above, shown as it is rather than tuned away. The page
+(3) *What it shows:* at the fixed squat threshold 0.559 no rep of the clip is flagged (Python scores on the original
+video 0.29–0.54), although the incorrect reps score higher than the correct ones (within the clip: 5 of the 6 incorrect
+reps above every correct rep; across the whole video the first five correct reps, filmed from the side, score 0.39–0.43
+and are above four of those six incorrect reps). All 11 clip reps are half-profile, not the side view the page asks the
+user to film. This is the sensitivity problem above, shown as it is rather than tuned away. The page
 calls the clip a "favourable case" because the squat rule has the third-highest test AUROC (0.80) of the six values
 the demo uses and the clip comes from camera 18, the camera the squat threshold was calibrated on, not because the
 errors get flagged. After the per-exercise camera change (Amendment 3) the sample clip was re-run in the browser: again 11 of 11
@@ -133,7 +177,8 @@ push-up, leg abduction; 18 for lunge and squat).
 
 ## Reproduce the evaluation
 
-Tested on Windows 11, Python 3.12, CPU only.
+Tested on Windows 11, Python 3.12, CPU only. Requires Python >= 3.12 (`requirements-lock.txt` pins numpy 2.5.5, which
+needs it).
 
 ```
 git clone https://github.com/CanYuzbey/formcheck && cd formcheck
@@ -143,7 +188,8 @@ pip install -e . pytest
 pytest -q                         # the JS parity test needs Node.js and the cached landmarks; it skips otherwise
 ```
 
-Data (not redistributed here; CC BY-NC 4.0, non-commercial research use):
+Data (the raw dataset is not included; CC BY-NC 4.0, non-commercial research use. The committed feature tables
+`results/cache/*.pkl`, the demo clip and the landmark release are derived from REHAB24-6 and are CC BY-NC 4.0 derivatives):
 
 1. Download REHAB24-6 from Zenodo, doi:[10.5281/zenodo.13305826](https://doi.org/10.5281/zenodo.13305826):
    `Segmentation.csv`, the 30 fps `2d_joints` and `3d_joints` folders, and `videos.zip`.
@@ -170,7 +216,7 @@ are a release asset: https://github.com/CanYuzbey/formcheck/releases/tag/landmar
 python eval/run_all.py             # E1-E3 from the cached landmarks
 ```
 
-Tested on a fresh clone of commit `e04d893` (Windows 11, Python 3.12, CPU): `pip install -r requirements-lock.txt -e .`,
+Tested on a fresh clone of commit `e04d893` (Windows 11, Python 3.12, CPU; no log of this run is committed): `pip install -r requirements-lock.txt -e .`,
 asset downloaded and SHA-256 checked, `python eval/run_all.py` exited 0 and `git diff` was empty afterwards, i.e. every
 committed results file, `results/SUMMARY.md` and `demo/config.json` was reproduced byte-identically. A separate fresh
 clone with the lock file gave `pytest`: 82 passed, 1 skipped (JS parity skips without the landmark cache). Changes made
@@ -189,8 +235,8 @@ python eval/run_all.py --extract   # MediaPipe over 130 videos (~1-1.5 h on 8 CP
 everything else is deterministic (a second run in the same environment gives byte-identical JSON). Exact library
 versions are in `requirements-lock.txt` (`pip install -r requirements-lock.txt`). Against the mocap E3 numbers committed earlier
 (`d5aadc5`), rules and logistic regression reproduce exactly; gradient boosting differs by up to 0.008 AUROC in one
-exercise (arm abduction, LOSO). The cause is likely different library versions; this was not verified. Per-rep feature tables are committed in `results/cache/*.pkl`,
-so E3 can be re-run without the videos: `python eval/e3_correctness.py results/cache/features_mp_c17.pkl mp_c17`.
+exercise (arm abduction, LOSO). The cause is likely different library versions; this was not verified. Per-rep feature tables are committed in `results/cache/*.pkl` (they need **pandas >= 3** to load; `pd.read_pickle`
+fails on pandas 2.x), so E3 can be re-run without the videos: `python eval/e3_correctness.py results/cache/features_mp_c17.pkl mp_c17`.
 
 | Step | Script | What it measures |
 |---|---|---|
@@ -214,9 +260,11 @@ so E3 can be re-run without the videos: `python eval/e3_correctness.py results/c
    ahead, so the demo uses a streaming version (causal 0.3 s moving average, same 1 s minimum period, its own
    dev-selected prominence; `src/formcheck/stream_reps.py` is its Python port).
 4. **Rules:** one frozen rule per exercise, each tied to a cited source (NSCA, NHS leaflets, FitnessGram, Straub &
-   Powers 2024). Verification (2026-12-06): the leg abduction source (South Tees NHS) is verified; for arm abduction
-   and arm VW the rule is a common physiotherapy cue, but the cited leaflet wording could not be verified; the squat,
-   lunge and push-up sources were not re-checked ([docs/rules.md](docs/rules.md)). Thresholds are either the
+   Powers 2024). Verification (2026-12-06): the leg abduction source (South Tees NHS) and the lunge source (S2, both
+   knees about 90°) support their rules; arm abduction and arm VW are common physiotherapy cues that are not in the cited
+   leaflet; the squat cue is a common coaching cue that S1 does not support (S2 states it for the lunge) and current
+   literature does not treat forward knee travel as an error in itself; the push-up 160° is our own threshold
+   (S5 gives only "straight line") ([docs/rules.md](docs/rules.md)). Thresholds are either the
    literature number or, where the source gives only a direction ("do not lean"), fitted on development persons 1–3
    only (Youden).
 5. **Feedback:** the rule's Turkish sentence; "not sure, ask your physiotherapist" when the landmarks the rule needs
@@ -235,11 +283,12 @@ your camera, draws the skeleton, counts reps and gives the rule feedback, next t
 Thresholds come from `demo/config.json`, produced by `eval/export_demo_config.py` from the results.
 
 - **Per-exercise source camera:** each exercise's threshold, validation flag and counter parameter come from the lab
-  camera that films it from the recommended view (camera 17: arm abduction, arm VW, leg abduction, push-up; camera 18:
-  lunge, squat), decided from measured camera geometry but after the results were known (Amendment 3). Feedback is
-  given for push-up, leg abduction and squat; arm abduction, arm VW and lunge show "rule not validated, no feedback".
+  camera that mostly films it from near the recommended view (camera 17: arm abduction, arm VW, leg abduction, push-up; camera 18:
+  lunge, squat), decided from measured camera geometry (taken at the first rep of each video) but after the results were
+  known (Amendment 3). That camera films the recommended view in only about half of the reps (Amendment 4). Feedback is
+  given for leg abduction and squat; push-up, arm abduction, arm VW and lunge show "rule not validated, no feedback".
 - **Rule panel:** shows the rule, its source with a "source verified" or "unverified source" badge (arm abduction, arm
-  VW), the source camera, the threshold, test AUROC with CI, and sensitivity/specificity at that threshold. (right/left) can be chosen for arm abduction, leg abduction and lunge; default right, as in the dataset.
+  VW and squat), the source camera, the threshold, test AUROC with CI, and sensitivity/specificity at that threshold. (right/left) can be chosen for arm abduction, leg abduction and lunge; default right, as in the dataset.
 - **Camera placement** is shown per exercise: side view for squat, lunge and push-up, because those rules measure
   sagittal quantities (knee over ankle, knee angle, body line); front view for leg abduction, arm abduction and arm VW
   (sideways trunk lean, arm height). This guidance comes from the rule definitions, not from our evaluation, and it has
@@ -258,17 +307,37 @@ Serve locally: `python -m http.server -d demo 8000` → http://localhost:8000. H
 - The pre-registered Fisher test, the paired comparison and the streaming-counter evaluation were added after the
   first full results; the demo counter's smoothing was added after seeing its test-person error (Amendment 2); the
   demo's per-exercise source camera was chosen after the results were known (Amendment 3).
-- Pre-registration rests on commit order only (no tags; commits minutes apart).
+- Pre-registration rests on commit order only (no pre-registration tags; commits minutes apart).
 - No physiotherapist or clinician has reviewed the rules, thresholds or Turkish feedback texts.
-- Rule sources: only S3 (leg abduction) is verified; the S4 wording behind arm abduction and arm VW could not be
-  verified; S1, S2, S5 were not re-checked.
-- Push-up on camera 17: AUROC 1.00 from 5 test persons, degenerate CI; at the literature threshold it flags 48% of
-  correct push-up reps (specificity 0.52).
+- Rule sources: S3 (leg abduction) and S2 (lunge) support their rules; the squat cue is not supported by S1; the
+  push-up 160° is our own threshold; the arm rules are not in the cited S4 leaflet (levels 2 and 3 not checked).
+- Push-up on camera 17: AUROC 1.00 from 5 test persons, degenerate CI; at the fixed 160° line it flags 48% of
+  correct push-up reps (specificity 0.52) and the pre-registered Fisher test is not supported, so the demo gives no
+  push-up feedback. The fixed line is arbitrary per person (all five correct reps of person 9 are flagged; none of
+  person 5's ten incorrect reps is).
 - The visibility gate ("not sure, ask your physiotherapist") is not evaluated.
 - E2's primary counting window is derived from the annotations (optimistic); full-video counts are reported too.
 - Camera-placement guidance and the working-side selector in the demo are not evaluated.
 - No validation on Turkish home videos, phones, clothing or rooms other than the dataset lab.
 - Two of six rules (arm VW, lunge) do not separate correct from incorrect reps on held-out persons.
+- "Validated" in the demo is not an end-to-end result: E3 scores the rules on the annotated rep boundaries, whereas the demo
+  scores streaming windows that match the annotated reps with mean IoU about 0.47; no number here evaluates rule verdicts
+  on streaming windows except the single sample clip.
+- The arm VW rule was fitted on the development persons and does not hold on held-out ones (mocap 3D within-person AUROC
+  0.90 on persons 1-3, 0.50 on persons 4-10); arm abduction falls the same way (0.96 to 0.76).
+- Every rule score uses the raw minimum or maximum over the rep, with no smoothing and no masking of low-visibility frames,
+  so one bad landmark frame can decide a verdict (read from the code, effect not measured; future work).
+- Trunk lean is an unsigned angle to the vertical, so in 2D forward and sideways lean mix and a sway through vertical
+  folds at zero; the feedback says "do not lean sideways" for any lean the camera sees.
+- Person-bootstrap CIs with 5-7 persons can be narrower than the spread across persons (arm abduction, camera 18: CI
+  [0.60, 0.69], per-person AUROCs 0.44 to 0.74); the per-person AUROCs of the two rules the demo gives feedback for are all
+  above 0.5 (squat, camera 18: 0.62 to 1.00; leg abduction, camera 17: 0.68 to 1.00).
+- The development set is small: squat person 2 has 1 incorrect rep of 22, and the calibrated thresholds are Youden points
+  fitted on at most three people.
+- Several decisions were made after seeing test numbers (rep boundaries for IoU, streaming-counter smoothing, the late Fisher
+  test, the per-exercise source camera): the demo displays test AUROCs for rules that were switched on or off using those
+  same AUROCs, so the displayed values are optimistic, and the rules-versus-logistic-regression comparison has no interval
+  (0.686 against 0.778 on camera 17 is not a tested difference).
 - Not a medical device; it does not diagnose or prescribe.
 
 ## Attribution

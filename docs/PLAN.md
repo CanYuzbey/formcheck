@@ -12,7 +12,7 @@
 ## 1. Problem and who has it
 - **Who:** people sent home with an exercise sheet after an injury, surgery, back pain, stroke, or for age-related weakness. Also their physiotherapists, who see them again only weeks later.
 - **Why now (Turkey):**
-  - Public-hospital specialist slots are scarce. In a 2026 TTB survey of 1,279 family physicians, 95.7% said they cannot find hospital appointments for their patients, always or sometimes [R1].
+  - Public-hospital specialist slots are scarce. In a 2026 TTB survey of 1,279 family physicians, 95.7% said they cannot find hospital appointments for their patients, always or sometimes [R1] (TTB says the survey is not nationally representative; we know it through a news report, not the survey page).
   - Physiotherapy (FTR) waits are a complaint category of their own on Şikayetvar [R2].
 - **The gap:** between visits, nobody checks whether the squat, lunge or arm raise is done correctly. Wrong form repeated daily means the exercise does not work, or loads the wrong joint [R3, R4].
 - **What we do NOT claim:** we do not claim to improve clinical outcomes. We claim to measure exercise form from a phone video, and we report how well that works.
@@ -88,7 +88,7 @@ Pre-registration: this section and docs/rules.md are committed and tagged `prere
 
 Design choices and why:
 - **Leave-one-subject-out:** no person appears in both train and test.
-- **Within-person AUROC:** pooled AUROC can be inflated by differences between people. An audit of REHAB24-6 found a method's gain falling from 0.055 (pooled) to 0.020 (within-person) [R8].
+- **Within-person AUROC:** pooled AUROC can be inflated by differences between people. An audit of REHAB24-6 [R8] reports one learner's (kNN) gain falling from 0.055 (pooled) to 0.020 (within-person), with both intervals including zero; that paper does not recommend within-person AUROC as universally right, so we use it as one defensible choice, not the settled one.
 - **Mocap vs MediaPipe arms:** the gap between them is the cost of using a phone instead of a lab, measured directly.
 - **Seeds and configs:** fixed seeds and configs are kept in `eval/config.yaml`. `python eval/run_all.py` reproduces every table. [changed: there is no eval/config.yaml; seeds (0) are set in the scripts]
 - **Success criteria (pre-registered, honest either way):**
@@ -142,7 +142,7 @@ Data is not committed. `scripts/` documents where to download it and the expecte
 - R6. FitnessGram 90° push-up test protocol (Cooper Institute).
 - R7. Google MediaPipe Pose Landmarker (BlazePose). Bazarevsky V. et al., BlazePose: On-device Real-time Body Pose tracking, arXiv:2006.10204 (2020).
 - R8. When Does Exercise-Specific Joint Selection Help? An Audit of Evaluation and Control Design. arXiv:2610.01188 (2026).
-- R9. Right for the Wrong Reasons? Hidden Shortcuts in Rehabilitation Exercise Assessment Datasets (submitted to IEEE JBHI, 2026). Code: github.com/Ihtesham-star/rehab-shortcut-audit.
+- R9. Right for the Wrong Reasons? Hidden Shortcuts in Rehabilitation Exercise Assessment Datasets (unpublished submission to IEEE JBHI, 2026; known to us only from its GitHub README). Code: github.com/Ihtesham-star/rehab-shortcut-audit.
 - R10. South Tees Hospitals NHS FT. Hip abduction in standing (patient leaflet).
 - R11. Capecci M. et al. The KIMORE dataset: KInematic assessment of MOvement and clinical scores for remote monitoring of physical REhabilitation. IEEE TNSRE 27(7), 2019. doi:10.1109/TNSRE.2019.2923060.
 - R12. Vakanski A. et al. (verify) A Data Set of Human Body Movements for Physical Rehabilitation Exercises. Data 3(1):2, 2018 (UI-PRMD).

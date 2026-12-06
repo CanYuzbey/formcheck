@@ -1,7 +1,7 @@
 """Reproduce every number in results/ with one command.
   python eval/run_all.py              # uses cached MediaPipe landmarks in results/cache/mp_full
   python eval/run_all.py --extract    # first runs MediaPipe over the REHAB24-6 videos (~1 h on 8 CPU workers)
-Needs REHAB_ROOT (default ../data/rehab24-6 relative to the repo's parent layout, see README)."""
+Needs REHAB_ROOT (default: data/rehab24-6 inside the repo, as in src/formcheck/data.py and the README)."""
 import sys, os, json, shutil, subprocess, argparse
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 PY = sys.executable
@@ -18,6 +18,13 @@ def find_node():
         return n
     p = 'C:/Program Files/nodejs/node.exe'
     return p if os.path.exists(p) else None
+
+
+def sens_spec(r):
+    """'sens / spec' from the counts, not from the 3-decimal values in the JSON (avoids double rounding, e.g. 20/44 = 0.4545 -> 0.45,
+    not 0.455 -> 0.46). Counts are recovered exactly from n_test and incorrect_rate (3 decimals; exact for n < 500)."""
+    ni = max(1, round(r['incorrect_rate'] * r['n_test'])); nc = max(1, r['n_test'] - ni)
+    return f"{round(r['sens_deployed'] * ni) / ni:.2f} / {round(r['spec_deployed'] * nc) / nc:.2f}"
 
 
 def md_table(header, rows):
@@ -50,7 +57,7 @@ def summary():
     L += ['## E3: sensitivity / specificity at the deployed threshold', '']
     rows = []
     for ex in exs:
-        rows.append([ex] + [f"{E3[a][ex]['sens_deployed']:.2f} / {E3[a][ex]['spec_deployed']:.2f}" for a, _ in arms if a in E3])
+        rows.append([ex] + [sens_spec(E3[a][ex]) for a, _ in arms if a in E3])
     L += [md_table(['Exercise'] + [lab for a, lab in arms if a in E3], rows), '']
     p = os.path.join(REPO, 'results', 'e3_fisher.json')
     if os.path.exists(p):
@@ -139,6 +146,15 @@ def summary():
               f"{J['rule_score_max_abs_diff']:.1e}; rep counts equal: {J['counts_equal']}; rep frames identical: {J['rep_frames_identical']}. "
               f"Squat count: full video {J['squat_counts']['full_video']}, sample clip {J['squat_counts']['sample_clip']} "
               f"(annotated {J['sample_clip_annotated_reps']}). This checks the code, not the browser's own MediaPipe run on the downscaled clip.", '']
+        cp = os.path.join(REPO, 'demo', 'config.json')
+        if os.path.exists(cp):  # the parity run records the stream_min_depth it used; flag it when demo/config.json has moved on
+            C0 = json.load(open(cp, encoding='utf-8'))['exercises']
+            stale = {k.split('ex')[-1]: (r['stream_min_depth'], C0[k.split('ex')[-1]]['stream_min_depth']) for k, r in J['runs'].items()
+                     if k.startswith('full_video ex') and r['stream_min_depth'] != C0[k.split('ex')[-1]]['stream_min_depth']}
+            if stale:
+                L += ['Caveat: this parity result was produced with a different demo config than demo/config.json now has (stream min_depth, '
+                      'parity run -> current, per exercise: ' + ', '.join(f'ex{k} {a} -> {b}' for k, (a, b) in sorted(stale.items())) +
+                      '); it was not re-run after Amendment 3 (needs the landmark cache) and describes the previous config.', '']
     p = os.path.join(REPO, 'demo', 'config.json')
     if os.path.exists(p):
         C = json.load(open(p, encoding='utf-8'))
@@ -146,14 +162,14 @@ def summary():
               'Each exercise takes its threshold, validation flag and streaming-counter parameter from the lab camera that films it '
               'from the view the demo recommends (eval/export_demo_config.py, SOURCE_CAMERA). This per-exercise mapping replaced an '
               'all-camera-18 choice after the first full results were known (prereg Amendment 3). validated = lower end of the 95% CI '
-              'of the MediaPipe test AUROC > 0.5; exercises that are not validated get no feedback in the demo. source verified: '
-              'true = cited wording checked, false = could not be verified, null = not re-checked (docs/rules.md).', '']
+              'of the MediaPipe test AUROC > 0.5 AND the pre-registered Fisher verdict "supported"; exercises that are not validated get no '
+              'feedback in the demo. source verified: true = cited wording supports the rule, false = it does not, null = partly (docs/rules.md).', '']
         rows = []
         for k, e in C['exercises'].items():
             ci = e.get('auroc_ci')
             rows.append([f"Ex{k} {e['name_en']}", e['rule'], e['source_camera'], f"{e['threshold']} ({e['threshold_kind']})",
                          f"{e['auroc']:.2f} [{ci[0]:.2f}, {ci[1]:.2f}]" if ci else e['auroc'], e['validated'],
-                         f"{e['sens']:.2f} / {e['spec']:.2f}", e.get('stream_min_depth'), e.get('source_verified')])
+                         sens_spec(E3[f"mp_c{e['source_camera']}"][f"Ex{k} {e['name_en']}"]), e.get('stream_min_depth'), e.get('source_verified')])
         L += [md_table(['exercise', 'rule', 'source camera', 'threshold', 'test AUROC [95% CI]', 'validated', 'sens / spec', 'stream min_depth', 'source verified'], rows), '',
               'Push-up, camera 17: the AUROC of 1.00 [1.00, 1.00] rests on 5 test persons with both classes (person 5 has only incorrect '
               'push-up reps, person 7 has no push-up data); every one of them is ranked perfectly, so the bootstrap CI is degenerate and '
