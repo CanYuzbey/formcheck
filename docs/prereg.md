@@ -54,3 +54,34 @@ Any change after the `prereg-v1` tag is listed here with date and reason.
 - **E1 details.** All persons are used (E1 has no fitted parameter). Frames inside annotated reps only. Visibility
   threshold 0.5 on all landmarks that define an angle. The MediaPipe "heavy" model comparison listed in PLAN.md was
   not run (time).
+
+### Amendment 2 (2026-12-06, after the first full run of E1–E3 on test persons)
+Everything below was added or changed after test-person results had been computed and seen. Rules, literature
+thresholds, calibrated thresholds, the E2 offline counter and its parameters are unchanged; the E3 numbers did not
+change.
+- **Fisher exact test run late.** The pre-registered rule-level test (above) was missing from the first full run and
+  was run afterwards (`eval/e3_fisher.py`), exactly as specified: deployed threshold as in `eval/e3_correctness.py`,
+  pooled 2×2 table on test persons, two-sided, supported = p < 0.05 and higher violation rate in incorrect reps. This
+  verdict is the primary rule-level result. Added, not pre-registered: Holm adjustment across the 6 exercises of each
+  input, and a Cochran–Mantel–Haenszel test stratified by person as a sensitivity analysis (reps are clustered in
+  persons, which the pooled test ignores). Pooled and stratified tests disagree for some rules (e.g. push-up,
+  MediaPipe camera 17: not supported by pooled Fisher, p < 0.001 by CMH; lunge: stratified odds ratio < 1).
+- **Paired input comparison (exploratory).** Person-bootstrap (2,000, seed 0) of the difference in within-person AUROC
+  between inputs on the same reps (`eval/e3_paired.py`): MediaPipe − mocap 2D per camera, mocap 2D − mocap 3D. It
+  replaces our earlier informal reading of the unpaired means ("MediaPipe adds almost nothing").
+- **Streaming counter evaluation (exploratory).** The demo's browser counter was ported to Python
+  (`src/formcheck/stream_reps.py`) and evaluated with the E2 protocol (`eval/e2_stream.py`). **Changed after seeing
+  test-person numbers:** the first browser counter used the raw per-frame signal and had count MAE 8.68 on MediaPipe
+  camera 18 (offline counter: 2.99). We then added a causal 0.3 s moving average and a 1.0 s minimum period (values
+  fixed a priori from the offline method, not tuned) and re-selected only the minimum prominence on dev persons, from
+  the same grid; the result is 2.61. Because the change was motivated by test numbers, the streaming counter's test
+  error is optimistic.
+- **JS↔Python parity check** (`tests/test_js_parity.py`): the demo's functions are run under Node on cached MediaPipe
+  landmarks and compared with the Python pipeline. A verification of the code, not a new metric.
+- **Demo changes (not evaluated).** Working-side selector (arm abduction, leg abduction, lunge); camera-placement
+  guidance per exercise derived from what each rule measures (side view: squat, lunge, push-up; front view: leg
+  abduction, arm abduction, arm VW); a note that thresholds were calibrated on camera 18 of the lab dataset and not
+  tested on laptop or phone cameras; the sample clip labelled a favourable case. The browser now processes the sample
+  clip frame by frame.
+- **Reporting.** E2 full-video counts are shown next to the window counts in the summary, because the counting window
+  is derived from the annotations. The E1 count column is renamed "angle-frames" (frames × angles).

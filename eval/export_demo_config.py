@@ -1,7 +1,8 @@
 """Write demo/config.json from the evaluation results, so the demo uses the measured thresholds, not hand-typed ones.
 Per exercise: frozen rule + its deployed threshold on MediaPipe 2D angles from camera CAM (literature value, or the
 value calibrated on dev persons 1-3), the test-person within-person AUROC of that arm, and the rep-count min_depth
-chosen on dev persons in E2. 'validated' = lower end of the 95% CI of the test AUROC > 0.5.
+chosen on dev persons in E2 (min_depth: offline counter, eval/e2_reps.py; stream_min_depth: the demo's streaming
+counter, eval/e2_stream.py 'smoothed' variant, dev persons 1-3 - this is the one the demo uses). 'validated' = lower end of the 95% CI of the test AUROC > 0.5.
 Usage: python eval/export_demo_config.py [CAM=18]"""
 import sys, os, json
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
@@ -18,6 +19,39 @@ VIS_JOINTS = {1: ['r_shoulder', 'r_hip', 'r_ankle'], 2: ['l_shoulder', 'r_should
               3: ['l_shoulder', 'l_hip', 'l_ankle', 'r_shoulder', 'r_hip', 'r_ankle'], 4: ['l_shoulder', 'r_shoulder', 'l_hip', 'r_hip'],
               5: ['l_hip', 'l_knee', 'l_ankle', 'r_hip', 'r_knee', 'r_ankle'], 6: ['l_knee', 'l_ankle', 'r_knee', 'r_ankle']}
 DIRECTION = {1: 'max', 2: 'max', 3: 'min', 4: 'min', 5: 'min', 6: 'min'}
+# Working-side selector: shown where the rule or the counting signal uses one side (arm abduction: working arm;
+# leg abduction: lifted leg; lunge: front leg, the rule scores the rear knee). Default 'r' = the dataset's arm-abduction side.
+SIDE_HINT_TR = {1: 'Kaldırdığın kol', 4: 'Kaldırdığın bacak', 5: 'Öndeki bacak'}
+SIDE_HINT_EN = {1: 'arm you raise', 4: 'leg you lift', 5: 'front leg'}
+# Camera placement, derived from what each rule measures (not from the evaluation results).
+CAMERA_TR = {
+    1: 'Kamerayı karşına koy (önden görünüm), göğüs hizasında, 2–3 m uzağa; baştan ayağa tüm vücudun kadrajda olsun. '
+       'Kural, kolunu kaldırırken gövdenin yana yatıp yatmadığını ölçer; bu önden görünür.',
+    2: 'Kamerayı karşına koy (önden görünüm), göğüs hizasında, 2–3 m uzağa; iki kolun da yukarıdayken kadrajda kalsın. '
+       'Kural, bileklerinin omuzlarından ne kadar yükseğe çıktığını ölçer.',
+    3: 'Kamerayı yanına koy (yandan görünüm), yere yakın, 2–3 m uzağa; baştan topuğa tüm vücudun kadrajda olsun. '
+       'Kural omuz-kalça-ayak bileği çizgisini ölçer; kalçanın düşmesi ya da kalkması yandan görünür.',
+    4: 'Kamerayı karşına koy (önden görünüm), bel hizasında, 2–3 m uzağa; tüm vücudun kadrajda olsun. '
+       'Kural, bacağını açarken gövdenin yana eğilip eğilmediğini ölçer; bu önden görünür.',
+    5: 'Kamerayı yanına koy (yandan görünüm), bel hizasında, 2–3 m uzağa; tüm vücudun kadrajda olsun. '
+       'Kural arka dizinin açısını ölçer; diz açısı yandan doğru görünür.',
+    6: 'Kamerayı yanına koy (yandan görünüm), bel hizasında, 2–3 m uzağa; tüm vücudun kadrajda olsun. '
+       'Kural dizin ayak bileğinin ne kadar önüne geçtiğini ölçer; bu yandan görünür.',
+}
+CAMERA_EN = {
+    1: 'Camera in front of you (front view), chest height, 2-3 m away, whole body in frame. '
+       'The rule checks whether your trunk leans sideways while you raise the arm, which is visible from the front.',
+    2: 'Camera in front of you (front view), chest height, 2-3 m away, both arms in frame when raised. '
+       'The rule measures how high your wrists rise above your shoulders.',
+    3: 'Camera to your side (side view), close to the floor, 2-3 m away, head to heels in frame. '
+       'The rule measures the shoulder-hip-ankle line; hips sagging or piking are visible from the side.',
+    4: 'Camera in front of you (front view), hip height, 2-3 m away, whole body in frame. '
+       'The rule checks whether your trunk leans sideways while you lift the leg, which is visible from the front.',
+    5: 'Camera to your side (side view), hip height, 2-3 m away, whole body in frame. '
+       'The rule measures the rear knee angle, which is seen correctly from the side.',
+    6: 'Camera to your side (side view), hip height, 2-3 m away, whole body in frame. '
+       'The rule measures how far the knee travels in front of the ankle, which is visible from the side.',
+}
 # demo clip: demo/assets/squat_PM105_c18.mp4 = frames 780-1300 and 1690-2380 of PM_105 camera 18 (see README)
 SAMPLE = dict(video='PM_105', exercise=6, cuts=[(780, 1300), (1690, 2380)], src='assets/squat_PM105_c18.mp4')
 
@@ -35,6 +69,7 @@ def sample_reps():
 def main(cam=18):
     e3 = json.load(open(f'results/e3_mp_c{cam}.json', encoding='utf-8'))
     e2 = json.load(open('results/e2_reps.json', encoding='utf-8'))[f'mp_c{cam}']
+    e2s = json.load(open('results/e2_stream.json', encoding='utf-8'))[f'mp_c{cam}']['smoothed']['stream_dev']
     cfg = dict(visibility_min=0.5, source_camera=cam, exercises={})
     for ex, rule in RULES.items():
         k = f'Ex{ex} {EXERCISES[ex]}'; r = e3[k]
@@ -43,8 +78,23 @@ def main(cam=18):
             feedback_tr=rule['feedback_tr'], feedback_en=FEEDBACK_EN[ex], threshold=r['threshold'], threshold_kind=r['threshold_kind'],
             auroc=r['rule_auc']['within_auroc'], auroc_ci=r['rule_auc']['ci'], auroc_source=f'camera {cam}, test persons 4-10',
             validated=bool(r['rule_auc']['ci'][0] > 0.5), sens=r['sens_deployed'], spec=r['spec_deployed'], direction=DIRECTION[ex], min_depth=e2[k]['min_depth_dev'],
-            side='r', vis_joints=VIS_JOINTS[ex])
+            stream_min_depth=e2s[k]['min_depth'],
+            side='r', side_select=ex in SIDE_HINT_TR, side_hint_tr=SIDE_HINT_TR.get(ex), side_hint_en=SIDE_HINT_EN.get(ex),
+            camera_tr=CAMERA_TR[ex], camera_en=CAMERA_EN[ex], vis_joints=VIS_JOINTS[ex])
     reps = sample_reps()
+    sx = SAMPLE['exercise']
+    order = sorted(cfg['exercises'], key=lambda k: -cfg['exercises'][k]['auroc'])
+    rank = order.index(sx) + 1; n = len(order)
+    a = cfg['exercises'][sx]['auroc']
+    cfg['calibration_tr'] = (f'Eşikler laboratuvar veri setinin (REHAB24-6) {cam} numaralı kamerasının görüntüleri üzerinde ayarlandı; '
+                             'dizüstü bilgisayar ya da telefon kamerasında ayarlanmadı ve sınanmadı. Kendi kameranda sonuçlar farklı olabilir.')
+    cfg['calibration_en'] = (f'Thresholds were calibrated on camera {cam} of the lab dataset (REHAB24-6), not on a laptop or phone camera, '
+                             'and were not tested on one. Results with your own camera may differ.')
+    cfg['sample_note_tr'] = (f'Bu klip kolay bir örnek: squat kuralı, {n} egzersiz içinde test AUROC değeri en yüksek {rank}. kural '
+                             f'({a:.2f}), klip de kuralın ayarlandığı kameradan. Diğer egzersizlerde ve kendi kameranda sonuçlar daha zayıf olabilir.')
+    cfg['sample_note_en'] = (f'This clip is a favourable case: the squat rule has the {rank}{"st" if rank == 1 else "nd" if rank == 2 else "rd" if rank == 3 else "th"}-highest '
+                             f'test AUROC of the {n} exercises ({a:.2f}), and the clip comes from the camera the thresholds were calibrated on. '
+                             'Other exercises and your own camera may do worse.')
     cfg['sample'] = dict(src=SAMPLE['src'], exercise=SAMPLE['exercise'], reps=reps,
                          caption=f"Örnek: REHAB24-6, kişi 6 (test kişisi), squat, kamera 18; {sum(r[2] for r in reps)} doğru + "
                                  f"{sum(1 - r[2] for r in reps)} yanlış tekrar (veri etiketi). Sample: REHAB24-6 person 6 (held-out), squat, camera 18.")

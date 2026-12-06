@@ -39,9 +39,91 @@ Dev-trained ML sees the same 3 persons as the rules. LOSO ML also trains on the 
 | Ex5 lunge | 0.41 / 0.57 | 0.25 / 0.66 | 0.21 / 0.65 | 0.45 / 0.40 | 0.32 / 0.57 | 0.54 / 0.29 | 0.32 / 0.53 |
 | Ex6 squat | 0.84 / 0.81 | 0.59 / 0.83 | 0.66 / 0.86 | 0.50 / 0.95 | 0.46 / 0.87 | 0.29 / 0.92 | 0.61 / 0.83 |
 
+## E3: rule-level claims, Fisher exact test (pre-registered) with Holm and CMH
+
+Violation = score > deployed threshold, test persons 4-10. Pre-registered verdict: supported = two-sided Fisher p < 0.05 on the pooled 2x2 table and violation rate higher in incorrect reps. This test was run after the first full results (prereg Amendment 2). Holm = adjusted across the 6 exercises of each input (added, not pre-registered). Pooled Fisher ignores that reps are clustered in persons; CMH (Cochran-Mantel-Haenszel stratified by person) is a sensitivity analysis. Pooled and stratified tests can disagree. p values as stored in results/e3_fisher.json (4 decimals); full tables with exact small p: results/e3_fisher.md.
+
+| Input | Exercise | violation rate incorrect / correct | OR | Fisher p | Holm p | supported (prereg) | CMH OR | CMH p |
+|---|---|---|---|---|---|---|---|---|
+| mocap 3D | Ex1 arm abduction | 0.84 / 0.70 | 2.37 | 0.075 | 0.2251 | no | 3.02 | 0.0339 |
+| mocap 3D | Ex2 arm VW | 0.56 / 0.69 | 0.57 | 0.1534 | 0.3067 | no | 1.28 | 0.5746 |
+| mocap 3D | Ex3 push-up | 0.88 / 0.52 | 6.92 | 0.0029 | 0.0147 | yes | inf | <0.001 |
+| mocap 3D | Ex4 leg abduction | 0.41 / 0.17 | 3.40 | 0.0037 | 0.0147 | yes | 5.71 | <0.001 |
+| mocap 3D | Ex5 lunge | 0.42 / 0.43 | 0.96 | 1.0 | 1.0 | no | 0.87 | 0.758 |
+| mocap 3D | Ex6 squat | 0.84 / 0.19 | 22.20 | <0.001 | <0.001 | yes | 24.66 | <0.001 |
+| mocap 2D cam17 | Ex1 arm abduction | 0.95 / 0.80 | 4.48 | 0.023 | 0.069 | yes | 4.79 | 0.0131 |
+| mocap 2D cam17 | Ex2 arm VW | 0.35 / 0.41 | 0.77 | 0.4779 | 0.5191 | no | 1.25 | 0.6244 |
+| mocap 2D cam17 | Ex3 push-up | 0.82 / 0.28 | 12.00 | <0.001 | <0.001 | yes | inf | <0.001 |
+| mocap 2D cam17 | Ex4 leg abduction | 0.27 / 0.07 | 4.63 | 0.0039 | 0.0156 | yes | 11.22 | <0.001 |
+| mocap 2D cam17 | Ex5 lunge | 0.25 / 0.34 | 0.64 | 0.2596 | 0.5191 | no | 0.29 | 0.0611 |
+| mocap 2D cam17 | Ex6 squat | 0.59 / 0.17 | 7.22 | <0.001 | <0.001 | yes | 4.78 | <0.001 |
+| mocap 2D cam18 | Ex1 arm abduction | 0.33 / 0.32 | 1.03 | 1.0 | 1.0 | no | 1.02 | 0.9534 |
+| mocap 2D cam18 | Ex2 arm VW | 0.57 / 0.53 | 1.16 | 0.7278 | 1.0 | no | 2.50 | 0.0161 |
+| mocap 2D cam18 | Ex3 push-up | 0.56 / 0.00 | inf | <0.001 | <0.001 | yes | inf | <0.001 |
+| mocap 2D cam18 | Ex4 leg abduction | 0.86 / 0.42 | 8.23 | <0.001 | <0.001 | yes | 34.35 | <0.001 |
+| mocap 2D cam18 | Ex5 lunge | 0.22 / 0.35 | 0.50 | 0.0875 | 0.2625 | no | 0.31 | 0.019 |
+| mocap 2D cam18 | Ex6 squat | 0.66 / 0.14 | 11.78 | <0.001 | <0.001 | yes | 7.17 | <0.001 |
+| MediaPipe 2D cam17 | Ex1 arm abduction | 0.53 / 0.36 | 2.07 | 0.0627 | 0.2509 | no | 4.31 | 0.0079 |
+| MediaPipe 2D cam17 | Ex2 arm VW | 0.30 / 0.41 | 0.60 | 0.2022 | 0.2509 | no | 0.86 | 0.7143 |
+| MediaPipe 2D cam17 | Ex3 push-up | 0.71 / 0.48 | 2.60 | 0.1071 | 0.2509 | no | inf | <0.001 |
+| MediaPipe 2D cam17 | Ex4 leg abduction | 0.57 / 0.10 | 12.50 | <0.001 | <0.001 | yes | 16.65 | <0.001 |
+| MediaPipe 2D cam17 | Ex5 lunge | 0.45 / 0.60 | 0.53 | 0.0835 | 0.2509 | no | 0.34 | 0.0169 |
+| MediaPipe 2D cam17 | Ex6 squat | 0.50 / 0.05 | 18.50 | <0.001 | <0.001 | yes | 16.62 | <0.001 |
+| MediaPipe 2D cam18 | Ex1 arm abduction | 0.71 / 0.50 | 2.41 | 0.0346 | 0.1039 | yes | 2.62 | 0.0205 |
+| MediaPipe 2D cam18 | Ex2 arm VW | 0.45 / 0.43 | 1.10 | 0.8617 | 0.8617 | no | 1.70 | 0.11 |
+| MediaPipe 2D cam18 | Ex3 push-up | 0.29 / 0.00 | inf | 0.0032 | 0.013 | yes | inf | <0.001 |
+| MediaPipe 2D cam18 | Ex4 leg abduction | 0.47 / 0.14 | 5.23 | <0.001 | <0.001 | yes | 7.10 | <0.001 |
+| MediaPipe 2D cam18 | Ex5 lunge | 0.32 / 0.43 | 0.64 | 0.2827 | 0.5655 | no | 0.34 | 0.0568 |
+| MediaPipe 2D cam18 | Ex6 squat | 0.45 / 0.13 | 5.67 | <0.001 | <0.001 | yes | 10.02 | <0.001 |
+
+| Input | supported (prereg, raw p) | supported after Holm | CMH p < 0.05 and OR > 1 |
+|---|---|---|---|
+| mocap 3D | 3 | 3 | 4 |
+| mocap 2D cam17 | 4 | 3 | 4 |
+| mocap 2D cam18 | 3 | 3 | 4 |
+| MediaPipe 2D cam17 | 2 | 2 | 4 |
+| MediaPipe 2D cam18 | 4 | 3 | 4 |
+
+## E3: paired input comparison (exploratory)
+
+Difference in within-person AUROC of the rule score between two inputs on the same test reps; 95% CI from a person bootstrap (2,000 resamples, seed 0, same persons for both inputs). With 7 test persons these CIs may be too narrow. Values as stored in results/e3_paired.json (4 decimals).
+
+| A - B | Exercise | AUROC A | AUROC B | difference | 95% CI |
+|---|---|---|---|---|---|
+| mp_c17 - mocap2d_c17 | Ex1 arm abduction | 0.5989 | 0.6873 | -0.0883 | [-0.2974, +0.0636] |
+| mp_c17 - mocap2d_c17 | Ex2 arm VW | 0.486 | 0.4435 | +0.0426 | [-0.0139, +0.1029] |
+| mp_c17 - mocap2d_c17 | Ex3 push-up | 1.0 | 1.0 | +0.0000 | [+0.0000, +0.0000] |
+| mp_c17 - mocap2d_c17 | Ex4 leg abduction | 0.8397 | 0.8492 | -0.0095 | [-0.0756, +0.0475] |
+| mp_c17 - mocap2d_c17 | Ex5 lunge | 0.3978 | 0.4462 | -0.0484 | [-0.2427, +0.1087] |
+| mp_c17 - mocap2d_c17 | Ex6 squat | 0.7907 | 0.7403 | +0.0504 | [-0.0184, +0.1343] |
+| mp_c17 - mocap2d_c17 | **Mean of 6** | 0.6855 | 0.6944 | -0.0089 | [-0.0734, +0.0507] |
+| mp_c18 - mocap2d_c18 | Ex1 arm abduction | 0.6449 | 0.5088 | +0.1360 | [+0.0435, +0.2572] |
+| mp_c18 - mocap2d_c18 | Ex2 arm VW | 0.5565 | 0.5433 | +0.0132 | [-0.0353, +0.0693] |
+| mp_c18 - mocap2d_c18 | Ex3 push-up | 0.9417 | 1.0 | -0.0583 | [-0.1700, +0.0000] |
+| mp_c18 - mocap2d_c18 | Ex4 leg abduction | 0.7714 | 0.8476 | -0.0762 | [-0.1587, -0.0038] |
+| mp_c18 - mocap2d_c18 | Ex5 lunge | 0.4194 | 0.4624 | -0.0430 | [-0.1055, +0.0357] |
+| mp_c18 - mocap2d_c18 | Ex6 squat | 0.8004 | 0.8062 | -0.0058 | [-0.0444, +0.0384] |
+| mp_c18 - mocap2d_c18 | **Mean of 6** | 0.689 | 0.6947 | -0.0057 | [-0.0430, +0.0231] |
+| mocap2d_c17 - mocap3d | Ex1 arm abduction | 0.6873 | 0.758 | -0.0707 | [-0.1570, +0.0000] |
+| mocap2d_c17 - mocap3d | Ex2 arm VW | 0.4435 | 0.5007 | -0.0573 | [-0.2164, +0.0895] |
+| mocap2d_c17 - mocap3d | Ex3 push-up | 1.0 | 1.0 | +0.0000 | [+0.0000, +0.0000] |
+| mocap2d_c17 - mocap3d | Ex4 leg abduction | 0.8492 | 0.8587 | -0.0095 | [-0.0506, +0.0306] |
+| mocap2d_c17 - mocap3d | Ex5 lunge | 0.4462 | 0.5847 | -0.1384 | [-0.3141, +0.0514] |
+| mocap2d_c17 - mocap3d | Ex6 squat | 0.7403 | 0.938 | -0.1977 | [-0.4752, +0.0080] |
+| mocap2d_c17 - mocap3d | **Mean of 6** | 0.6944 | 0.7733 | -0.0789 | [-0.1494, +0.0068] |
+| mocap2d_c18 - mocap3d | Ex1 arm abduction | 0.5088 | 0.758 | -0.2491 | [-0.4873, -0.0803] |
+| mocap2d_c18 - mocap3d | Ex2 arm VW | 0.5433 | 0.5007 | +0.0426 | [-0.0413, +0.1013] |
+| mocap2d_c18 - mocap3d | Ex3 push-up | 1.0 | 1.0 | +0.0000 | [+0.0000, +0.0000] |
+| mocap2d_c18 - mocap3d | Ex4 leg abduction | 0.8476 | 0.8587 | -0.0111 | [-0.0902, +0.0586] |
+| mocap2d_c18 - mocap3d | Ex5 lunge | 0.4624 | 0.5847 | -0.1223 | [-0.2057, -0.0312] |
+| mocap2d_c18 - mocap3d | Ex6 squat | 0.8062 | 0.938 | -0.1318 | [-0.2140, -0.0354] |
+| mocap2d_c18 - mocap3d | **Mean of 6** | 0.6947 | 0.7733 | -0.0786 | [-0.1080, -0.0568] |
+
 ## E1: MediaPipe 2D vs mocap 2D projection, angle error (degrees)
 
-| angle | cam | frames | MAE | median | p90 | share vis<0.5 | MAE (vis>=0.5) |
+angle-frames = frames × angles of that type (elbow, hip, knee, shoulder: left and right; trunk lean: one per frame).
+
+| angle | cam | angle-frames | MAE | median | p90 | share vis<0.5 | MAE (vis>=0.5) |
 |---|---|---|---|---|---|---|---|
 | elbow | 17 | 253610 | 10.7 | 6.5 | 21.0 | 0.158 | 9.3 |
 | elbow | 18 | 253610 | 16.4 | 8.2 | 36.0 | 0.266 | 12.6 |
@@ -73,41 +155,69 @@ Breakdowns by view, lighting and extra person in frame: results/e1_angles.md.
 
 ## E2: repetition counting (test persons, one set = one video)
 
-| input | exercise | sets | count MAE | signed err | exact | within ±1 | mean IoU | recall@IoU0.5 |
-|---|---|---|---|---|---|---|---|---|
-| 3d | Ex1 arm abduction | 6 | 2.5 | 2.5 | 0.0 | 0.33 | 0.86 | 0.95 |
-| 3d | Ex2 arm VW | 6 | 1.17 | 1.17 | 0.33 | 0.67 | 0.34 | 0.09 |
-| 3d | Ex3 push-up | 6 | 0.17 | -0.17 | 0.83 | 1.0 | 0.81 | 0.88 |
-| 3d | Ex4 leg abduction | 7 | 4.43 | 4.43 | 0.29 | 0.29 | 0.57 | 0.68 |
-| 3d | Ex5 lunge | 7 | 1.43 | 1.14 | 0.29 | 0.57 | 0.73 | 0.83 |
-| 3d | Ex6 squat | 6 | 0.0 | 0.0 | 1.0 | 1.0 | 0.76 | 0.85 |
-| **3d mean** |  |  | 1.62 |  | 0.46 | 0.64 | 0.68 | 0.71 |
-| mocap2d_c17 | Ex1 arm abduction | 6 | 3.0 | 3.0 | 0.0 | 0.33 | 0.83 | 0.92 |
-| mocap2d_c17 | Ex2 arm VW | 6 | 2.0 | 2.0 | 0.17 | 0.33 | 0.35 | 0.08 |
-| mocap2d_c17 | Ex3 push-up | 6 | 1.17 | -1.17 | 0.67 | 0.67 | 0.69 | 0.75 |
-| mocap2d_c17 | Ex4 leg abduction | 7 | 2.71 | 0.43 | 0.14 | 0.57 | 0.5 | 0.58 |
-| mocap2d_c17 | Ex5 lunge | 7 | 4.14 | -2.71 | 0.0 | 0.14 | 0.53 | 0.59 |
-| mocap2d_c17 | Ex6 squat | 6 | 1.0 | 0.33 | 0.33 | 0.67 | 0.73 | 0.84 |
-| **mocap2d_c17 mean** |  |  | 2.34 |  | 0.22 | 0.45 | 0.61 | 0.63 |
-| mocap2d_c18 | Ex1 arm abduction | 6 | 2.67 | 2.67 | 0.0 | 0.17 | 0.8 | 0.91 |
-| mocap2d_c18 | Ex2 arm VW | 6 | 2.33 | 2.33 | 0.17 | 0.33 | 0.35 | 0.11 |
-| mocap2d_c18 | Ex3 push-up | 6 | 0.5 | -0.5 | 0.83 | 0.83 | 0.74 | 0.81 |
-| mocap2d_c18 | Ex4 leg abduction | 7 | 3.43 | 2.29 | 0.14 | 0.14 | 0.43 | 0.44 |
-| mocap2d_c18 | Ex5 lunge | 7 | 1.0 | 0.71 | 0.43 | 0.71 | 0.73 | 0.84 |
-| mocap2d_c18 | Ex6 squat | 6 | 0.17 | -0.17 | 0.83 | 1.0 | 0.75 | 0.83 |
-| **mocap2d_c18 mean** |  |  | 1.68 |  | 0.4 | 0.53 | 0.63 | 0.66 |
-| mp_c17 | Ex1 arm abduction | 6 | 1.67 | 1.67 | 0.0 | 0.5 | 0.79 | 0.89 |
-| mp_c17 | Ex2 arm VW | 6 | 1.33 | 1.33 | 0.33 | 0.67 | 0.35 | 0.12 |
-| mp_c17 | Ex3 push-up | 6 | 2.17 | -0.5 | 0.33 | 0.33 | 0.6 | 0.64 |
-| mp_c17 | Ex4 leg abduction | 7 | 3.57 | -3.29 | 0.29 | 0.57 | 0.39 | 0.38 |
-| mp_c17 | Ex5 lunge | 7 | 5.14 | -1.43 | 0.14 | 0.29 | 0.54 | 0.65 |
-| mp_c17 | Ex6 squat | 6 | 1.67 | -1.33 | 0.5 | 0.67 | 0.64 | 0.77 |
-| **mp_c17 mean** |  |  | 2.59 |  | 0.26 | 0.51 | 0.55 | 0.57 |
-| mp_c18 | Ex1 arm abduction | 6 | 5.17 | -3.5 | 0.17 | 0.17 | 0.55 | 0.56 |
-| mp_c18 | Ex2 arm VW | 6 | 4.33 | 4.33 | 0.0 | 0.17 | 0.36 | 0.08 |
-| mp_c18 | Ex3 push-up | 6 | 1.83 | -1.83 | 0.5 | 0.67 | 0.6 | 0.68 |
-| mp_c18 | Ex4 leg abduction | 7 | 5.0 | 3.29 | 0.0 | 0.29 | 0.41 | 0.31 |
-| mp_c18 | Ex5 lunge | 7 | 1.29 | 0.71 | 0.29 | 0.57 | 0.73 | 0.83 |
-| mp_c18 | Ex6 squat | 6 | 0.33 | 0.33 | 0.83 | 0.83 | 0.76 | 0.88 |
-| **mp_c18 mean** |  |  | 2.99 |  | 0.3 | 0.45 | 0.57 | 0.56 |
+count MAE / exact / within ±1 / IoU use the counting window 1 s before the first to 1 s after the last annotated rep. That window is derived from the annotations, so these numbers are optimistic; the full-video count MAE is given alongside. Mean rows: mean over the 6 exercises (full-video mean computed here from the per-exercise values).
+
+| input | exercise | sets | min prominence (dev) | count MAE (window) | count MAE (full video) | signed err | exact | within ±1 | mean IoU | recall@IoU0.5 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 3d | Ex1 arm abduction | 6 | 10 | 2.5 | 2.83 | 2.5 | 0.0 | 0.33 | 0.86 | 0.95 |
+| 3d | Ex2 arm VW | 6 | 50 | 1.17 | 1.83 | 1.17 | 0.33 | 0.67 | 0.34 | 0.09 |
+| 3d | Ex3 push-up | 6 | 50 | 0.17 | 0.17 | -0.17 | 0.83 | 1.0 | 0.81 | 0.88 |
+| 3d | Ex4 leg abduction | 7 | 10 | 4.43 | 5.0 | 4.43 | 0.29 | 0.29 | 0.57 | 0.68 |
+| 3d | Ex5 lunge | 7 | 30 | 1.43 | 1.57 | 1.14 | 0.29 | 0.57 | 0.73 | 0.83 |
+| 3d | Ex6 squat | 6 | 30 | 0.0 | 0.67 | 0.0 | 1.0 | 1.0 | 0.76 | 0.85 |
+| **3d mean** |  |  |  | 1.62 | 2.01 |  | 0.46 | 0.64 | 0.68 | 0.71 |
+| mocap2d_c17 | Ex1 arm abduction | 6 | 10 | 3.0 | 3.33 | 3.0 | 0.0 | 0.33 | 0.83 | 0.92 |
+| mocap2d_c17 | Ex2 arm VW | 6 | 30 | 2.0 | 3.0 | 2.0 | 0.17 | 0.33 | 0.35 | 0.08 |
+| mocap2d_c17 | Ex3 push-up | 6 | 50 | 1.17 | 0.83 | -1.17 | 0.67 | 0.67 | 0.69 | 0.75 |
+| mocap2d_c17 | Ex4 leg abduction | 7 | 15 | 2.71 | 2.71 | 0.43 | 0.14 | 0.57 | 0.5 | 0.58 |
+| mocap2d_c17 | Ex5 lunge | 7 | 15 | 4.14 | 3.71 | -2.71 | 0.0 | 0.14 | 0.53 | 0.59 |
+| mocap2d_c17 | Ex6 squat | 6 | 15 | 1.0 | 1.83 | 0.33 | 0.33 | 0.67 | 0.73 | 0.84 |
+| **mocap2d_c17 mean** |  |  |  | 2.34 | 2.57 |  | 0.22 | 0.45 | 0.61 | 0.63 |
+| mocap2d_c18 | Ex1 arm abduction | 6 | 10 | 2.67 | 3.0 | 2.67 | 0.0 | 0.17 | 0.8 | 0.91 |
+| mocap2d_c18 | Ex2 arm VW | 6 | 30 | 2.33 | 3.33 | 2.33 | 0.17 | 0.33 | 0.35 | 0.11 |
+| mocap2d_c18 | Ex3 push-up | 6 | 30 | 0.5 | 0.83 | -0.5 | 0.83 | 0.83 | 0.74 | 0.81 |
+| mocap2d_c18 | Ex4 leg abduction | 7 | 10 | 3.43 | 3.57 | 2.29 | 0.14 | 0.14 | 0.43 | 0.44 |
+| mocap2d_c18 | Ex5 lunge | 7 | 25 | 1.0 | 1.57 | 0.71 | 0.43 | 0.71 | 0.73 | 0.84 |
+| mocap2d_c18 | Ex6 squat | 6 | 30 | 0.17 | 0.83 | -0.17 | 0.83 | 1.0 | 0.75 | 0.83 |
+| **mocap2d_c18 mean** |  |  |  | 1.68 | 2.19 |  | 0.4 | 0.53 | 0.63 | 0.66 |
+| mp_c17 | Ex1 arm abduction | 6 | 20 | 1.67 | 1.67 | 1.67 | 0.0 | 0.5 | 0.79 | 0.89 |
+| mp_c17 | Ex2 arm VW | 6 | 50 | 1.33 | 2.33 | 1.33 | 0.33 | 0.67 | 0.35 | 0.12 |
+| mp_c17 | Ex3 push-up | 6 | 50 | 2.17 | 2.17 | -0.5 | 0.33 | 0.33 | 0.6 | 0.64 |
+| mp_c17 | Ex4 leg abduction | 7 | 20 | 3.57 | 3.29 | -3.29 | 0.29 | 0.57 | 0.39 | 0.38 |
+| mp_c17 | Ex5 lunge | 7 | 15 | 5.14 | 5.14 | -1.43 | 0.14 | 0.29 | 0.54 | 0.65 |
+| mp_c17 | Ex6 squat | 6 | 15 | 1.67 | 2.5 | -1.33 | 0.5 | 0.67 | 0.64 | 0.77 |
+| **mp_c17 mean** |  |  |  | 2.59 | 2.85 |  | 0.26 | 0.51 | 0.55 | 0.57 |
+| mp_c18 | Ex1 arm abduction | 6 | 25 | 5.17 | 4.33 | -3.5 | 0.17 | 0.17 | 0.55 | 0.56 |
+| mp_c18 | Ex2 arm VW | 6 | 50 | 4.33 | 6.0 | 4.33 | 0.0 | 0.17 | 0.36 | 0.08 |
+| mp_c18 | Ex3 push-up | 6 | 40 | 1.83 | 1.5 | -1.83 | 0.5 | 0.67 | 0.6 | 0.68 |
+| mp_c18 | Ex4 leg abduction | 7 | 10 | 5.0 | 5.14 | 3.29 | 0.0 | 0.29 | 0.41 | 0.31 |
+| mp_c18 | Ex5 lunge | 7 | 30 | 1.29 | 1.29 | 0.71 | 0.29 | 0.57 | 0.73 | 0.83 |
+| mp_c18 | Ex6 squat | 6 | 20 | 0.33 | 1.0 | 0.33 | 0.83 | 0.83 | 0.76 | 0.88 |
+| **mp_c18 mean** |  |  |  | 2.99 | 3.21 |  | 0.3 | 0.45 | 0.57 | 0.56 |
+
+## E2-stream: streaming counter used by the demo (exploratory)
+
+Python port of the browser counter (src/formcheck/stream_reps.py), same E2 protocol. "raw" = first demo version (per-frame signal, no smoothing); "smoothed" = current demo (0.3 s causal moving average, 1.0 s minimum period, taken from the offline counter). min_depth (a) = offline counter's dev pick, (b) = dev pick for the streaming counter (the demo uses (b) of the smoothed counter, camera 18). The smoothing was added after the raw version's test numbers were seen (prereg Amendment 2). Browser frame drops are not modelled. Mean over 6 exercises; per exercise: results/e2_stream.md.
+
+| input | counter | count MAE (window) | count MAE (full video) | exact | within ±1 | mean IoU |
+|---|---|---|---|---|---|---|
+| 3d | offline (segment_reps) | 1.62 | 2.01 | 0.46 | 0.64 | 0.68 |
+| 3d | stream raw, min_depth (a) | 1.91 | 2.27 | 0.46 | 0.64 | 0.53 |
+| 3d | stream raw, min_depth (b) | 1.91 | 2.27 | 0.46 | 0.64 | 0.53 |
+| 3d | stream smoothed, min_depth (a) | 1.01 | 1.39 | 0.48 | 0.74 | 0.56 |
+| 3d | stream smoothed, min_depth (b) | 1.01 | 1.39 | 0.48 | 0.74 | 0.56 |
+| mp_c17 | offline (segment_reps) | 2.59 | 2.85 | 0.26 | 0.51 | 0.55 |
+| mp_c17 | stream raw, min_depth (a) | 4.85 | 5.11 | 0.26 | 0.45 | 0.44 |
+| mp_c17 | stream raw, min_depth (b) | 3.86 | 4.12 | 0.32 | 0.5 | 0.44 |
+| mp_c17 | stream smoothed, min_depth (a) | 2.59 | 2.84 | 0.29 | 0.56 | 0.46 |
+| mp_c17 | stream smoothed, min_depth (b) | 2.79 | 3.08 | 0.32 | 0.46 | 0.46 |
+| mp_c18 | offline (segment_reps) | 2.99 | 3.21 | 0.3 | 0.45 | 0.57 |
+| mp_c18 | stream raw, min_depth (a) | 8.68 | 9.74 | 0.22 | 0.35 | 0.44 |
+| mp_c18 | stream raw, min_depth (b) | 6.84 | 7.45 | 0.27 | 0.35 | 0.41 |
+| mp_c18 | stream smoothed, min_depth (a) | 2.75 | 2.85 | 0.35 | 0.5 | 0.47 |
+| mp_c18 | stream smoothed, min_depth (b) | 2.61 | 2.71 | 0.35 | 0.53 | 0.47 |
+
+## Demo: JavaScript vs Python parity
+
+The functions frameSignals, countSignal, ruleScore, newState, step are extracted from demo/index.html and run under Node on the cached MediaPipe landmarks of PM_105 camera 18 (MediaPipe pixel coords) (3288 frames, side r); the Python pipeline runs on the same landmarks (tests/test_js_parity.py). Max absolute difference: per-frame signals 8.8e-10, per-rep rule scores 2.9e-10; rep counts equal: True; rep frames identical: True. Squat count: full video 21, sample clip 11 (annotated 11). This checks the code, not the browser's own MediaPipe run on the downscaled clip.
 

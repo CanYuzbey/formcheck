@@ -1,0 +1,350 @@
+{
+ "mp_c17 - mocap2d_c17": {
+  "n_matched_rows": 695,
+  "Ex1 arm abduction": {
+   "auroc_a": 0.5989,
+   "auroc_b": 0.6873,
+   "diff": -0.0883,
+   "ci": [
+    -0.2974,
+    0.0636
+   ],
+   "frac_lt0": 0.8495,
+   "frac_gt0": 0.146,
+   "n_valid": 2000
+  },
+  "Ex2 arm VW": {
+   "auroc_a": 0.486,
+   "auroc_b": 0.4435,
+   "diff": 0.0426,
+   "ci": [
+    -0.0139,
+    0.1029
+   ],
+   "frac_lt0": 0.0955,
+   "frac_gt0": 0.902,
+   "n_valid": 2000
+  },
+  "Ex3 push-up": {
+   "auroc_a": 1.0,
+   "auroc_b": 1.0,
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "frac_lt0": 0.0,
+   "frac_gt0": 0.0,
+   "n_valid": 2000
+  },
+  "Ex4 leg abduction": {
+   "auroc_a": 0.8397,
+   "auroc_b": 0.8492,
+   "diff": -0.0095,
+   "ci": [
+    -0.0756,
+    0.0475
+   ],
+   "frac_lt0": 0.578,
+   "frac_gt0": 0.4075,
+   "n_valid": 2000
+  },
+  "Ex5 lunge": {
+   "auroc_a": 0.3978,
+   "auroc_b": 0.4462,
+   "diff": -0.0484,
+   "ci": [
+    -0.2427,
+    0.1087
+   ],
+   "frac_lt0": 0.6925,
+   "frac_gt0": 0.3045,
+   "n_valid": 2000
+  },
+  "Ex6 squat": {
+   "auroc_a": 0.7907,
+   "auroc_b": 0.7403,
+   "diff": 0.0504,
+   "ci": [
+    -0.0184,
+    0.1343
+   ],
+   "frac_lt0": 0.089,
+   "frac_gt0": 0.898,
+   "n_valid": 2000
+  },
+  "mean_of_6": {
+   "auroc_a": 0.6855,
+   "auroc_b": 0.6944,
+   "diff": -0.0089,
+   "ci": [
+    -0.0734,
+    0.0507
+   ],
+   "frac_lt0": 0.6225,
+   "frac_gt0": 0.3775,
+   "n_valid": 2000
+  }
+ },
+ "mp_c18 - mocap2d_c18": {
+  "n_matched_rows": 695,
+  "Ex1 arm abduction": {
+   "auroc_a": 0.6449,
+   "auroc_b": 0.5088,
+   "diff": 0.136,
+   "ci": [
+    0.0435,
+    0.2572
+   ],
+   "frac_lt0": 0.0,
+   "frac_gt0": 0.999,
+   "n_valid": 2000
+  },
+  "Ex2 arm VW": {
+   "auroc_a": 0.5565,
+   "auroc_b": 0.5433,
+   "diff": 0.0132,
+   "ci": [
+    -0.0353,
+    0.0693
+   ],
+   "frac_lt0": 0.284,
+   "frac_gt0": 0.694,
+   "n_valid": 2000
+  },
+  "Ex3 push-up": {
+   "auroc_a": 0.9417,
+   "auroc_b": 1.0,
+   "diff": -0.0583,
+   "ci": [
+    -0.17,
+    0.0
+   ],
+   "frac_lt0": 0.9005,
+   "frac_gt0": 0.0,
+   "n_valid": 2000
+  },
+  "Ex4 leg abduction": {
+   "auroc_a": 0.7714,
+   "auroc_b": 0.8476,
+   "diff": -0.0762,
+   "ci": [
+    -0.1587,
+    -0.0038
+   ],
+   "frac_lt0": 0.978,
+   "frac_gt0": 0.0205,
+   "n_valid": 2000
+  },
+  "Ex5 lunge": {
+   "auroc_a": 0.4194,
+   "auroc_b": 0.4624,
+   "diff": -0.043,
+   "ci": [
+    -0.1055,
+    0.0357
+   ],
+   "frac_lt0": 0.87,
+   "frac_gt0": 0.1225,
+   "n_valid": 2000
+  },
+  "Ex6 squat": {
+   "auroc_a": 0.8004,
+   "auroc_b": 0.8062,
+   "diff": -0.0058,
+   "ci": [
+    -0.0444,
+    0.0384
+   ],
+   "frac_lt0": 0.5915,
+   "frac_gt0": 0.4055,
+   "n_valid": 2000
+  },
+  "mean_of_6": {
+   "auroc_a": 0.689,
+   "auroc_b": 0.6947,
+   "diff": -0.0057,
+   "ci": [
+    -0.043,
+    0.0231
+   ],
+   "frac_lt0": 0.5875,
+   "frac_gt0": 0.4125,
+   "n_valid": 2000
+  }
+ },
+ "mocap2d_c17 - mocap3d": {
+  "n_matched_rows": 695,
+  "Ex1 arm abduction": {
+   "auroc_a": 0.6873,
+   "auroc_b": 0.758,
+   "diff": -0.0707,
+   "ci": [
+    -0.157,
+    0.0
+   ],
+   "frac_lt0": 0.9705,
+   "frac_gt0": 0.0245,
+   "n_valid": 2000
+  },
+  "Ex2 arm VW": {
+   "auroc_a": 0.4435,
+   "auroc_b": 0.5007,
+   "diff": -0.0573,
+   "ci": [
+    -0.2164,
+    0.0895
+   ],
+   "frac_lt0": 0.751,
+   "frac_gt0": 0.2475,
+   "n_valid": 2000
+  },
+  "Ex3 push-up": {
+   "auroc_a": 1.0,
+   "auroc_b": 1.0,
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "frac_lt0": 0.0,
+   "frac_gt0": 0.0,
+   "n_valid": 2000
+  },
+  "Ex4 leg abduction": {
+   "auroc_a": 0.8492,
+   "auroc_b": 0.8587,
+   "diff": -0.0095,
+   "ci": [
+    -0.0506,
+    0.0306
+   ],
+   "frac_lt0": 0.658,
+   "frac_gt0": 0.3125,
+   "n_valid": 2000
+  },
+  "Ex5 lunge": {
+   "auroc_a": 0.4462,
+   "auroc_b": 0.5847,
+   "diff": -0.1384,
+   "ci": [
+    -0.3141,
+    0.0514
+   ],
+   "frac_lt0": 0.9235,
+   "frac_gt0": 0.0755,
+   "n_valid": 2000
+  },
+  "Ex6 squat": {
+   "auroc_a": 0.7403,
+   "auroc_b": 0.938,
+   "diff": -0.1977,
+   "ci": [
+    -0.4752,
+    0.008
+   ],
+   "frac_lt0": 0.9645,
+   "frac_gt0": 0.0345,
+   "n_valid": 2000
+  },
+  "mean_of_6": {
+   "auroc_a": 0.6944,
+   "auroc_b": 0.7733,
+   "diff": -0.0789,
+   "ci": [
+    -0.1494,
+    0.0068
+   ],
+   "frac_lt0": 0.9675,
+   "frac_gt0": 0.0325,
+   "n_valid": 2000
+  }
+ },
+ "mocap2d_c18 - mocap3d": {
+  "n_matched_rows": 695,
+  "Ex1 arm abduction": {
+   "auroc_a": 0.5088,
+   "auroc_b": 0.758,
+   "diff": -0.2491,
+   "ci": [
+    -0.4873,
+    -0.0803
+   ],
+   "frac_lt0": 0.9985,
+   "frac_gt0": 0.0015,
+   "n_valid": 2000
+  },
+  "Ex2 arm VW": {
+   "auroc_a": 0.5433,
+   "auroc_b": 0.5007,
+   "diff": 0.0426,
+   "ci": [
+    -0.0413,
+    0.1013
+   ],
+   "frac_lt0": 0.1275,
+   "frac_gt0": 0.8625,
+   "n_valid": 2000
+  },
+  "Ex3 push-up": {
+   "auroc_a": 1.0,
+   "auroc_b": 1.0,
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "frac_lt0": 0.0,
+   "frac_gt0": 0.0,
+   "n_valid": 2000
+  },
+  "Ex4 leg abduction": {
+   "auroc_a": 0.8476,
+   "auroc_b": 0.8587,
+   "diff": -0.0111,
+   "ci": [
+    -0.0902,
+    0.0586
+   ],
+   "frac_lt0": 0.5905,
+   "frac_gt0": 0.394,
+   "n_valid": 2000
+  },
+  "Ex5 lunge": {
+   "auroc_a": 0.4624,
+   "auroc_b": 0.5847,
+   "diff": -0.1223,
+   "ci": [
+    -0.2057,
+    -0.0312
+   ],
+   "frac_lt0": 0.9975,
+   "frac_gt0": 0.0025,
+   "n_valid": 2000
+  },
+  "Ex6 squat": {
+   "auroc_a": 0.8062,
+   "auroc_b": 0.938,
+   "diff": -0.1318,
+   "ci": [
+    -0.214,
+    -0.0354
+   ],
+   "frac_lt0": 0.9985,
+   "frac_gt0": 0.0015,
+   "n_valid": 2000
+  },
+  "mean_of_6": {
+   "auroc_a": 0.6947,
+   "auroc_b": 0.7733,
+   "diff": -0.0786,
+   "ci": [
+    -0.108,
+    -0.0568
+   ],
+   "frac_lt0": 1.0,
+   "frac_gt0": 0.0,
+   "n_valid": 2000
+  }
+ }
+}

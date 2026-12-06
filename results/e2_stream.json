@@ -1,0 +1,1247 @@
+{
+ "3d": {
+  "smoothed": {
+   "offline": {
+    "Ex1 arm abduction": {
+     "min_depth": 10,
+     "n_sets": 6,
+     "n_reps": 114,
+     "count_mae": 2.17,
+     "mean_signed_err": 2.17,
+     "exact": 0.0,
+     "within1": 0.5,
+     "count_mae_full_video": 2.5,
+     "mean_iou": 0.6,
+     "recall_iou50": 0.89
+    },
+    "Ex2 arm VW": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 135,
+     "count_mae": 1.17,
+     "mean_signed_err": 1.17,
+     "exact": 0.33,
+     "within1": 0.67,
+     "count_mae_full_video": 1.83,
+     "mean_iou": 0.35,
+     "recall_iou50": 0.04
+    },
+    "Ex3 push-up": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 59,
+     "count_mae": 0.17,
+     "mean_signed_err": -0.17,
+     "exact": 0.83,
+     "within1": 1.0,
+     "count_mae_full_video": 0.17,
+     "mean_iou": 0.73,
+     "recall_iou50": 0.93
+    },
+    "Ex4 leg abduction": {
+     "min_depth": 10,
+     "n_sets": 7,
+     "n_reps": 132,
+     "count_mae": 1.57,
+     "mean_signed_err": 1.57,
+     "exact": 0.43,
+     "within1": 0.57,
+     "count_mae_full_video": 2.14,
+     "mean_iou": 0.42,
+     "recall_iou50": 0.23
+    },
+    "Ex5 lunge": {
+     "min_depth": 30,
+     "n_sets": 7,
+     "n_reps": 133,
+     "count_mae": 1.0,
+     "mean_signed_err": -0.71,
+     "exact": 0.29,
+     "within1": 0.71,
+     "count_mae_full_video": 1.0,
+     "mean_iou": 0.63,
+     "recall_iou50": 0.81
+    },
+    "Ex6 squat": {
+     "min_depth": 30,
+     "n_sets": 6,
+     "n_reps": 122,
+     "count_mae": 0.0,
+     "mean_signed_err": 0.0,
+     "exact": 1.0,
+     "within1": 1.0,
+     "count_mae_full_video": 0.67,
+     "mean_iou": 0.61,
+     "recall_iou50": 0.83
+    },
+    "mean_over_exercises": {
+     "count_mae": 1.01,
+     "exact": 0.48,
+     "within1": 0.74,
+     "count_mae_full_video": 1.39,
+     "mean_iou": 0.56,
+     "recall_iou50": 0.62
+    }
+   },
+   "stream_dev": {
+    "Ex1 arm abduction": {
+     "min_depth": 10,
+     "n_sets": 6,
+     "n_reps": 114,
+     "count_mae": 2.17,
+     "mean_signed_err": 2.17,
+     "exact": 0.0,
+     "within1": 0.5,
+     "count_mae_full_video": 2.5,
+     "mean_iou": 0.6,
+     "recall_iou50": 0.89
+    },
+    "Ex2 arm VW": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 135,
+     "count_mae": 1.17,
+     "mean_signed_err": 1.17,
+     "exact": 0.33,
+     "within1": 0.67,
+     "count_mae_full_video": 1.83,
+     "mean_iou": 0.35,
+     "recall_iou50": 0.04
+    },
+    "Ex3 push-up": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 59,
+     "count_mae": 0.17,
+     "mean_signed_err": -0.17,
+     "exact": 0.83,
+     "within1": 1.0,
+     "count_mae_full_video": 0.17,
+     "mean_iou": 0.73,
+     "recall_iou50": 0.93
+    },
+    "Ex4 leg abduction": {
+     "min_depth": 10,
+     "n_sets": 7,
+     "n_reps": 132,
+     "count_mae": 1.57,
+     "mean_signed_err": 1.57,
+     "exact": 0.43,
+     "within1": 0.57,
+     "count_mae_full_video": 2.14,
+     "mean_iou": 0.42,
+     "recall_iou50": 0.23
+    },
+    "Ex5 lunge": {
+     "min_depth": 30,
+     "n_sets": 7,
+     "n_reps": 133,
+     "count_mae": 1.0,
+     "mean_signed_err": -0.71,
+     "exact": 0.29,
+     "within1": 0.71,
+     "count_mae_full_video": 1.0,
+     "mean_iou": 0.63,
+     "recall_iou50": 0.81
+    },
+    "Ex6 squat": {
+     "min_depth": 30,
+     "n_sets": 6,
+     "n_reps": 122,
+     "count_mae": 0.0,
+     "mean_signed_err": 0.0,
+     "exact": 1.0,
+     "within1": 1.0,
+     "count_mae_full_video": 0.67,
+     "mean_iou": 0.61,
+     "recall_iou50": 0.83
+    },
+    "mean_over_exercises": {
+     "count_mae": 1.01,
+     "exact": 0.48,
+     "within1": 0.74,
+     "count_mae_full_video": 1.39,
+     "mean_iou": 0.56,
+     "recall_iou50": 0.62
+    }
+   }
+  },
+  "raw": {
+   "offline": {
+    "Ex1 arm abduction": {
+     "min_depth": 10,
+     "n_sets": 6,
+     "n_reps": 114,
+     "count_mae": 2.67,
+     "mean_signed_err": 2.67,
+     "exact": 0.0,
+     "within1": 0.33,
+     "count_mae_full_video": 3.0,
+     "mean_iou": 0.56,
+     "recall_iou50": 0.84
+    },
+    "Ex2 arm VW": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 135,
+     "count_mae": 1.17,
+     "mean_signed_err": 1.17,
+     "exact": 0.33,
+     "within1": 0.67,
+     "count_mae_full_video": 1.83,
+     "mean_iou": 0.38,
+     "recall_iou50": 0.09
+    },
+    "Ex3 push-up": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 59,
+     "count_mae": 0.17,
+     "mean_signed_err": -0.17,
+     "exact": 0.83,
+     "within1": 1.0,
+     "count_mae_full_video": 0.0,
+     "mean_iou": 0.69,
+     "recall_iou50": 0.93
+    },
+    "Ex4 leg abduction": {
+     "min_depth": 10,
+     "n_sets": 7,
+     "n_reps": 132,
+     "count_mae": 5.71,
+     "mean_signed_err": 5.71,
+     "exact": 0.29,
+     "within1": 0.29,
+     "count_mae_full_video": 6.29,
+     "mean_iou": 0.4,
+     "recall_iou50": 0.11
+    },
+    "Ex5 lunge": {
+     "min_depth": 30,
+     "n_sets": 7,
+     "n_reps": 133,
+     "count_mae": 1.71,
+     "mean_signed_err": 1.43,
+     "exact": 0.29,
+     "within1": 0.57,
+     "count_mae_full_video": 1.86,
+     "mean_iou": 0.6,
+     "recall_iou50": 0.79
+    },
+    "Ex6 squat": {
+     "min_depth": 30,
+     "n_sets": 6,
+     "n_reps": 122,
+     "count_mae": 0.0,
+     "mean_signed_err": 0.0,
+     "exact": 1.0,
+     "within1": 1.0,
+     "count_mae_full_video": 0.67,
+     "mean_iou": 0.56,
+     "recall_iou50": 0.79
+    },
+    "mean_over_exercises": {
+     "count_mae": 1.91,
+     "exact": 0.46,
+     "within1": 0.64,
+     "count_mae_full_video": 2.27,
+     "mean_iou": 0.53,
+     "recall_iou50": 0.59
+    }
+   },
+   "stream_dev": {
+    "Ex1 arm abduction": {
+     "min_depth": 10,
+     "n_sets": 6,
+     "n_reps": 114,
+     "count_mae": 2.67,
+     "mean_signed_err": 2.67,
+     "exact": 0.0,
+     "within1": 0.33,
+     "count_mae_full_video": 3.0,
+     "mean_iou": 0.56,
+     "recall_iou50": 0.84
+    },
+    "Ex2 arm VW": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 135,
+     "count_mae": 1.17,
+     "mean_signed_err": 1.17,
+     "exact": 0.33,
+     "within1": 0.67,
+     "count_mae_full_video": 1.83,
+     "mean_iou": 0.38,
+     "recall_iou50": 0.09
+    },
+    "Ex3 push-up": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 59,
+     "count_mae": 0.17,
+     "mean_signed_err": -0.17,
+     "exact": 0.83,
+     "within1": 1.0,
+     "count_mae_full_video": 0.0,
+     "mean_iou": 0.69,
+     "recall_iou50": 0.93
+    },
+    "Ex4 leg abduction": {
+     "min_depth": 10,
+     "n_sets": 7,
+     "n_reps": 132,
+     "count_mae": 5.71,
+     "mean_signed_err": 5.71,
+     "exact": 0.29,
+     "within1": 0.29,
+     "count_mae_full_video": 6.29,
+     "mean_iou": 0.4,
+     "recall_iou50": 0.11
+    },
+    "Ex5 lunge": {
+     "min_depth": 30,
+     "n_sets": 7,
+     "n_reps": 133,
+     "count_mae": 1.71,
+     "mean_signed_err": 1.43,
+     "exact": 0.29,
+     "within1": 0.57,
+     "count_mae_full_video": 1.86,
+     "mean_iou": 0.6,
+     "recall_iou50": 0.79
+    },
+    "Ex6 squat": {
+     "min_depth": 30,
+     "n_sets": 6,
+     "n_reps": 122,
+     "count_mae": 0.0,
+     "mean_signed_err": 0.0,
+     "exact": 1.0,
+     "within1": 1.0,
+     "count_mae_full_video": 0.67,
+     "mean_iou": 0.56,
+     "recall_iou50": 0.79
+    },
+    "mean_over_exercises": {
+     "count_mae": 1.91,
+     "exact": 0.46,
+     "within1": 0.64,
+     "count_mae_full_video": 2.27,
+     "mean_iou": 0.53,
+     "recall_iou50": 0.59
+    }
+   }
+  },
+  "offline_counter": {
+   "Ex1 arm abduction": {
+    "min_depth_dev": 10,
+    "n_sets": 6,
+    "n_reps": 114,
+    "count_mae": 2.5,
+    "mean_signed_err": 2.5,
+    "exact": 0.0,
+    "within1": 0.33,
+    "count_mae_full_video": 2.83,
+    "mean_iou": 0.86,
+    "recall_iou50": 0.95
+   },
+   "Ex2 arm VW": {
+    "min_depth_dev": 50,
+    "n_sets": 6,
+    "n_reps": 135,
+    "count_mae": 1.17,
+    "mean_signed_err": 1.17,
+    "exact": 0.33,
+    "within1": 0.67,
+    "count_mae_full_video": 1.83,
+    "mean_iou": 0.34,
+    "recall_iou50": 0.09
+   },
+   "Ex3 push-up": {
+    "min_depth_dev": 50,
+    "n_sets": 6,
+    "n_reps": 59,
+    "count_mae": 0.17,
+    "mean_signed_err": -0.17,
+    "exact": 0.83,
+    "within1": 1.0,
+    "count_mae_full_video": 0.17,
+    "mean_iou": 0.81,
+    "recall_iou50": 0.88
+   },
+   "Ex4 leg abduction": {
+    "min_depth_dev": 10,
+    "n_sets": 7,
+    "n_reps": 132,
+    "count_mae": 4.43,
+    "mean_signed_err": 4.43,
+    "exact": 0.29,
+    "within1": 0.29,
+    "count_mae_full_video": 5.0,
+    "mean_iou": 0.57,
+    "recall_iou50": 0.68
+   },
+   "Ex5 lunge": {
+    "min_depth_dev": 30,
+    "n_sets": 7,
+    "n_reps": 133,
+    "count_mae": 1.43,
+    "mean_signed_err": 1.14,
+    "exact": 0.29,
+    "within1": 0.57,
+    "count_mae_full_video": 1.57,
+    "mean_iou": 0.73,
+    "recall_iou50": 0.83
+   },
+   "Ex6 squat": {
+    "min_depth_dev": 30,
+    "n_sets": 6,
+    "n_reps": 122,
+    "count_mae": 0.0,
+    "mean_signed_err": 0.0,
+    "exact": 1.0,
+    "within1": 1.0,
+    "count_mae_full_video": 0.67,
+    "mean_iou": 0.76,
+    "recall_iou50": 0.85
+   },
+   "mean_over_exercises": {
+    "count_mae": 1.62,
+    "exact": 0.46,
+    "within1": 0.64,
+    "mean_iou": 0.68,
+    "recall_iou50": 0.71
+   }
+  }
+ },
+ "mp_c17": {
+  "smoothed": {
+   "offline": {
+    "Ex1 arm abduction": {
+     "min_depth": 20,
+     "n_sets": 6,
+     "n_reps": 114,
+     "count_mae": 2.0,
+     "mean_signed_err": 2.0,
+     "exact": 0.0,
+     "within1": 0.67,
+     "count_mae_full_video": 2.0,
+     "mean_iou": 0.59,
+     "recall_iou50": 0.85
+    },
+    "Ex2 arm VW": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 135,
+     "count_mae": 1.17,
+     "mean_signed_err": 1.17,
+     "exact": 0.33,
+     "within1": 0.67,
+     "count_mae_full_video": 2.17,
+     "mean_iou": 0.34,
+     "recall_iou50": 0.06
+    },
+    "Ex3 push-up": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 59,
+     "count_mae": 2.0,
+     "mean_signed_err": -1.0,
+     "exact": 0.33,
+     "within1": 0.5,
+     "count_mae_full_video": 2.0,
+     "mean_iou": 0.56,
+     "recall_iou50": 0.66
+    },
+    "Ex4 leg abduction": {
+     "min_depth": 20,
+     "n_sets": 7,
+     "n_reps": 132,
+     "count_mae": 4.43,
+     "mean_signed_err": -4.43,
+     "exact": 0.29,
+     "within1": 0.57,
+     "count_mae_full_video": 4.29,
+     "mean_iou": 0.32,
+     "recall_iou50": 0.2
+    },
+    "Ex5 lunge": {
+     "min_depth": 15,
+     "n_sets": 7,
+     "n_reps": 133,
+     "count_mae": 4.43,
+     "mean_signed_err": -2.71,
+     "exact": 0.14,
+     "within1": 0.29,
+     "count_mae_full_video": 4.43,
+     "mean_iou": 0.42,
+     "recall_iou50": 0.57
+    },
+    "Ex6 squat": {
+     "min_depth": 15,
+     "n_sets": 6,
+     "n_reps": 122,
+     "count_mae": 1.5,
+     "mean_signed_err": -1.5,
+     "exact": 0.67,
+     "within1": 0.67,
+     "count_mae_full_video": 2.17,
+     "mean_iou": 0.5,
+     "recall_iou50": 0.69
+    },
+    "mean_over_exercises": {
+     "count_mae": 2.59,
+     "exact": 0.29,
+     "within1": 0.56,
+     "count_mae_full_video": 2.84,
+     "mean_iou": 0.46,
+     "recall_iou50": 0.51
+    }
+   },
+   "stream_dev": {
+    "Ex1 arm abduction": {
+     "min_depth": 10,
+     "n_sets": 6,
+     "n_reps": 114,
+     "count_mae": 4.67,
+     "mean_signed_err": 4.67,
+     "exact": 0.0,
+     "within1": 0.17,
+     "count_mae_full_video": 5.17,
+     "mean_iou": 0.56,
+     "recall_iou50": 0.81
+    },
+    "Ex2 arm VW": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 135,
+     "count_mae": 1.17,
+     "mean_signed_err": 1.17,
+     "exact": 0.33,
+     "within1": 0.67,
+     "count_mae_full_video": 2.17,
+     "mean_iou": 0.34,
+     "recall_iou50": 0.06
+    },
+    "Ex3 push-up": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 59,
+     "count_mae": 2.0,
+     "mean_signed_err": -1.0,
+     "exact": 0.33,
+     "within1": 0.5,
+     "count_mae_full_video": 2.0,
+     "mean_iou": 0.56,
+     "recall_iou50": 0.66
+    },
+    "Ex4 leg abduction": {
+     "min_depth": 15,
+     "n_sets": 7,
+     "n_reps": 132,
+     "count_mae": 3.0,
+     "mean_signed_err": -2.14,
+     "exact": 0.43,
+     "within1": 0.43,
+     "count_mae_full_video": 2.57,
+     "mean_iou": 0.35,
+     "recall_iou50": 0.2
+    },
+    "Ex5 lunge": {
+     "min_depth": 15,
+     "n_sets": 7,
+     "n_reps": 133,
+     "count_mae": 4.43,
+     "mean_signed_err": -2.71,
+     "exact": 0.14,
+     "within1": 0.29,
+     "count_mae_full_video": 4.43,
+     "mean_iou": 0.42,
+     "recall_iou50": 0.57
+    },
+    "Ex6 squat": {
+     "min_depth": 15,
+     "n_sets": 6,
+     "n_reps": 122,
+     "count_mae": 1.5,
+     "mean_signed_err": -1.5,
+     "exact": 0.67,
+     "within1": 0.67,
+     "count_mae_full_video": 2.17,
+     "mean_iou": 0.5,
+     "recall_iou50": 0.69
+    },
+    "mean_over_exercises": {
+     "count_mae": 2.79,
+     "exact": 0.32,
+     "within1": 0.46,
+     "count_mae_full_video": 3.08,
+     "mean_iou": 0.46,
+     "recall_iou50": 0.5
+    }
+   }
+  },
+  "raw": {
+   "offline": {
+    "Ex1 arm abduction": {
+     "min_depth": 20,
+     "n_sets": 6,
+     "n_reps": 114,
+     "count_mae": 8.67,
+     "mean_signed_err": 8.67,
+     "exact": 0.0,
+     "within1": 0.17,
+     "count_mae_full_video": 8.67,
+     "mean_iou": 0.55,
+     "recall_iou50": 0.75
+    },
+    "Ex2 arm VW": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 135,
+     "count_mae": 2.17,
+     "mean_signed_err": 2.17,
+     "exact": 0.33,
+     "within1": 0.5,
+     "count_mae_full_video": 3.17,
+     "mean_iou": 0.38,
+     "recall_iou50": 0.12
+    },
+    "Ex3 push-up": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 59,
+     "count_mae": 3.67,
+     "mean_signed_err": 2.0,
+     "exact": 0.33,
+     "within1": 0.33,
+     "count_mae_full_video": 3.67,
+     "mean_iou": 0.53,
+     "recall_iou50": 0.66
+    },
+    "Ex4 leg abduction": {
+     "min_depth": 20,
+     "n_sets": 7,
+     "n_reps": 132,
+     "count_mae": 2.71,
+     "mean_signed_err": -1.86,
+     "exact": 0.29,
+     "within1": 0.57,
+     "count_mae_full_video": 2.43,
+     "mean_iou": 0.32,
+     "recall_iou50": 0.1
+    },
+    "Ex5 lunge": {
+     "min_depth": 15,
+     "n_sets": 7,
+     "n_reps": 133,
+     "count_mae": 10.57,
+     "mean_signed_err": 6.29,
+     "exact": 0.14,
+     "within1": 0.29,
+     "count_mae_full_video": 10.57,
+     "mean_iou": 0.38,
+     "recall_iou50": 0.47
+    },
+    "Ex6 squat": {
+     "min_depth": 15,
+     "n_sets": 6,
+     "n_reps": 122,
+     "count_mae": 1.33,
+     "mean_signed_err": -0.67,
+     "exact": 0.5,
+     "within1": 0.83,
+     "count_mae_full_video": 2.17,
+     "mean_iou": 0.47,
+     "recall_iou50": 0.51
+    },
+    "mean_over_exercises": {
+     "count_mae": 4.85,
+     "exact": 0.26,
+     "within1": 0.45,
+     "count_mae_full_video": 5.11,
+     "mean_iou": 0.44,
+     "recall_iou50": 0.44
+    }
+   },
+   "stream_dev": {
+    "Ex1 arm abduction": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 114,
+     "count_mae": 3.67,
+     "mean_signed_err": 3.67,
+     "exact": 0.0,
+     "within1": 0.5,
+     "count_mae_full_video": 3.67,
+     "mean_iou": 0.6,
+     "recall_iou50": 0.79
+    },
+    "Ex2 arm VW": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 135,
+     "count_mae": 2.17,
+     "mean_signed_err": 2.17,
+     "exact": 0.33,
+     "within1": 0.5,
+     "count_mae_full_video": 3.17,
+     "mean_iou": 0.38,
+     "recall_iou50": 0.12
+    },
+    "Ex3 push-up": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 59,
+     "count_mae": 3.67,
+     "mean_signed_err": 2.0,
+     "exact": 0.33,
+     "within1": 0.33,
+     "count_mae_full_video": 3.67,
+     "mean_iou": 0.53,
+     "recall_iou50": 0.66
+    },
+    "Ex4 leg abduction": {
+     "min_depth": 20,
+     "n_sets": 7,
+     "n_reps": 132,
+     "count_mae": 2.71,
+     "mean_signed_err": -1.86,
+     "exact": 0.29,
+     "within1": 0.57,
+     "count_mae_full_video": 2.43,
+     "mean_iou": 0.32,
+     "recall_iou50": 0.1
+    },
+    "Ex5 lunge": {
+     "min_depth": 20,
+     "n_sets": 7,
+     "n_reps": 133,
+     "count_mae": 8.14,
+     "mean_signed_err": 2.14,
+     "exact": 0.29,
+     "within1": 0.43,
+     "count_mae_full_video": 8.29,
+     "mean_iou": 0.39,
+     "recall_iou50": 0.52
+    },
+    "Ex6 squat": {
+     "min_depth": 20,
+     "n_sets": 6,
+     "n_reps": 122,
+     "count_mae": 2.83,
+     "mean_signed_err": -2.83,
+     "exact": 0.67,
+     "within1": 0.67,
+     "count_mae_full_video": 3.5,
+     "mean_iou": 0.43,
+     "recall_iou50": 0.49
+    },
+    "mean_over_exercises": {
+     "count_mae": 3.86,
+     "exact": 0.32,
+     "within1": 0.5,
+     "count_mae_full_video": 4.12,
+     "mean_iou": 0.44,
+     "recall_iou50": 0.45
+    }
+   }
+  },
+  "offline_counter": {
+   "Ex1 arm abduction": {
+    "min_depth_dev": 20,
+    "n_sets": 6,
+    "n_reps": 114,
+    "count_mae": 1.67,
+    "mean_signed_err": 1.67,
+    "exact": 0.0,
+    "within1": 0.5,
+    "count_mae_full_video": 1.67,
+    "mean_iou": 0.79,
+    "recall_iou50": 0.89
+   },
+   "Ex2 arm VW": {
+    "min_depth_dev": 50,
+    "n_sets": 6,
+    "n_reps": 135,
+    "count_mae": 1.33,
+    "mean_signed_err": 1.33,
+    "exact": 0.33,
+    "within1": 0.67,
+    "count_mae_full_video": 2.33,
+    "mean_iou": 0.35,
+    "recall_iou50": 0.12
+   },
+   "Ex3 push-up": {
+    "min_depth_dev": 50,
+    "n_sets": 6,
+    "n_reps": 59,
+    "count_mae": 2.17,
+    "mean_signed_err": -0.5,
+    "exact": 0.33,
+    "within1": 0.33,
+    "count_mae_full_video": 2.17,
+    "mean_iou": 0.6,
+    "recall_iou50": 0.64
+   },
+   "Ex4 leg abduction": {
+    "min_depth_dev": 20,
+    "n_sets": 7,
+    "n_reps": 132,
+    "count_mae": 3.57,
+    "mean_signed_err": -3.29,
+    "exact": 0.29,
+    "within1": 0.57,
+    "count_mae_full_video": 3.29,
+    "mean_iou": 0.39,
+    "recall_iou50": 0.38
+   },
+   "Ex5 lunge": {
+    "min_depth_dev": 15,
+    "n_sets": 7,
+    "n_reps": 133,
+    "count_mae": 5.14,
+    "mean_signed_err": -1.43,
+    "exact": 0.14,
+    "within1": 0.29,
+    "count_mae_full_video": 5.14,
+    "mean_iou": 0.54,
+    "recall_iou50": 0.65
+   },
+   "Ex6 squat": {
+    "min_depth_dev": 15,
+    "n_sets": 6,
+    "n_reps": 122,
+    "count_mae": 1.67,
+    "mean_signed_err": -1.33,
+    "exact": 0.5,
+    "within1": 0.67,
+    "count_mae_full_video": 2.5,
+    "mean_iou": 0.64,
+    "recall_iou50": 0.77
+   },
+   "mean_over_exercises": {
+    "count_mae": 2.59,
+    "exact": 0.26,
+    "within1": 0.51,
+    "mean_iou": 0.55,
+    "recall_iou50": 0.57
+   }
+  }
+ },
+ "mp_c18": {
+  "smoothed": {
+   "offline": {
+    "Ex1 arm abduction": {
+     "min_depth": 25,
+     "n_sets": 6,
+     "n_reps": 114,
+     "count_mae": 5.67,
+     "mean_signed_err": -4.0,
+     "exact": 0.17,
+     "within1": 0.17,
+     "count_mae_full_video": 4.83,
+     "mean_iou": 0.39,
+     "recall_iou50": 0.53
+    },
+    "Ex2 arm VW": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 135,
+     "count_mae": 2.83,
+     "mean_signed_err": 2.83,
+     "exact": 0.17,
+     "within1": 0.17,
+     "count_mae_full_video": 4.67,
+     "mean_iou": 0.34,
+     "recall_iou50": 0.02
+    },
+    "Ex3 push-up": {
+     "min_depth": 40,
+     "n_sets": 6,
+     "n_reps": 59,
+     "count_mae": 2.0,
+     "mean_signed_err": -2.0,
+     "exact": 0.5,
+     "within1": 0.5,
+     "count_mae_full_video": 1.33,
+     "mean_iou": 0.54,
+     "recall_iou50": 0.66
+    },
+    "Ex4 leg abduction": {
+     "min_depth": 10,
+     "n_sets": 7,
+     "n_reps": 132,
+     "count_mae": 5.14,
+     "mean_signed_err": 0.29,
+     "exact": 0.0,
+     "within1": 0.29,
+     "count_mae_full_video": 4.71,
+     "mean_iou": 0.32,
+     "recall_iou50": 0.18
+    },
+    "Ex5 lunge": {
+     "min_depth": 30,
+     "n_sets": 7,
+     "n_reps": 133,
+     "count_mae": 0.86,
+     "mean_signed_err": -0.57,
+     "exact": 0.29,
+     "within1": 0.86,
+     "count_mae_full_video": 0.86,
+     "mean_iou": 0.61,
+     "recall_iou50": 0.82
+    },
+    "Ex6 squat": {
+     "min_depth": 20,
+     "n_sets": 6,
+     "n_reps": 122,
+     "count_mae": 0.0,
+     "mean_signed_err": 0.0,
+     "exact": 1.0,
+     "within1": 1.0,
+     "count_mae_full_video": 0.67,
+     "mean_iou": 0.6,
+     "recall_iou50": 0.84
+    },
+    "mean_over_exercises": {
+     "count_mae": 2.75,
+     "exact": 0.35,
+     "within1": 0.5,
+     "count_mae_full_video": 2.85,
+     "mean_iou": 0.47,
+     "recall_iou50": 0.51
+    }
+   },
+   "stream_dev": {
+    "Ex1 arm abduction": {
+     "min_depth": 15,
+     "n_sets": 6,
+     "n_reps": 114,
+     "count_mae": 5.33,
+     "mean_signed_err": -1.0,
+     "exact": 0.17,
+     "within1": 0.17,
+     "count_mae_full_video": 4.5,
+     "mean_iou": 0.41,
+     "recall_iou50": 0.52
+    },
+    "Ex2 arm VW": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 135,
+     "count_mae": 2.83,
+     "mean_signed_err": 2.83,
+     "exact": 0.17,
+     "within1": 0.17,
+     "count_mae_full_video": 4.67,
+     "mean_iou": 0.34,
+     "recall_iou50": 0.02
+    },
+    "Ex3 push-up": {
+     "min_depth": 30,
+     "n_sets": 6,
+     "n_reps": 59,
+     "count_mae": 1.5,
+     "mean_signed_err": -1.17,
+     "exact": 0.5,
+     "within1": 0.67,
+     "count_mae_full_video": 1.0,
+     "mean_iou": 0.56,
+     "recall_iou50": 0.73
+    },
+    "Ex4 leg abduction": {
+     "min_depth": 10,
+     "n_sets": 7,
+     "n_reps": 132,
+     "count_mae": 5.14,
+     "mean_signed_err": 0.29,
+     "exact": 0.0,
+     "within1": 0.29,
+     "count_mae_full_video": 4.71,
+     "mean_iou": 0.32,
+     "recall_iou50": 0.18
+    },
+    "Ex5 lunge": {
+     "min_depth": 25,
+     "n_sets": 7,
+     "n_reps": 133,
+     "count_mae": 0.86,
+     "mean_signed_err": 0.29,
+     "exact": 0.29,
+     "within1": 0.86,
+     "count_mae_full_video": 0.71,
+     "mean_iou": 0.61,
+     "recall_iou50": 0.8
+    },
+    "Ex6 squat": {
+     "min_depth": 20,
+     "n_sets": 6,
+     "n_reps": 122,
+     "count_mae": 0.0,
+     "mean_signed_err": 0.0,
+     "exact": 1.0,
+     "within1": 1.0,
+     "count_mae_full_video": 0.67,
+     "mean_iou": 0.6,
+     "recall_iou50": 0.84
+    },
+    "mean_over_exercises": {
+     "count_mae": 2.61,
+     "exact": 0.35,
+     "within1": 0.53,
+     "count_mae_full_video": 2.71,
+     "mean_iou": 0.47,
+     "recall_iou50": 0.52
+    }
+   }
+  },
+  "raw": {
+   "offline": {
+    "Ex1 arm abduction": {
+     "min_depth": 25,
+     "n_sets": 6,
+     "n_reps": 114,
+     "count_mae": 7.67,
+     "mean_signed_err": 2.33,
+     "exact": 0.17,
+     "within1": 0.33,
+     "count_mae_full_video": 7.67,
+     "mean_iou": 0.38,
+     "recall_iou50": 0.49
+    },
+    "Ex2 arm VW": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 135,
+     "count_mae": 21.33,
+     "mean_signed_err": 21.33,
+     "exact": 0.0,
+     "within1": 0.0,
+     "count_mae_full_video": 25.33,
+     "mean_iou": 0.36,
+     "recall_iou50": 0.1
+    },
+    "Ex3 push-up": {
+     "min_depth": 40,
+     "n_sets": 6,
+     "n_reps": 59,
+     "count_mae": 2.0,
+     "mean_signed_err": -1.33,
+     "exact": 0.33,
+     "within1": 0.67,
+     "count_mae_full_video": 1.83,
+     "mean_iou": 0.52,
+     "recall_iou50": 0.66
+    },
+    "Ex4 leg abduction": {
+     "min_depth": 10,
+     "n_sets": 7,
+     "n_reps": 132,
+     "count_mae": 10.29,
+     "mean_signed_err": 10.29,
+     "exact": 0.0,
+     "within1": 0.0,
+     "count_mae_full_video": 11.14,
+     "mean_iou": 0.3,
+     "recall_iou50": 0.06
+    },
+    "Ex5 lunge": {
+     "min_depth": 30,
+     "n_sets": 7,
+     "n_reps": 133,
+     "count_mae": 10.29,
+     "mean_signed_err": 10.29,
+     "exact": 0.14,
+     "within1": 0.29,
+     "count_mae_full_video": 11.14,
+     "mean_iou": 0.55,
+     "recall_iou50": 0.68
+    },
+    "Ex6 squat": {
+     "min_depth": 20,
+     "n_sets": 6,
+     "n_reps": 122,
+     "count_mae": 0.5,
+     "mean_signed_err": 0.5,
+     "exact": 0.67,
+     "within1": 0.83,
+     "count_mae_full_video": 1.33,
+     "mean_iou": 0.55,
+     "recall_iou50": 0.78
+    },
+    "mean_over_exercises": {
+     "count_mae": 8.68,
+     "exact": 0.22,
+     "within1": 0.35,
+     "count_mae_full_video": 9.74,
+     "mean_iou": 0.44,
+     "recall_iou50": 0.46
+    }
+   },
+   "stream_dev": {
+    "Ex1 arm abduction": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 114,
+     "count_mae": 5.83,
+     "mean_signed_err": -1.83,
+     "exact": 0.17,
+     "within1": 0.17,
+     "count_mae_full_video": 5.83,
+     "mean_iou": 0.39,
+     "recall_iou50": 0.5
+    },
+    "Ex2 arm VW": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 135,
+     "count_mae": 21.33,
+     "mean_signed_err": 21.33,
+     "exact": 0.0,
+     "within1": 0.0,
+     "count_mae_full_video": 25.33,
+     "mean_iou": 0.36,
+     "recall_iou50": 0.1
+    },
+    "Ex3 push-up": {
+     "min_depth": 50,
+     "n_sets": 6,
+     "n_reps": 59,
+     "count_mae": 2.83,
+     "mean_signed_err": -2.83,
+     "exact": 0.33,
+     "within1": 0.33,
+     "count_mae_full_video": 2.17,
+     "mean_iou": 0.45,
+     "recall_iou50": 0.58
+    },
+    "Ex4 leg abduction": {
+     "min_depth": 20,
+     "n_sets": 7,
+     "n_reps": 132,
+     "count_mae": 6.29,
+     "mean_signed_err": -5.43,
+     "exact": 0.14,
+     "within1": 0.29,
+     "count_mae_full_video": 6.0,
+     "mean_iou": 0.23,
+     "recall_iou50": 0.08
+    },
+    "Ex5 lunge": {
+     "min_depth": 50,
+     "n_sets": 7,
+     "n_reps": 133,
+     "count_mae": 4.57,
+     "mean_signed_err": -3.14,
+     "exact": 0.14,
+     "within1": 0.29,
+     "count_mae_full_video": 4.57,
+     "mean_iou": 0.45,
+     "recall_iou50": 0.59
+    },
+    "Ex6 squat": {
+     "min_depth": 25,
+     "n_sets": 6,
+     "n_reps": 122,
+     "count_mae": 0.17,
+     "mean_signed_err": 0.17,
+     "exact": 0.83,
+     "within1": 1.0,
+     "count_mae_full_video": 0.83,
+     "mean_iou": 0.56,
+     "recall_iou50": 0.78
+    },
+    "mean_over_exercises": {
+     "count_mae": 6.84,
+     "exact": 0.27,
+     "within1": 0.35,
+     "count_mae_full_video": 7.45,
+     "mean_iou": 0.41,
+     "recall_iou50": 0.44
+    }
+   }
+  },
+  "offline_counter": {
+   "Ex1 arm abduction": {
+    "min_depth_dev": 25,
+    "n_sets": 6,
+    "n_reps": 114,
+    "count_mae": 5.17,
+    "mean_signed_err": -3.5,
+    "exact": 0.17,
+    "within1": 0.17,
+    "count_mae_full_video": 4.33,
+    "mean_iou": 0.55,
+    "recall_iou50": 0.56
+   },
+   "Ex2 arm VW": {
+    "min_depth_dev": 50,
+    "n_sets": 6,
+    "n_reps": 135,
+    "count_mae": 4.33,
+    "mean_signed_err": 4.33,
+    "exact": 0.0,
+    "within1": 0.17,
+    "count_mae_full_video": 6.0,
+    "mean_iou": 0.36,
+    "recall_iou50": 0.08
+   },
+   "Ex3 push-up": {
+    "min_depth_dev": 40,
+    "n_sets": 6,
+    "n_reps": 59,
+    "count_mae": 1.83,
+    "mean_signed_err": -1.83,
+    "exact": 0.5,
+    "within1": 0.67,
+    "count_mae_full_video": 1.5,
+    "mean_iou": 0.6,
+    "recall_iou50": 0.68
+   },
+   "Ex4 leg abduction": {
+    "min_depth_dev": 10,
+    "n_sets": 7,
+    "n_reps": 132,
+    "count_mae": 5.0,
+    "mean_signed_err": 3.29,
+    "exact": 0.0,
+    "within1": 0.29,
+    "count_mae_full_video": 5.14,
+    "mean_iou": 0.41,
+    "recall_iou50": 0.31
+   },
+   "Ex5 lunge": {
+    "min_depth_dev": 30,
+    "n_sets": 7,
+    "n_reps": 133,
+    "count_mae": 1.29,
+    "mean_signed_err": 0.71,
+    "exact": 0.29,
+    "within1": 0.57,
+    "count_mae_full_video": 1.29,
+    "mean_iou": 0.73,
+    "recall_iou50": 0.83
+   },
+   "Ex6 squat": {
+    "min_depth_dev": 20,
+    "n_sets": 6,
+    "n_reps": 122,
+    "count_mae": 0.33,
+    "mean_signed_err": 0.33,
+    "exact": 0.83,
+    "within1": 0.83,
+    "count_mae_full_video": 1.0,
+    "mean_iou": 0.76,
+    "recall_iou50": 0.88
+   },
+   "mean_over_exercises": {
+    "count_mae": 2.99,
+    "exact": 0.3,
+    "within1": 0.45,
+    "mean_iou": 0.57,
+    "recall_iou50": 0.56
+   }
+  }
+ }
+}

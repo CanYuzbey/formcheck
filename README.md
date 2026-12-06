@@ -15,7 +15,8 @@ Built for *AI for Medicine: A Global Student Hackathon on the Future of Care* (D
 
 Data: REHAB24-6 (10 healthy adults, 6 exercises, 2 cameras + motion capture, 1,057 usable reps labelled
 correct/incorrect). Rules were designed on persons 1–3 and frozen; all numbers below are on held-out persons 4–10
-(E1 uses all persons because it fits nothing). Full tables: [results/SUMMARY.md](results/SUMMARY.md).
+(E1 uses all persons because it fits nothing). Full tables: [results/SUMMARY.md](results/SUMMARY.md). Analyses added
+after the first full run are listed in [Amendment 2](docs/prereg.md) and marked here.
 
 **E3: does the rule tell correct from incorrect reps?** Within-person AUROC (primary, pre-registered), 95% person-bootstrap CI.
 
@@ -31,12 +32,35 @@ correct/incorrect). Rules were designed on persons 1–3 and frozen; all numbers
 | Logistic regression trained on the same 3 dev persons | 0.844 | 0.759 / 0.815 | 0.778 | 0.658 |
 | Logistic regression, leave-one-subject-out (more training people) | 0.928 | 0.865 / 0.893 | 0.820 | 0.777 |
 
+**Pre-registered rule-level test** (does a violation at the deployed threshold occur more often in incorrect reps?
+two-sided Fisher exact test on the pooled 2×2 table, p < 0.05). Run late, after the first full results. Holm
+(across 6 exercises) and a Cochran–Mantel–Haenszel test stratified by person (sensitivity analysis: Fisher ignores
+that reps are clustered in persons) are shown alongside. MediaPipe 2D; violation rate in incorrect vs correct reps,
+Fisher p; CMH is mentioned where it disagrees or points the other way. All inputs: [results/e3_fisher.md](results/e3_fisher.md).
+
+| Exercise | MediaPipe cam 17 | MediaPipe cam 18 |
+|---|---|---|
+| Push-up | 0.71 vs 0.48, p = 0.107: **not supported** (CMH p = 3.3e-05) | 0.29 vs 0.00, p = 0.003: supported, also after Holm |
+| Squat | 0.50 vs 0.05, p = 1.3e-08: supported, also after Holm | 0.45 vs 0.13, p = 0.00013: supported, also after Holm |
+| Leg abduction | 0.57 vs 0.10, p = 6.8e-09: supported, also after Holm | 0.47 vs 0.14, p = 7.8e-05: supported, also after Holm |
+| Arm abduction | 0.53 vs 0.36, p = 0.063: not supported (CMH p = 0.008) | 0.71 vs 0.50, p = 0.035: supported, not after Holm (0.104) |
+| Arm VW | 0.30 vs 0.41, p = 0.202: not supported | 0.45 vs 0.43, p = 0.862: not supported |
+| Lunge | 0.45 vs 0.60, p = 0.084: not supported; CMH OR 0.34, p = 0.017, **wrong direction** | 0.32 vs 0.43, p = 0.283: not supported (CMH OR 0.34) |
+
 What this shows:
-- Four of six rules separate correct from incorrect reps on held-out people from MediaPipe video (CI above 0.5 on at
-  least one camera): push-up, squat, leg abduction, arm abduction. **Arm VW and lunge do not**; the lunge rule is
-  below chance. The demo gives no feedback for those two.
-- Going from a phone-like camera to MediaPipe costs almost nothing beyond the 3D→2D projection itself
-  (mocap 2D 0.694/0.695 vs MediaPipe 2D 0.686/0.689); the larger drop is 3D → 2D (0.773 → ~0.69).
+- **Validated (CI lower bound > 0.5):** push-up, squat and leg abduction on both cameras; arm abduction on camera 18
+  only (camera 17: [0.46, 0.71]). Arm VW and lunge are not; the lunge rule points the wrong way (incorrect reps
+  violate it *less* often). The demo gives no feedback for those two. With 7 test persons the bootstrap CIs may be too
+  narrow, so "validated" here means "separated reps on these 7 people", not more.
+- The pre-registered Fisher verdict agrees for squat and leg abduction, but not everywhere: push-up on camera 17 has
+  within-person AUROC 1.00 yet pooled Fisher is not significant at the fixed literature threshold: within each person
+  incorrect reps score higher, but the fixed threshold also flags 48% of correct reps (stratified by person, CMH p = 3.3e-05). Pooled and stratified tests can disagree in either
+  direction. Supported by the pre-registered rule: 2/6 rules (camera 17), 4/6 (camera 18); 2/6 and 3/6 after Holm.
+- **Where the accuracy goes (exploratory paired comparison, same reps, person bootstrap).** MediaPipe vs mocap
+  projected into the same camera: mean difference −0.009 [−0.073, +0.051] (camera 17) and −0.006 [−0.043, +0.023]
+  (camera 18), so no measurable drop on average; per exercise it goes both ways (camera 18: arm abduction +0.136
+  [+0.044, +0.257], leg abduction −0.076 [−0.159, −0.004]). Losing depth costs more: mocap 2D − mocap 3D −0.079
+  [−0.108, −0.057] on camera 18; on camera 17 −0.079 [−0.149, +0.007], the CI just reaches 0.
 - A logistic regression on the same three development people is better than the rules on camera 17 (0.778 vs 0.686)
   and worse on camera 18 (0.658 vs 0.689). With more labelled people (LOSO) ML is clearly better. We keep rules for
   explainability and per-patient editing, not because they score higher.
@@ -54,22 +78,40 @@ What this shows:
 | Shoulder | 7.0 / 7.0 | 17.2 / 27.1 |
 | Elbow | 6.5 / 8.2 | 21.0 / 36.0 |
 
-Overall median 4.8°, MAE 8.4°, 90th percentile 15.7°. Error grows when the camera sees the body from the side
-(camera 17: MAE 6.5° front, 7.6° half-profile, 10.4° profile) and with landmarks MediaPipe marks as poorly visible
-(14.6% of angle-frames have a landmark with visibility < 0.5). Room lights on/off made no difference on camera 17
-(MAE 7.0° both). A pose was detected in every frame. Mocap joint centres and MediaPipe landmarks are not defined
-identically (e.g. hip joint centre vs surface landmark), so part of this error is definitional.
+Overall median 4.8°, MAE 8.4°, 90th percentile 15.7°. On camera 17, MAE is 6.5° in front-view sessions, 7.6° in
+half-profile and 10.4° in profile; profile sessions are all push-ups, so view and exercise are confounded there
+(within arm and leg abduction, half-profile is also worse than front). Error is larger for landmarks MediaPipe marks
+as poorly visible (14.6% of angle-frames have a landmark with visibility < 0.5). Room lights on/off made no difference
+on camera 17 (MAE 7.0° both). A pose was detected in every frame. Mocap joint centres and MediaPipe landmarks are not
+defined identically (e.g. hip joint centre vs surface landmark), so part of this error is definitional.
 
-**E2: repetition counting** (one set = one video, held-out persons). MediaPipe 2D: mean absolute count error 2.6
-(cam 17) and 3.0 (cam 18) reps per set of ~20; exact count in 26% / 30% of sets. Squat on camera 18: error 0.33, exact
-in 5 of 6 sets. Leg abduction and arm exercises count worst. On mocap 3D the same counter has error 1.6. The
-minimum-prominence parameter was chosen on dev persons; for arm abduction every candidate value was exact on dev, the
-tie went to the smallest, and it over-counts on test persons (reported, not re-tuned).
+**E2: repetition counting** (one set = one video, held-out persons). The primary counting window (1 s before the first
+to 1 s after the last annotated rep) is derived from the annotations and therefore optimistic; full-video numbers in
+brackets. MediaPipe 2D: mean absolute count error 2.59 [2.85] (camera 17) and 2.99 [3.21] (camera 18) reps per set of
+~20; exact count in 26% / 30% of sets. Squat on camera 18: 0.33 [1.0], exact in 5 of 6 sets. Leg abduction and arm
+exercises count worst; arm abduction over-counts on camera 17 and under-counts on camera 18 (signed error +1.67 / −3.5).
+On mocap 3D the same counter has error 1.62 [2.01].
 
-**Demo check:** the browser implementation gives the same rule scores as the Python evaluation on the sample clip
-(browser vs Python: e.g. 0.32 vs 0.30, 0.48 vs 0.40; the browser uses a 480p copy of the clip). It counts 11 of 11 reps. At the fixed squat threshold it flags none of the 6
-incorrect reps, although 5 of the 6 incorrect reps score above every correct rep of the same person; this is the sensitivity
-problem above, shown as it is rather than tuned away.
+**Demo counter (exploratory, after seeing test numbers).** The browser uses a streaming counter, evaluated with the
+same protocol through a line-by-line Python port (`results/e2_stream.md`). The first version, on the raw per-frame
+signal, had count error 8.68 [9.74] on MediaPipe camera 18 vs 2.99 for the offline counter. After seeing this we added
+a causal 0.3 s moving average and a 1.0 s minimum period (both taken from the offline method, not tuned) and
+re-selected only the minimum prominence on dev persons: now 2.61 [2.71]. This change was made after looking at
+test-person numbers ([Amendment 2](docs/prereg.md)). Its rep windows match annotated reps less well (mean IoU 0.47 vs
+0.57 offline), and the demo's rule score is computed on these streaming windows.
+
+**Demo check.** (1) *Code:* the functions `frameSignals`, `countSignal`, `ruleScore`, `newState`, `step` are extracted
+from `demo/index.html` and run under Node on the cached MediaPipe landmarks of the sample person (camera 18); against
+the Python pipeline the per-frame signals differ by at most 8.8e-10, rule scores by 2.9e-10, and rep counts and rep
+frames are identical for all 6 exercises ([results/js_parity.json](results/js_parity.json)). (2) *Browser:* the page
+processes the sample clip frame by frame (deterministic seeking, not real-time playback) and counts 11 of 11 reps; a
+second run in the same page changed three rep scores by 0.01 (MediaPipe keeps tracking state between runs). The page
+runs MediaPipe on a downscaled copy of the clip, so its scores differ slightly from Python on the original video.
+(3) *What it shows:* at the fixed squat threshold 0.559 no rep of the clip is flagged (scores about 0.29–0.54),
+although the incorrect reps score higher than the correct ones (Python on the original video: 5 of the 6 incorrect
+reps above every correct rep). This is the sensitivity problem above, shown as it is rather than tuned away. The page
+calls the clip a "favourable case" because the squat rule has the second-highest AUROC on camera 18 and the clip comes
+from the camera the thresholds were calibrated on, not because the errors get flagged.
 
 ## Reproduce the evaluation
 
@@ -80,7 +122,7 @@ git clone https://github.com/CanYuzbey/formcheck && cd formcheck
 python -m venv .venv
 .venv\Scripts\activate            # Linux/macOS: . .venv/bin/activate
 pip install -e . pytest
-pytest -q
+pytest -q                         # the JS parity test needs Node.js and the cached landmarks; it skips otherwise
 ```
 
 Data (not redistributed here; CC BY-NC 4.0, non-commercial research use):
@@ -106,12 +148,14 @@ python eval/run_all.py --extract   # MediaPipe over 130 videos (~1-1.5 h on 8 CP
 python eval/run_all.py             # same, reusing cached landmarks in results/cache/mp_full
 ```
 
-`run_all.py` writes `results/e1_angles.{json,md}`, `results/e2_reps.json`, `results/e3_<input>.json`,
-`results/SUMMARY.md` and `demo/config.json`. Randomness: the person bootstrap and gradient boosting use seed 0;
+`run_all.py` writes `results/e1_angles.{json,md}`, `results/e2_reps.json`, `results/e2_stream.{json,md}`,
+`results/e3_<input>.json`, `results/e3_fisher.{json,md}`, `results/e3_paired.{json,md}`, `demo/config.json`,
+`results/js_parity.json` (only if Node.js is installed; otherwise it says so and keeps the existing file) and
+`results/SUMMARY.md`. Randomness: the person bootstrap and gradient boosting use seed 0;
 everything else is deterministic (a second run in the same environment gives byte-identical JSON). Exact library
-versions are in `requirements-lock.txt` (`pip install -r requirements-lock.txt`). The mocap E3 numbers committed earlier
-(`d5aadc5`) were produced with other library versions; rules and logistic regression reproduce exactly, gradient
-boosting differs by up to 0.008 AUROC in one exercise. Per-rep feature tables are committed in `results/cache/*.pkl`,
+versions are in `requirements-lock.txt` (`pip install -r requirements-lock.txt`). Against the mocap E3 numbers committed earlier
+(`d5aadc5`), rules and logistic regression reproduce exactly; gradient boosting differs by up to 0.008 AUROC in one
+exercise (arm abduction, LOSO). The cause is likely different library versions; this was not verified. Per-rep feature tables are committed in `results/cache/*.pkl`,
 so E3 can be re-run without the videos: `python eval/e3_correctness.py results/cache/features_mp_c17.pkl mp_c17`.
 
 | Step | Script | What it measures |
@@ -119,7 +163,12 @@ so E3 can be re-run without the videos: `python eval/e3_correctness.py results/c
 | Pose | `scripts/extract_pose.py` | MediaPipe 2D image landmarks, 3D world landmarks, visibility per frame |
 | E1 | `eval/e1_angles.py` | Angle error (°) of MediaPipe 2D vs mocap projected into the same camera |
 | E2 | `eval/e2_reps.py` | Rep-count error per set and temporal IoU vs annotated reps |
+| E2-stream | `eval/e2_stream.py` | The demo's streaming counter (Python port, `src/formcheck/stream_reps.py`) under the E2 protocol (exploratory) |
 | E3 | `eval/e3_correctness.py`, `eval/e3_mp.py` | Correct vs incorrect reps: frozen rules vs ML baselines, on mocap 3D, mocap 2D and MediaPipe inputs |
+| E3 rule test | `eval/e3_fisher.py` | Pre-registered Fisher exact test per rule, Holm, CMH by person (sensitivity) |
+| E3 paired | `eval/e3_paired.py` | Paired person-bootstrap difference in AUROC between inputs (exploratory) |
+| Demo config | `eval/export_demo_config.py` | Thresholds, validation flags, counter parameters, camera guidance → `demo/config.json` |
+| Parity | `tests/test_js_parity.py` | Demo JavaScript vs Python on the same landmarks (needs Node.js) |
 
 ## Method
 
@@ -127,7 +176,9 @@ so E3 can be re-run without the videos: `python eval/e3_correctness.py results/c
 2. **Angles:** knee, hip, elbow, shoulder, trunk lean, body line (shoulder–hip–ankle), knee-over-ankle offset,
    wrist height. One definition shared by the mocap and MediaPipe skeletons (`src/formcheck/features.py`).
 3. **Repetitions:** Savitzky–Golay smoothing, peak detection with a minimum prominence (chosen on development
-   persons) and a 1 s minimum period; a rep runs from rest to rest (`src/formcheck/reps.py`).
+   persons) and a 1 s minimum period; a rep runs from rest to rest (`src/formcheck/reps.py`). The browser cannot look
+   ahead, so the demo uses a streaming version (causal 0.3 s moving average, same 1 s minimum period, its own
+   dev-selected prominence; `src/formcheck/stream_reps.py` is its Python port).
 4. **Rules:** one frozen rule per exercise, each tied to a source (NSCA, NHS leaflets, FitnessGram, Straub & Powers
    2024). Thresholds are either the literature number or, where the source gives only a direction ("do not lean"),
    fitted on development persons 1–3 only (Youden).
@@ -144,12 +195,26 @@ held-out sample clip (REHAB24-6 person 6, squat, camera 18; 5 correct + 6 incorr
 your camera, draws the skeleton, counts reps and gives the rule feedback, next to the dataset's own label for each rep.
 Thresholds come from `demo/config.json`, produced by `eval/export_demo_config.py` from the results.
 
+- **Working side** (right/left) can be chosen for arm abduction, leg abduction and lunge; default right, as in the dataset.
+- **Camera placement** is shown per exercise: side view for squat, lunge and push-up, because those rules measure
+  sagittal quantities (knee over ankle, knee angle, body line); front view for leg abduction, arm abduction and arm VW
+  (sideways trunk lean, arm height). This guidance comes from the rule definitions, not from our evaluation, and it has
+  a cost: E1 suggests larger MediaPipe angle error in profile views (confounded with exercise, see above), but the
+  squat and lunge rules only measure what they claim from the side.
+- **Calibration note:** the thresholds were fitted on camera 18 of the lab dataset; they were not tested on a laptop
+  or phone camera.
+
 Serve locally: `python -m http.server -d demo 8000` → http://localhost:8000. Hosted: `.github/workflows/pages.yml` publishes `demo/` to GitHub Pages on every push to `main` (Settings → Pages → Source: GitHub Actions).
 
 ## Limitations
 
 - REHAB24-6 has 10 healthy adults who *simulated* the errors; there is no patient data in this evaluation.
-- Test set is 7 persons; confidence intervals are wide.
+- Test set is 7 persons; confidence intervals are wide, and person-bootstrap CIs with 7 persons may still be too
+  narrow. Reps are clustered in persons; the pre-registered pooled Fisher test ignores this (CMH shown as sensitivity).
+- The pre-registered Fisher test, the paired comparison and the streaming-counter evaluation were added after the
+  first full results; the demo counter's smoothing was added after seeing its test-person error (Amendment 2).
+- E2's primary counting window is derived from the annotations (optimistic); full-video counts are reported too.
+- Camera-placement guidance and the working-side selector in the demo are not evaluated.
 - No validation on Turkish home videos, phones, clothing or rooms other than the dataset lab.
 - Two of six rules (arm VW, lunge) do not separate correct from incorrect reps on held-out persons.
 - Not a medical device; it does not diagnose or prescribe.

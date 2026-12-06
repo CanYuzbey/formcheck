@@ -37,6 +37,10 @@
   footer { max-width:1200px; margin:0 auto; padding:0 20px 30px; font-size:12px; color:var(--muted); }
   .badge { display:inline-block; font-size:11px; padding:1px 6px; border-radius:4px; background:#eee; color:var(--muted); }
   .badge.no { background:#fbeaea; color:var(--bad); }
+  .guide { margin:0 0 10px; padding:10px 12px; border-radius:6px; background:#eef3fa; font-size:13px; }
+  .guide b { color:var(--accent); }
+  .proc { position:absolute; left:8px; top:8px; padding:3px 8px; border-radius:4px; background:rgba(0,0,0,.6); color:#fff; font-size:12px; }
+  .note { margin:10px 0 0; padding:8px 10px; border-left:3px solid var(--warn); background:#fbf3e0; font-size:12px; }
 </style>
 </head>
 <body>
@@ -50,6 +54,7 @@
     <div class="stage">
       <video id="video" playsinline muted></video>
       <canvas id="canvas" width="480" height="854"></canvas>
+      <div class="proc" id="proc" hidden></div>
       <div class="overlay-msg" id="msg">Model yükleniyor… / Loading pose model…</div>
     </div>
     <p class="meta" id="srcinfo"></p>
@@ -63,7 +68,16 @@
       </div>
       <h2>Egzersiz / Exercise</h2>
       <div class="row"><select id="exercise"></select></div>
+      <div id="sidebox" hidden>
+        <h2>Çalışan taraf / Working side</h2>
+        <div class="row">
+          <select id="side"><option value="r">Sağ / Right</option><option value="l">Sol / Left</option></select>
+          <span class="meta" id="sidehint" style="align-self:center"></span>
+        </div>
+      </div>
+      <div class="guide" id="camguide"></div>
       <p class="meta" id="ruleinfo"></p>
+      <p class="note" id="calnote"></p>
     </div>
     <div class="panel" style="margin-top:16px">
       <h2>Tekrar / Reps</h2>
@@ -90,7 +104,7 @@ const MPI = { nose:0, l_shoulder:11, r_shoulder:12, l_elbow:13, r_elbow:14, l_wr
 const EDGES = [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,31],[28,32]];
 
 let CFG, landmarker, running = false, mode = null, stream = null;
-let state, lastTs = -1;
+let state, lastTs = -1, camOffset = 0, runToken = 0, sampleURL = null;
 
 // ---------- geometry (same definitions as src/formcheck/features.py, 2D image coordinates, y down) ----------
 const sub = (a,b) => [a[0]-b[0], a[1]-b[1]];
@@ -122,9 +136,9 @@ const fmin = xs => Math.min(...xs.filter(Number.isFinite));
 const fmax = xs => Math.max(...xs.filter(Number.isFinite));
 
 // counting signal per exercise (eval/e2_reps.py: counting_signal)
-function countSignal(ex, s, side){
+function countSignal(ex, s, side = 'r'){
   switch(ex){
-    case 1: return s.r_shoulder;
+    case 1: return s[side+'_shoulder'];
     case 2: return nanmean([s.l_shoulder, s.r_shoulder]);
     case 3: return nanmean([s.l_elbow, s.r_elbow]);
     case 4: return s[side+'_thigh_trunk'];
@@ -133,11 +147,11 @@ function countSignal(ex, s, side){
   }
 }
 // rule scores (src/formcheck/rules.py), computed over the frames of one rep; higher = worse
-function ruleScore(ex, F, side){
+function ruleScore(ex, F, side = 'r'){
   const col = k => F.map(f => f[k]);
   const opp = side === 'l' ? 'r' : 'l';
   switch(ex){
-    case 1: { const c = col('r_bodyline'); return fmax(c) - fmin(c); }
+    case 1: { const c = col(side+'_bodyline'); return fmax(c) - fmin(c); }
     case 2: return -nanmean([fmax(col('l_wrist_height')), fmax(col('r_wrist_height'))]);
     case 3: return 160 - nanmean([fmin(col('l_bodyline')), fmin(col('r_bodyline'))]);
     case 4: { const c = col('trunk_lean'); return fmax(c) - fmin(c); }
@@ -147,15 +161,25 @@ function ruleScore(ex, F, side){
 }
 
 // ---------- online rep counter: same idea as segment_reps (prominence >= minDepth), streaming ----------
+// Fixed a priori from the offline method (not tuned): smoothing window = Savitzky-Golay window (0.3 s), minimum period
+// between reps = min_period_s (1.0 s). Timestamps in ms; the 1 ms tolerance absorbs timestamp rounding.
+const SMOOTH_MS = 300, MIN_PERIOD_MS = 1000;
 function newState(){
-  return { count:0, phase:'rest', valley:null, peakVal:null, frames:[], vis:[], pre:[] };
+  return { count:0, phase:'rest', valley:null, peakVal:null, frames:[], vis:[], pre:[], buf:[], lastCountT:-Infinity };
 }
-// Streaming version of the prominence rule: a rep starts when y rises > D above the lowest point since the last rep
-// and ends when it falls > D below the rep's peak. Frames from the valley onward are kept for the rule score.
-function step(ex, s, visMean){
-  const e = CFG.exercises[ex]; const D = e.min_depth;
-  let x = countSignal(ex, s, curSide());
-  if (!Number.isFinite(x)) return null;
+// Causal streaming version of the prominence rule (Python port: src/formcheck/stream_reps.py, kept line-by-line equal).
+// The counting signal is averaged over the samples of the last SMOOTH_MS (9 frames at 30 fps). A rep starts when y rises
+// > D above the lowest point since the last rep, and is counted at the first frame where y is > D below the rep's peak
+// AND >= MIN_PERIOD_MS have passed since the previous count; until then the counter stays in the rep phase (a quick
+// second movement merges into the same rep). Frames from the valley onward are kept for the rule score.
+// t = timestamp in ms (sample clip: media time x 1000; camera: performance.now()).
+function step(ex, s, visMean, t){
+  const e = CFG.exercises[ex]; const D = e.stream_min_depth ?? e.min_depth;
+  const raw = countSignal(ex, s, curSide());
+  if (!Number.isFinite(raw) || !Number.isFinite(t)) return null;
+  state.buf.push([t, raw]);
+  while (state.buf.length > 1 && t - state.buf[0][0] > SMOOTH_MS - 1) state.buf.shift();
+  const x = state.buf.reduce((a, b) => a + b[1], 0) / state.buf.length;
   const y = e.direction === 'min' ? -x : x;       // a rep is a rise of y
   if (state.phase === 'rest'){
     if (state.valley === null || y <= state.valley){ state.valley = y; state.pre = []; }
@@ -168,9 +192,9 @@ function step(ex, s, visMean){
   }
   state.frames.push(s); state.vis.push(visMean);
   state.peakVal = Math.max(state.peakVal, y);
-  if (state.peakVal - y > D){
+  if (state.peakVal - y > D && t - state.lastCountT >= MIN_PERIOD_MS - 1){
     state.phase = 'rest'; state.valley = y; state.pre = [[s, visMean]];
-    state.count += 1;
+    state.count += 1; state.lastCountT = t;
     return finishRep(ex);
   }
   return null;
@@ -189,7 +213,11 @@ function finishRep(ex){
 
 // ---------- UI ----------
 const curEx = () => +$('exercise').value;
-const curSide = () => CFG.exercises[curEx()].side || 'r';
+// working side: from the selector for exercises that have one (arm/leg abduction, lunge), else the config default ('r')
+const curSide = () => CFG.exercises[curEx()].side_select ? $('side').value : (CFG.exercises[curEx()].side || 'r');
+// visibility joints are stored for the right side; mirror them to the working side for arm abduction
+const visJoints = e => (e.side_select && +curEx() === 1 && curSide() === 'l') ? e.vis_joints.map(k => k.replace(/^r_/, 'l_')) : e.vis_joints;
+function camGuideHTML(e){ return `<b>Kamera yerleşimi / Camera placement:</b> ${e.camera_tr}<span class="en">${e.camera_en}</span>`; }
 function showFeedback(v){ const f = $('feedback'); f.className = 'feedback ' + v.cls; f.innerHTML = v.tr + `<span class="en">${v.en}</span>`; }
 function gtLabelAt(frame){
   if (mode !== 'sample' || curEx() !== CFG.sample.exercise) return '';
@@ -205,6 +233,10 @@ function logRep(res, frame){
 }
 function reset(){ state = newState(); $('count').textContent = '0'; $('log').querySelector('tbody').innerHTML = '';
   const e = CFG.exercises[curEx()];
+  $('sidebox').hidden = !e.side_select;
+  if (e.side_select) $('sidehint').textContent = `${e.side_hint_tr} / ${e.side_hint_en}`;
+  $('camguide').innerHTML = camGuideHTML(e);
+  if (mode === 'camera') $('srcinfo').innerHTML = camInfoHTML();
   $('ruleinfo').innerHTML = `Kural / rule: <b>${e.rule}</b> (${e.source}). Eşik / threshold ${e.threshold.toFixed(2)} (${e.threshold_kind}). ` +
     `Test AUROC (MediaPipe, ${e.auroc_source}): ${e.auroc.toFixed(2)} ` + (e.validated ? '<span class="badge">validated</span>' : '<span class="badge no">not validated</span>') +
     `<br>Bu eşikte, test kişilerinde yakalanan yanlış tekrar: %${Math.round(e.sens*100)} · doğru olarak bırakılan doğru tekrar: %${Math.round(e.spec*100)}. "İyi" demesi formun kesin doğru olduğu anlamına gelmez. / At this threshold on held-out people: sensitivity ${e.sens.toFixed(2)}, specificity ${e.spec.toFixed(2)}.`;
@@ -220,45 +252,82 @@ function draw(lms, w, h){
     ctx.beginPath(); ctx.arc(p.x*w, p.y*h, Math.max(3, w/150), 0, 7); ctx.fill(); }
 }
 
-function loop(){
-  if (!running) return;
-  if (video.readyState >= 2 && !video.paused && !video.ended){
-    const w = video.videoWidth, h = video.videoHeight;
-    if (canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; }
-    let ts = performance.now(); if (ts <= lastTs) ts = lastTs + 1; lastTs = ts;
-    const r = landmarker.detectForVideo(video, ts);
-    const lms = r.landmarks && r.landmarks[0];
-    if (mode === 'camera'){ ctx.save(); ctx.translate(w, 0); ctx.scale(-1, 1); draw(lms, w, h); ctx.restore(); } else draw(lms, w, h);
-    if (lms){
-      const J = {}; for (const [k,i] of Object.entries(MPI)) J[k] = [lms[i].x*w, lms[i].y*h];
-      const s = frameSignals(J);
-      const ex = curEx(); const e = CFG.exercises[ex];
-      const visMean = nanmean(e.vis_joints.map(k => lms[MPI[k]].visibility));
-      const res = step(ex, s, visMean);
-      if (res) logRep(res, Math.round(video.currentTime * 30));
-      const c = countSignal(ex, s, curSide());
-      $('angles').textContent = `diz/knee L ${s.l_knee.toFixed(0)}° R ${s.r_knee.toFixed(0)}° · gövde/trunk ${s.trunk_lean.toFixed(0)}° · sayım sinyali ${Number.isFinite(c) ? c.toFixed(0) : '—'}`;
-    }
+// one video frame: detect (tDet = monotonic detector timestamp), draw, count (tCount = counter timestamp, ms)
+function processFrame(tDet, tCount, frameNo){
+  const w = video.videoWidth, h = video.videoHeight;
+  if (canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; }
+  const r = landmarker.detectForVideo(video, tDet); lastTs = tDet;
+  const lms = r.landmarks && r.landmarks[0];
+  if (mode === 'camera'){ ctx.save(); ctx.translate(w, 0); ctx.scale(-1, 1); draw(lms, w, h); ctx.restore(); } else draw(lms, w, h);
+  if (lms){
+    const J = {}; for (const [k,i] of Object.entries(MPI)) J[k] = [lms[i].x*w, lms[i].y*h];
+    const s = frameSignals(J);
+    const ex = curEx(); const e = CFG.exercises[ex];
+    const visMean = nanmean(visJoints(e).map(k => lms[MPI[k]].visibility));
+    const res = step(ex, s, visMean, tCount);
+    if (res) logRep(res, frameNo);
+    const c = countSignal(ex, s, curSide());
+    $('angles').textContent = `diz/knee L ${s.l_knee.toFixed(0)}° R ${s.r_knee.toFixed(0)}° · gövde/trunk ${s.trunk_lean.toFixed(0)}° · sayım sinyali ${Number.isFinite(c) ? c.toFixed(0) : '—'}`;
   }
-  if (mode === 'sample' && video.ended){ running = false; showFeedback({cls:'', tr:`Klip bitti: ${state.count} tekrar sayıldı (veride ${CFG.sample.reps.length}).`, en:`Clip finished: ${state.count} reps counted (${CFG.sample.reps.length} annotated).`}); return; }
+}
+
+// camera: real time, timestamps = performance.now() (shifted so detector timestamps stay increasing after a sample run)
+function loop(){
+  if (!running || mode !== 'camera') return;
+  if (video.readyState >= 2 && !video.paused){
+    let ts = performance.now() + camOffset; if (ts <= lastTs) ts = lastTs + 1;
+    processFrame(ts, ts, null);
+  }
   requestAnimationFrame(loop);
 }
 
+// sample clip: every frame is processed in order, by seeking the paused video frame by frame, so the result does not
+// depend on CPU speed or tab visibility (may run slower than real time). Counter timestamp = frame media time x 1000;
+// detector timestamp = the same plus a constant offset (the detector needs increasing timestamps across runs).
+const seekTo = time => new Promise(res => { video.addEventListener('seeked', res, { once:true }); video.currentTime = time; });
+async function processSample(token){
+  const fps = CFG.sample.fps || 30, n = Math.round(video.duration * fps), base = lastTs + 1;
+  $('proc').hidden = false;
+  for (let k = 0; k < n; k++){
+    if (!running || token !== runToken) return;
+    await seekTo((k + 0.5) / fps);
+    if (!running || token !== runToken) return;
+    const t = k * 1000 / fps;
+    processFrame(base + t, t, k);
+    if (k % 10 === 0) $('proc').textContent = `işleniyor / processing… ${Math.round(100 * (k + 1) / n)}%`;
+  }
+  running = false; $('proc').hidden = true;
+  showFeedback({cls:'', tr:`Klip bitti: ${state.count} tekrar sayıldı (veride ${CFG.sample.reps.length}).`, en:`Clip finished: ${state.count} reps counted (${CFG.sample.reps.length} annotated).`});
+}
+
 async function startSample(){
-  stopCam(); mode = 'sample'; $('exercise').value = CFG.sample.exercise; reset();
-  video.srcObject = null; video.src = CFG.sample.src; video.loop = false;
-  $('srcinfo').textContent = CFG.sample.caption;
-  await video.play(); $('msg').style.display = 'none'; running = true; requestAnimationFrame(loop);
+  stopCam(); const token = ++runToken; mode = 'sample'; $('exercise').value = CFG.sample.exercise; reset();
+  video.srcObject = null; video.loop = false; video.pause();
+  const loaded = new Promise(res => video.addEventListener('loadeddata', res, { once:true }));
+  // load the clip as a blob: blob URLs are always seekable (simple static servers may not support range requests)
+  if (!sampleURL) sampleURL = URL.createObjectURL(await (await fetch(CFG.sample.src)).blob());
+  if (token !== runToken) return;
+  video.src = sampleURL; await loaded;
+  if (token !== runToken) return;
+  $('srcinfo').innerHTML = CFG.sample.caption + `<span class="note" style="display:block">${CFG.sample_note_tr}<span class="en">${CFG.sample_note_en}</span></span>`;
+  $('msg').style.display = 'none'; running = true; processSample(token);
 }
 async function startCam(){
   try {
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 1280, height: 720 }, audio: false });
   } catch (e) { $('msg').style.display = 'flex'; $('msg').textContent = 'Kameraya erişilemedi / Camera unavailable: ' + e.message; return; }
+  running = false; ++runToken; $('proc').hidden = true;
   mode = 'camera'; reset(); video.removeAttribute('src'); video.srcObject = stream;
-  $('srcinfo').textContent = 'Canlı kamera: tüm vücudun kadrajda olsun (2–3 m). Görüntü cihazından çıkmaz. / Live camera: keep your whole body in frame. Video never leaves your device.';
+  $('srcinfo').innerHTML = camInfoHTML();
+  camOffset = Math.max(0, lastTs + 1 - performance.now());
   await video.play(); $('msg').style.display = 'none'; running = true; requestAnimationFrame(loop);
 }
-function stopCam(){ running = false; if (stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }
+function camInfoHTML(){
+  const e = CFG.exercises[curEx()];
+  return 'Canlı kamera: görüntü cihazından çıkmaz. / Live camera: video never leaves your device.' +
+    `<span class="guide" style="display:block;margin-top:6px">${camGuideHTML(e)}</span>`;
+}
+function stopCam(){ running = false; ++runToken; $('proc').hidden = true; if (stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }
 
 async function init(){
   CFG = await (await fetch('config.json')).json();
@@ -267,6 +336,8 @@ async function init(){
   }
   $('exercise').value = CFG.sample.exercise;
   $('exercise').onchange = reset;
+  $('side').onchange = reset;
+  $('calnote').innerHTML = `${CFG.calibration_tr}<span class="en">${CFG.calibration_en}</span>`;
   const fs = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
   landmarker = await PoseLandmarker.createFromOptions(fs, {
     baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task', delegate: 'GPU' },

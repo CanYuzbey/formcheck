@@ -60,3 +60,15 @@ Telefon kamerasıyla evde yapılan fizik tedavi egzersizinin formunu kontrol ede
 - E2: MediaPipe sayım hatası set başına 2,6 (c17) / 3,0 (c18); squat c18 0,33.
 - Demo: tarayıcı skorları Python ile uyumlu; örnek klipte 11/11 tekrar sayılıyor, sabit eşik 6 yanlış tekrarın hiçbirini işaretlemiyor (README'de açıkça yazıyor).
 - Prereg Amendment 1 (`docs/prereg.md`): mocap-2D kolu, MediaPipe-3D keşif kolu, E2 ayrıntıları, tekrar sınırı değişikliği (test IoU görüldükten sonra).
+
+## Güncelleme (6 Aralık 2026 gece): denetim (audit) iş paketleri A-E
+Kurallar, eşikler ve E3 sayıları değişmedi. Eklenenler `docs/prereg.md` Amendment 2'de; hepsi ilk tam sonuçlardan sonra.
+- **Fisher (önceden kayıtlı kural testi, geç çalıştırıldı):** MediaPipe ile desteklenen kural sayısı kamera 17'de 2/6 (squat, bacak açma), kamera 18'de 4/6 (+şınav, kol açma); Holm sonrası 2/6 ve 3/6. Kişiye göre tabakalı CMH duyarlılık analizi: şınav c17'de Fisher p = 0,107 ama CMH p = 3,3e-05 (kişi içi AUROC 1,00); lunge'da tabakalı OR 0,34, yani kural ters yönde.
+- **Eşleştirilmiş karşılaştırma (keşif):** MediaPipe − mocap 2D ortalama fark −0,009 [−0,073, +0,051] (c17), −0,006 [−0,043, +0,023] (c18): ortalamada ölçülebilir kayıp yok, egzersize göre iki yöne de gidiyor (c18 kol açma +0,136, bacak açma −0,076). 3D→2D: c18 −0,079 [−0,108, −0,057]; c17 CI 0'a dokunuyor.
+- **Doğrulama ifadesi (CI alt sınırı > 0,5):** şınav, squat, bacak açma iki kamerada; kol açma yalnızca kamera 18'de. 7 kişiyle bootstrap CI'ları fazla dar olabilir.
+- **Demo sayacı (keşif, test sayıları görüldükten sonra değişti):** ham sinyalle sayım hatası c18'de 8,68 (offline 2,99); 0,3 s nedensel yumuşatma + 1 s minimum periyot eklendi, yalnızca min_depth dev kişilerinde yeniden seçildi: 2,61 (tam video 2,71). Tekrar pencereleri anotasyonla daha az örtüşüyor (IoU 0,47 vs 0,57).
+- **JS↔Python eşitliği:** sinyaller en fazla 8,8e-10, kural skorları 2,9e-10 fark, sayımlar aynı (`results/js_parity.json`). Tarayıcıda örnek klip kare kare işleniyor, 11/11; aynı sayfada ikinci çalıştırmada üç skor 0,01 farklı.
+- **Demo:** çalışan taraf seçici, egzersize göre kamera yerleşimi (squat/lunge/şınav yandan; kol/bacak açma ve kol VW önden; kural tanımından, değerlendirilmedi), kalibrasyon notu (eşikler laboratuvar kamerası 18'den).
+- **E2:** sayım penceresi anotasyondan türetildiği için iyimser; tam video sayıları da raporlanıyor (MediaPipe c17 2,85, c18 3,21).
+- `eval/run_all.py` artık e2_stream, e3_fisher, e3_paired, export_demo_config ve (node varsa) JS parity adımlarını da çalıştırıyor; `results/SUMMARY.md` bu bölümleri içeriyor. `pytest -q`: 83 test geçiyor.
+- Açık: telefon/ev videosu yok, KIMORE yok, kamera yerleşimi önerisi test edilmedi, kişi başı taban kalibrasyonu yalnızca hipotez.

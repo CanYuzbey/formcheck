@@ -2,7 +2,7 @@
   python eval/run_all.py              # uses cached MediaPipe landmarks in results/cache/mp_full
   python eval/run_all.py --extract    # first runs MediaPipe over the REHAB24-6 videos (~1 h on 8 CPU workers)
 Needs REHAB_ROOT (default ../data/rehab24-6 relative to the repo's parent layout, see README)."""
-import sys, os, json, subprocess, argparse
+import sys, os, json, shutil, subprocess, argparse
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 PY = sys.executable
 
@@ -10,6 +10,14 @@ PY = sys.executable
 def sh(*args):
     print('>>', ' '.join(args), flush=True)
     subprocess.run([PY, *args], cwd=REPO, check=True)
+
+
+def find_node():
+    n = shutil.which('node')
+    if n:
+        return n
+    p = 'C:/Program Files/nodejs/node.exe'
+    return p if os.path.exists(p) else None
 
 
 def md_table(header, rows):
@@ -44,25 +52,93 @@ def summary():
     for ex in exs:
         rows.append([ex] + [f"{E3[a][ex]['sens_deployed']:.2f} / {E3[a][ex]['spec_deployed']:.2f}" for a, _ in arms if a in E3])
     L += [md_table(['Exercise'] + [lab for a, lab in arms if a in E3], rows), '']
+    p = os.path.join(REPO, 'results', 'e3_fisher.json')
+    if os.path.exists(p):
+        F = json.load(open(p, encoding='utf-8'))
+        fp = lambda v: 'n/a' if v is None else (str(v) if v >= 0.001 else '<0.001')  # JSON stores p rounded to 4 decimals
+        fo = lambda v: 'n/a' if v is None else ('inf' if v == float('inf') or (isinstance(v, str) and 'inf' in v.lower()) else f'{float(v):.2f}')
+        L += ['## E3: rule-level claims, Fisher exact test (pre-registered) with Holm and CMH', '',
+              'Violation = score > deployed threshold, test persons 4-10. Pre-registered verdict: supported = two-sided Fisher p < 0.05 on the pooled '
+              '2x2 table and violation rate higher in incorrect reps. This test was run after the first full results (prereg Amendment 2). '
+              'Holm = adjusted across the 6 exercises of each input (added, not pre-registered). Pooled Fisher ignores that reps are clustered in '
+              'persons; CMH (Cochran-Mantel-Haenszel stratified by person) is a sensitivity analysis. Pooled and stratified tests can disagree. '
+              'p values as stored in results/e3_fisher.json (4 decimals); full tables with exact small p: results/e3_fisher.md.', '']
+        fl = dict(arms)
+        rows = []
+        for a, res in F.items():
+            for ex, r in res.items():
+                rows.append([fl.get(a, a), ex, f"{r['rate_incorrect']:.2f} / {r['rate_correct']:.2f}", fo(r['odds_ratio']), fp(r['p']), fp(r['p_holm']),
+                             'yes' if r['supported'] else 'no', fo(r['cmh']['or_mh']), fp(r['cmh']['p'])])
+        L += [md_table(['Input', 'Exercise', 'violation rate incorrect / correct', 'OR', 'Fisher p', 'Holm p', 'supported (prereg)', 'CMH OR', 'CMH p'], rows), '']
+        rows = [[fl.get(a, a), sum(r['supported'] for r in res.values()), sum(r['supported_holm'] for r in res.values()),
+                 sum(r['supported_cmh'] for r in res.values())] for a, res in F.items()]
+        L += [md_table(['Input', 'supported (prereg, raw p)', 'supported after Holm', 'CMH p < 0.05 and OR > 1'], rows), '']
+    p = os.path.join(REPO, 'results', 'e3_paired.json')
+    if os.path.exists(p):
+        P = json.load(open(p, encoding='utf-8'))
+        L += ['## E3: paired input comparison (exploratory)', '',
+              'Difference in within-person AUROC of the rule score between two inputs on the same test reps; 95% CI from a person bootstrap '
+              '(2,000 resamples, seed 0, same persons for both inputs). With 7 test persons these CIs may be too narrow. Values as stored in results/e3_paired.json (4 decimals).', '']
+        rows = []
+        for pair, r in P.items():
+            for ex in exs + ['mean_of_6']:
+                v = r[ex]
+                rows.append([pair, ex if ex != 'mean_of_6' else '**Mean of 6**', v['auroc_a'], v['auroc_b'], f"{v['diff']:+.4f}",
+                             f"[{v['ci'][0]:+.4f}, {v['ci'][1]:+.4f}]"])
+        L += [md_table(['A - B', 'Exercise', 'AUROC A', 'AUROC B', 'difference', '95% CI'], rows), '']
     p = os.path.join(REPO, 'results', 'e1_angles.json')
     if os.path.exists(p):
         E1 = json.load(open(p, encoding='utf-8'))
         L += ['## E1: MediaPipe 2D vs mocap 2D projection, angle error (degrees)', '']
         rows = [[r['angle_type'], r['cam'], r['n_frames'], r['mae'], r['median'], r['p90'], r['lowvis'], r['mae_vis_ok']] for r in E1['by_angle']]
-        L += [md_table(['angle', 'cam', 'frames', 'MAE', 'median', 'p90', 'share vis<0.5', 'MAE (vis>=0.5)'], rows), '']
+        L += ['angle-frames = frames × angles of that type (elbow, hip, knee, shoulder: left and right; trunk lean: one per frame).', '',
+              md_table(['angle', 'cam', 'angle-frames', 'MAE', 'median', 'p90', 'share vis<0.5', 'MAE (vis>=0.5)'], rows), '']
         rows = [[r['exercise'], r['cam'], r['mae'], r['median'], r['p90'], r['lowvis'], r['detected']] for r in E1['by_exercise_camera']]
         L += [md_table(['exercise', 'cam', 'MAE', 'median', 'p90', 'share vis<0.5', 'pose detected'], rows), '',
               'Breakdowns by view, lighting and extra person in frame: results/e1_angles.md.', '']
     p = os.path.join(REPO, 'results', 'e2_reps.json')
     if os.path.exists(p):
         E2 = json.load(open(p, encoding='utf-8'))
-        L += ['## E2: repetition counting (test persons, one set = one video)', '']
+        L += ['## E2: repetition counting (test persons, one set = one video)', '',
+              'count MAE / exact / within ±1 / IoU use the counting window 1 s before the first to 1 s after the last annotated rep. '
+              'That window is derived from the annotations, so these numbers are optimistic; the full-video count MAE is given alongside. '
+              'Mean rows: mean over the 6 exercises (full-video mean computed here from the per-exercise values).', '']
         rows = []
         for src, r in E2.items():
             for ex in exs:
-                q = r[ex]; rows.append([src, ex, q['n_sets'], q['count_mae'], q['mean_signed_err'], q['exact'], q['within1'], q['mean_iou'], q['recall_iou50']])
-            m = r['mean_over_exercises']; rows.append([f'**{src} mean**', '', '', m['count_mae'], '', m['exact'], m['within1'], m['mean_iou'], m['recall_iou50']])
-        L += [md_table(['input', 'exercise', 'sets', 'count MAE', 'signed err', 'exact', 'within ±1', 'mean IoU', 'recall@IoU0.5'], rows), '']
+                q = r[ex]; rows.append([src, ex, q['n_sets'], q['min_depth_dev'], q['count_mae'], q['count_mae_full_video'], q['mean_signed_err'], q['exact'], q['within1'], q['mean_iou'], q['recall_iou50']])
+            m = r['mean_over_exercises']; fv = round(sum(r[ex]['count_mae_full_video'] for ex in exs) / len(exs), 2)
+            rows.append([f'**{src} mean**', '', '', '', m['count_mae'], fv, '', m['exact'], m['within1'], m['mean_iou'], m['recall_iou50']])
+        L += [md_table(['input', 'exercise', 'sets', 'min prominence (dev)', 'count MAE (window)', 'count MAE (full video)', 'signed err', 'exact', 'within ±1', 'mean IoU', 'recall@IoU0.5'], rows), '']
+    p = os.path.join(REPO, 'results', 'e2_stream.json')
+    if os.path.exists(p):
+        S = json.load(open(p, encoding='utf-8'))
+        L += ['## E2-stream: streaming counter used by the demo (exploratory)', '',
+              'Python port of the browser counter (src/formcheck/stream_reps.py), same E2 protocol. "raw" = first demo version '
+              '(per-frame signal, no smoothing); "smoothed" = current demo (0.3 s causal moving average, 1.0 s minimum period, '
+              'taken from the offline counter). min_depth (a) = offline counter\'s dev pick, (b) = dev pick for the streaming counter '
+              '(the demo uses (b) of the smoothed counter, camera 18). The smoothing was added after the raw version\'s test numbers '
+              'were seen (prereg Amendment 2). Browser frame drops are not modelled. Mean over 6 exercises; per exercise: results/e2_stream.md.', '']
+        rows = []
+        for src, r in S.items():
+            oc = r['offline_counter']; m = oc['mean_over_exercises']
+            fv = round(sum(oc[ex]['count_mae_full_video'] for ex in exs) / len(exs), 2)
+            rows.append([src, 'offline (segment_reps)', m['count_mae'], fv, m['exact'], m['within1'], m['mean_iou']])
+            for var in ('raw', 'smoothed'):
+                for sel, lab in (('offline', '(a)'), ('stream_dev', '(b)')):
+                    m = r[var][sel]['mean_over_exercises']
+                    rows.append([src, f'stream {var}, min_depth {lab}', m['count_mae'], m['count_mae_full_video'], m['exact'], m['within1'], m['mean_iou']])
+        L += [md_table(['input', 'counter', 'count MAE (window)', 'count MAE (full video)', 'exact', 'within ±1', 'mean IoU'], rows), '']
+    p = os.path.join(REPO, 'results', 'js_parity.json')
+    if os.path.exists(p):
+        J = json.load(open(p, encoding='utf-8'))
+        L += ['## Demo: JavaScript vs Python parity', '',
+              f"The functions frameSignals, countSignal, ruleScore, newState, step are extracted from demo/index.html and run under Node on the "
+              f"cached MediaPipe landmarks of {J['clip']} ({J['n_frames']} frames, side {J['side']}); the Python pipeline runs on the same landmarks "
+              f"(tests/test_js_parity.py). Max absolute difference: per-frame signals {J['signals_max_abs_diff']:.1e}, per-rep rule scores "
+              f"{J['rule_score_max_abs_diff']:.1e}; rep counts equal: {J['counts_equal']}; rep frames identical: {J['rep_frames_identical']}. "
+              f"Squat count: full video {J['squat_counts']['full_video']}, sample clip {J['squat_counts']['sample_clip']} "
+              f"(annotated {J['sample_clip_annotated_reps']}). This checks the code, not the browser's own MediaPipe run on the downscaled clip.", '']
     with open(os.path.join(REPO, 'results', 'SUMMARY.md'), 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(L) + '\n')
     print('\n'.join(L))
@@ -80,5 +156,12 @@ if __name__ == '__main__':
         sh('eval/e1_angles.py')
         sh('eval/e3_mp.py')
         sh('eval/e2_reps.py')
-        sh('eval/export_demo_config.py')
+        sh('eval/e2_stream.py')
+        sh('eval/e3_fisher.py')
+        sh('eval/e3_paired.py')
+        sh('eval/export_demo_config.py')  # reads results/e2_stream.json
+        if find_node():
+            sh('tests/test_js_parity.py')  # writes results/js_parity.json
+        else:
+            print('>> skipping JS parity (tests/test_js_parity.py): node not found; results/js_parity.json left as is', flush=True)
     summary()

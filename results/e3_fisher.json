@@ -1,0 +1,1092 @@
+{
+ "mocap3d": {
+  "Ex1 arm abduction": {
+   "exercise": "arm abduction",
+   "rule": "keep_body_still",
+   "threshold_kind": "calibrated",
+   "threshold": 4.1983,
+   "n_test": 114,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     49,
+     39
+    ],
+    [
+     9,
+     17
+    ]
+   ],
+   "viol_incorrect": 49,
+   "n_incorrect": 58,
+   "viol_correct": 39,
+   "n_correct": 56,
+   "rate_incorrect": 0.8448,
+   "rate_correct": 0.6964,
+   "odds_ratio": 2.3732,
+   "p": 0.075,
+   "cmh": {
+    "stat": 4.4998,
+    "p": 0.0339,
+    "or_mh": 3.0195,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.2251,
+   "supported": false,
+   "supported_holm": false,
+   "supported_cmh": true
+  },
+  "Ex2 arm VW": {
+   "exercise": "arm VW",
+   "rule": "full_arm_raise",
+   "threshold_kind": "calibrated",
+   "threshold": -0.8648,
+   "n_test": 135,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     43,
+     40
+    ],
+    [
+     34,
+     18
+    ]
+   ],
+   "viol_incorrect": 43,
+   "n_incorrect": 77,
+   "viol_correct": 40,
+   "n_correct": 58,
+   "rate_incorrect": 0.5584,
+   "rate_correct": 0.6897,
+   "odds_ratio": 0.5691,
+   "p": 0.1534,
+   "cmh": {
+    "stat": 0.315,
+    "p": 0.5746,
+    "or_mh": 1.2766,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.3067,
+   "supported": false,
+   "supported_holm": false,
+   "supported_cmh": false
+  },
+  "Ex3 push-up": {
+   "exercise": "push-up",
+   "rule": "straight_body_line",
+   "threshold_kind": "literature",
+   "threshold": 0.0,
+   "n_test": 59,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     30,
+     13
+    ],
+    [
+     4,
+     12
+    ]
+   ],
+   "viol_incorrect": 30,
+   "n_incorrect": 34,
+   "viol_correct": 13,
+   "n_correct": 25,
+   "rate_incorrect": 0.8824,
+   "rate_correct": 0.52,
+   "odds_ratio": 6.9231,
+   "p": 0.0029,
+   "cmh": {
+    "stat": 16.6805,
+    "p": 0.0,
+    "or_mh": "inf",
+    "n_strata_used": 6
+   },
+   "p_holm": 0.0147,
+   "supported": true,
+   "supported_holm": true,
+   "supported_cmh": true
+  },
+  "Ex4 leg abduction": {
+   "exercise": "leg abduction",
+   "rule": "no_trunk_lean",
+   "threshold_kind": "calibrated",
+   "threshold": 12.5665,
+   "n_test": 132,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     20,
+     14
+    ],
+    [
+     29,
+     69
+    ]
+   ],
+   "viol_incorrect": 20,
+   "n_incorrect": 49,
+   "viol_correct": 14,
+   "n_correct": 83,
+   "rate_incorrect": 0.4082,
+   "rate_correct": 0.1687,
+   "odds_ratio": 3.399,
+   "p": 0.0037,
+   "cmh": {
+    "stat": 12.1746,
+    "p": 0.0005,
+    "or_mh": 5.7108,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.0147,
+   "supported": true,
+   "supported_holm": true,
+   "supported_cmh": true
+  },
+  "Ex5 lunge": {
+   "exercise": "lunge",
+   "rule": "rear_knee_90",
+   "threshold_kind": "literature",
+   "threshold": 0.0,
+   "n_test": 133,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     27,
+     29
+    ],
+    [
+     38,
+     39
+    ]
+   ],
+   "viol_incorrect": 27,
+   "n_incorrect": 65,
+   "viol_correct": 29,
+   "n_correct": 68,
+   "rate_incorrect": 0.4154,
+   "rate_correct": 0.4265,
+   "odds_ratio": 0.9555,
+   "p": 1.0,
+   "cmh": {
+    "stat": 0.0949,
+    "p": 0.758,
+    "or_mh": 0.8697,
+    "n_strata_used": 6
+   },
+   "p_holm": 1.0,
+   "supported": false,
+   "supported_holm": false,
+   "supported_cmh": false
+  },
+  "Ex6 squat": {
+   "exercise": "squat",
+   "rule": "knee_over_ankle",
+   "threshold_kind": "calibrated",
+   "threshold": 0.7042,
+   "n_test": 122,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     37,
+     15
+    ],
+    [
+     7,
+     63
+    ]
+   ],
+   "viol_incorrect": 37,
+   "n_incorrect": 44,
+   "viol_correct": 15,
+   "n_correct": 78,
+   "rate_incorrect": 0.8409,
+   "rate_correct": 0.1923,
+   "odds_ratio": 22.2,
+   "p": 0.0,
+   "cmh": {
+    "stat": 43.3558,
+    "p": 0.0,
+    "or_mh": 24.6565,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.0,
+   "supported": true,
+   "supported_holm": true,
+   "supported_cmh": true
+  }
+ },
+ "mocap2d_c17": {
+  "Ex1 arm abduction": {
+   "exercise": "arm abduction",
+   "rule": "keep_body_still",
+   "threshold_kind": "calibrated",
+   "threshold": 3.5827,
+   "n_test": 114,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     55,
+     45
+    ],
+    [
+     3,
+     11
+    ]
+   ],
+   "viol_incorrect": 55,
+   "n_incorrect": 58,
+   "viol_correct": 45,
+   "n_correct": 56,
+   "rate_incorrect": 0.9483,
+   "rate_correct": 0.8036,
+   "odds_ratio": 4.4815,
+   "p": 0.023,
+   "cmh": {
+    "stat": 6.1524,
+    "p": 0.0131,
+    "or_mh": 4.7894,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.069,
+   "supported": true,
+   "supported_holm": false,
+   "supported_cmh": true
+  },
+  "Ex2 arm VW": {
+   "exercise": "arm VW",
+   "rule": "full_arm_raise",
+   "threshold_kind": "calibrated",
+   "threshold": -0.897,
+   "n_test": 135,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     27,
+     24
+    ],
+    [
+     50,
+     34
+    ]
+   ],
+   "viol_incorrect": 27,
+   "n_incorrect": 77,
+   "viol_correct": 24,
+   "n_correct": 58,
+   "rate_incorrect": 0.3506,
+   "rate_correct": 0.4138,
+   "odds_ratio": 0.765,
+   "p": 0.4779,
+   "cmh": {
+    "stat": 0.2398,
+    "p": 0.6244,
+    "or_mh": 1.2477,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.5191,
+   "supported": false,
+   "supported_holm": false,
+   "supported_cmh": false
+  },
+  "Ex3 push-up": {
+   "exercise": "push-up",
+   "rule": "straight_body_line",
+   "threshold_kind": "literature",
+   "threshold": 0.0,
+   "n_test": 59,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     28,
+     7
+    ],
+    [
+     6,
+     18
+    ]
+   ],
+   "viol_incorrect": 28,
+   "n_incorrect": 34,
+   "viol_correct": 7,
+   "n_correct": 25,
+   "rate_incorrect": 0.8235,
+   "rate_correct": 0.28,
+   "odds_ratio": 12.0,
+   "p": 0.0,
+   "cmh": {
+    "stat": 27.7235,
+    "p": 0.0,
+    "or_mh": "inf",
+    "n_strata_used": 6
+   },
+   "p_holm": 0.0002,
+   "supported": true,
+   "supported_holm": true,
+   "supported_cmh": true
+  },
+  "Ex4 leg abduction": {
+   "exercise": "leg abduction",
+   "rule": "no_trunk_lean",
+   "threshold_kind": "calibrated",
+   "threshold": 14.0348,
+   "n_test": 132,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     13,
+     6
+    ],
+    [
+     36,
+     77
+    ]
+   ],
+   "viol_incorrect": 13,
+   "n_incorrect": 49,
+   "viol_correct": 6,
+   "n_correct": 83,
+   "rate_incorrect": 0.2653,
+   "rate_correct": 0.0723,
+   "odds_ratio": 4.6343,
+   "p": 0.0039,
+   "cmh": {
+    "stat": 13.449,
+    "p": 0.0002,
+    "or_mh": 11.219,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.0156,
+   "supported": true,
+   "supported_holm": true,
+   "supported_cmh": true
+  },
+  "Ex5 lunge": {
+   "exercise": "lunge",
+   "rule": "rear_knee_90",
+   "threshold_kind": "literature",
+   "threshold": 0.0,
+   "n_test": 133,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     16,
+     23
+    ],
+    [
+     49,
+     45
+    ]
+   ],
+   "viol_incorrect": 16,
+   "n_incorrect": 65,
+   "viol_correct": 23,
+   "n_correct": 68,
+   "rate_incorrect": 0.2462,
+   "rate_correct": 0.3382,
+   "odds_ratio": 0.6389,
+   "p": 0.2596,
+   "cmh": {
+    "stat": 3.5077,
+    "p": 0.0611,
+    "or_mh": 0.2899,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.5191,
+   "supported": false,
+   "supported_holm": false,
+   "supported_cmh": false
+  },
+  "Ex6 squat": {
+   "exercise": "squat",
+   "rule": "knee_over_ankle",
+   "threshold_kind": "calibrated",
+   "threshold": 0.5552,
+   "n_test": 122,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     26,
+     13
+    ],
+    [
+     18,
+     65
+    ]
+   ],
+   "viol_incorrect": 26,
+   "n_incorrect": 44,
+   "viol_correct": 13,
+   "n_correct": 78,
+   "rate_incorrect": 0.5909,
+   "rate_correct": 0.1667,
+   "odds_ratio": 7.2222,
+   "p": 0.0,
+   "cmh": {
+    "stat": 17.4558,
+    "p": 0.0,
+    "or_mh": 4.7767,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.0,
+   "supported": true,
+   "supported_holm": true,
+   "supported_cmh": true
+  }
+ },
+ "mocap2d_c18": {
+  "Ex1 arm abduction": {
+   "exercise": "arm abduction",
+   "rule": "keep_body_still",
+   "threshold_kind": "calibrated",
+   "threshold": 3.7579,
+   "n_test": 114,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     19,
+     18
+    ],
+    [
+     39,
+     38
+    ]
+   ],
+   "viol_incorrect": 19,
+   "n_incorrect": 58,
+   "viol_correct": 18,
+   "n_correct": 56,
+   "rate_incorrect": 0.3276,
+   "rate_correct": 0.3214,
+   "odds_ratio": 1.0285,
+   "p": 1.0,
+   "cmh": {
+    "stat": 0.0034,
+    "p": 0.9534,
+    "or_mh": 1.0243,
+    "n_strata_used": 6
+   },
+   "p_holm": 1.0,
+   "supported": false,
+   "supported_holm": false,
+   "supported_cmh": false
+  },
+  "Ex2 arm VW": {
+   "exercise": "arm VW",
+   "rule": "full_arm_raise",
+   "threshold_kind": "calibrated",
+   "threshold": -0.9554,
+   "n_test": 135,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     44,
+     31
+    ],
+    [
+     33,
+     27
+    ]
+   ],
+   "viol_incorrect": 44,
+   "n_incorrect": 77,
+   "viol_correct": 31,
+   "n_correct": 58,
+   "rate_incorrect": 0.5714,
+   "rate_correct": 0.5345,
+   "odds_ratio": 1.1613,
+   "p": 0.7278,
+   "cmh": {
+    "stat": 5.7931,
+    "p": 0.0161,
+    "or_mh": 2.4978,
+    "n_strata_used": 6
+   },
+   "p_holm": 1.0,
+   "supported": false,
+   "supported_holm": false,
+   "supported_cmh": true
+  },
+  "Ex3 push-up": {
+   "exercise": "push-up",
+   "rule": "straight_body_line",
+   "threshold_kind": "literature",
+   "threshold": 0.0,
+   "n_test": 59,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     19,
+     0
+    ],
+    [
+     15,
+     25
+    ]
+   ],
+   "viol_incorrect": 19,
+   "n_incorrect": 34,
+   "viol_correct": 0,
+   "n_correct": 25,
+   "rate_incorrect": 0.5588,
+   "rate_correct": 0.0,
+   "odds_ratio": "inf",
+   "p": 0.0,
+   "cmh": {
+    "stat": 30.9104,
+    "p": 0.0,
+    "or_mh": "inf",
+    "n_strata_used": 6
+   },
+   "p_holm": 0.0,
+   "supported": true,
+   "supported_holm": true,
+   "supported_cmh": true
+  },
+  "Ex4 leg abduction": {
+   "exercise": "leg abduction",
+   "rule": "no_trunk_lean",
+   "threshold_kind": "calibrated",
+   "threshold": 5.4539,
+   "n_test": 132,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     42,
+     35
+    ],
+    [
+     7,
+     48
+    ]
+   ],
+   "viol_incorrect": 42,
+   "n_incorrect": 49,
+   "viol_correct": 35,
+   "n_correct": 83,
+   "rate_incorrect": 0.8571,
+   "rate_correct": 0.4217,
+   "odds_ratio": 8.2286,
+   "p": 0.0,
+   "cmh": {
+    "stat": 32.7413,
+    "p": 0.0,
+    "or_mh": 34.3474,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.0,
+   "supported": true,
+   "supported_holm": true,
+   "supported_cmh": true
+  },
+  "Ex5 lunge": {
+   "exercise": "lunge",
+   "rule": "rear_knee_90",
+   "threshold_kind": "literature",
+   "threshold": 0.0,
+   "n_test": 133,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     14,
+     24
+    ],
+    [
+     51,
+     44
+    ]
+   ],
+   "viol_incorrect": 14,
+   "n_incorrect": 65,
+   "viol_correct": 24,
+   "n_correct": 68,
+   "rate_incorrect": 0.2154,
+   "rate_correct": 0.3529,
+   "odds_ratio": 0.5033,
+   "p": 0.0875,
+   "cmh": {
+    "stat": 5.4996,
+    "p": 0.019,
+    "or_mh": 0.3141,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.2625,
+   "supported": false,
+   "supported_holm": false,
+   "supported_cmh": false
+  },
+  "Ex6 squat": {
+   "exercise": "squat",
+   "rule": "knee_over_ankle",
+   "threshold_kind": "calibrated",
+   "threshold": 0.6334,
+   "n_test": 122,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     29,
+     11
+    ],
+    [
+     15,
+     67
+    ]
+   ],
+   "viol_incorrect": 29,
+   "n_incorrect": 44,
+   "viol_correct": 11,
+   "n_correct": 78,
+   "rate_incorrect": 0.6591,
+   "rate_correct": 0.141,
+   "odds_ratio": 11.7758,
+   "p": 0.0,
+   "cmh": {
+    "stat": 24.5253,
+    "p": 0.0,
+    "or_mh": 7.172,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.0,
+   "supported": true,
+   "supported_holm": true,
+   "supported_cmh": true
+  }
+ },
+ "mp_c17": {
+  "Ex1 arm abduction": {
+   "exercise": "arm abduction",
+   "rule": "keep_body_still",
+   "threshold_kind": "calibrated",
+   "threshold": 5.2423,
+   "n_test": 114,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     31,
+     20
+    ],
+    [
+     27,
+     36
+    ]
+   ],
+   "viol_incorrect": 31,
+   "n_incorrect": 58,
+   "viol_correct": 20,
+   "n_correct": 56,
+   "rate_incorrect": 0.5345,
+   "rate_correct": 0.3571,
+   "odds_ratio": 2.0667,
+   "p": 0.0627,
+   "cmh": {
+    "stat": 7.063,
+    "p": 0.0079,
+    "or_mh": 4.3059,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.2509,
+   "supported": false,
+   "supported_holm": false,
+   "supported_cmh": true
+  },
+  "Ex2 arm VW": {
+   "exercise": "arm VW",
+   "rule": "full_arm_raise",
+   "threshold_kind": "calibrated",
+   "threshold": -0.9008,
+   "n_test": 135,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     23,
+     24
+    ],
+    [
+     54,
+     34
+    ]
+   ],
+   "viol_incorrect": 23,
+   "n_incorrect": 77,
+   "viol_correct": 24,
+   "n_correct": 58,
+   "rate_incorrect": 0.2987,
+   "rate_correct": 0.4138,
+   "odds_ratio": 0.6034,
+   "p": 0.2022,
+   "cmh": {
+    "stat": 0.1341,
+    "p": 0.7143,
+    "or_mh": 0.8601,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.2509,
+   "supported": false,
+   "supported_holm": false,
+   "supported_cmh": false
+  },
+  "Ex3 push-up": {
+   "exercise": "push-up",
+   "rule": "straight_body_line",
+   "threshold_kind": "literature",
+   "threshold": 0.0,
+   "n_test": 59,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     24,
+     12
+    ],
+    [
+     10,
+     13
+    ]
+   ],
+   "viol_incorrect": 24,
+   "n_incorrect": 34,
+   "viol_correct": 12,
+   "n_correct": 25,
+   "rate_incorrect": 0.7059,
+   "rate_correct": 0.48,
+   "odds_ratio": 2.6,
+   "p": 0.1071,
+   "cmh": {
+    "stat": 17.2622,
+    "p": 0.0,
+    "or_mh": "inf",
+    "n_strata_used": 6
+   },
+   "p_holm": 0.2509,
+   "supported": false,
+   "supported_holm": false,
+   "supported_cmh": true
+  },
+  "Ex4 leg abduction": {
+   "exercise": "leg abduction",
+   "rule": "no_trunk_lean",
+   "threshold_kind": "calibrated",
+   "threshold": 13.98,
+   "n_test": 132,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     28,
+     8
+    ],
+    [
+     21,
+     75
+    ]
+   ],
+   "viol_incorrect": 28,
+   "n_incorrect": 49,
+   "viol_correct": 8,
+   "n_correct": 83,
+   "rate_incorrect": 0.5714,
+   "rate_correct": 0.0964,
+   "odds_ratio": 12.5,
+   "p": 0.0,
+   "cmh": {
+    "stat": 35.8391,
+    "p": 0.0,
+    "or_mh": 16.6525,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.0,
+   "supported": true,
+   "supported_holm": true,
+   "supported_cmh": true
+  },
+  "Ex5 lunge": {
+   "exercise": "lunge",
+   "rule": "rear_knee_90",
+   "threshold_kind": "literature",
+   "threshold": 0.0,
+   "n_test": 133,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     29,
+     41
+    ],
+    [
+     36,
+     27
+    ]
+   ],
+   "viol_incorrect": 29,
+   "n_incorrect": 65,
+   "viol_correct": 41,
+   "n_correct": 68,
+   "rate_incorrect": 0.4462,
+   "rate_correct": 0.6029,
+   "odds_ratio": 0.5305,
+   "p": 0.0835,
+   "cmh": {
+    "stat": 5.7093,
+    "p": 0.0169,
+    "or_mh": 0.3392,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.2509,
+   "supported": false,
+   "supported_holm": false,
+   "supported_cmh": false
+  },
+  "Ex6 squat": {
+   "exercise": "squat",
+   "rule": "knee_over_ankle",
+   "threshold_kind": "calibrated",
+   "threshold": 0.457,
+   "n_test": 122,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     22,
+     4
+    ],
+    [
+     22,
+     74
+    ]
+   ],
+   "viol_incorrect": 22,
+   "n_incorrect": 44,
+   "viol_correct": 4,
+   "n_correct": 78,
+   "rate_incorrect": 0.5,
+   "rate_correct": 0.0513,
+   "odds_ratio": 18.5,
+   "p": 0.0,
+   "cmh": {
+    "stat": 32.5099,
+    "p": 0.0,
+    "or_mh": 16.6237,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.0,
+   "supported": true,
+   "supported_holm": true,
+   "supported_cmh": true
+  }
+ },
+ "mp_c18": {
+  "Ex1 arm abduction": {
+   "exercise": "arm abduction",
+   "rule": "keep_body_still",
+   "threshold_kind": "calibrated",
+   "threshold": 2.2092,
+   "n_test": 114,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     41,
+     28
+    ],
+    [
+     17,
+     28
+    ]
+   ],
+   "viol_incorrect": 41,
+   "n_incorrect": 58,
+   "viol_correct": 28,
+   "n_correct": 56,
+   "rate_incorrect": 0.7069,
+   "rate_correct": 0.5,
+   "odds_ratio": 2.4118,
+   "p": 0.0346,
+   "cmh": {
+    "stat": 5.3695,
+    "p": 0.0205,
+    "or_mh": 2.6173,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.1039,
+   "supported": true,
+   "supported_holm": false,
+   "supported_cmh": true
+  },
+  "Ex2 arm VW": {
+   "exercise": "arm VW",
+   "rule": "full_arm_raise",
+   "threshold_kind": "calibrated",
+   "threshold": -0.9441,
+   "n_test": 135,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     35,
+     25
+    ],
+    [
+     42,
+     33
+    ]
+   ],
+   "viol_incorrect": 35,
+   "n_incorrect": 77,
+   "viol_correct": 25,
+   "n_correct": 58,
+   "rate_incorrect": 0.4545,
+   "rate_correct": 0.431,
+   "odds_ratio": 1.1,
+   "p": 0.8617,
+   "cmh": {
+    "stat": 2.5538,
+    "p": 0.11,
+    "or_mh": 1.7035,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.8617,
+   "supported": false,
+   "supported_holm": false,
+   "supported_cmh": false
+  },
+  "Ex3 push-up": {
+   "exercise": "push-up",
+   "rule": "straight_body_line",
+   "threshold_kind": "literature",
+   "threshold": 0.0,
+   "n_test": 59,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     10,
+     0
+    ],
+    [
+     24,
+     25
+    ]
+   ],
+   "viol_incorrect": 10,
+   "n_incorrect": 34,
+   "viol_correct": 0,
+   "n_correct": 25,
+   "rate_incorrect": 0.2941,
+   "rate_correct": 0.0,
+   "odds_ratio": "inf",
+   "p": 0.0032,
+   "cmh": {
+    "stat": 15.256,
+    "p": 0.0001,
+    "or_mh": "inf",
+    "n_strata_used": 6
+   },
+   "p_holm": 0.013,
+   "supported": true,
+   "supported_holm": true,
+   "supported_cmh": true
+  },
+  "Ex4 leg abduction": {
+   "exercise": "leg abduction",
+   "rule": "no_trunk_lean",
+   "threshold_kind": "calibrated",
+   "threshold": 12.1009,
+   "n_test": 132,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     23,
+     12
+    ],
+    [
+     26,
+     71
+    ]
+   ],
+   "viol_incorrect": 23,
+   "n_incorrect": 49,
+   "viol_correct": 12,
+   "n_correct": 83,
+   "rate_incorrect": 0.4694,
+   "rate_correct": 0.1446,
+   "odds_ratio": 5.234,
+   "p": 0.0001,
+   "cmh": {
+    "stat": 16.7062,
+    "p": 0.0,
+    "or_mh": 7.1005,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.0005,
+   "supported": true,
+   "supported_holm": true,
+   "supported_cmh": true
+  },
+  "Ex5 lunge": {
+   "exercise": "lunge",
+   "rule": "rear_knee_90",
+   "threshold_kind": "literature",
+   "threshold": 0.0,
+   "n_test": 133,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     21,
+     29
+    ],
+    [
+     44,
+     39
+    ]
+   ],
+   "viol_incorrect": 21,
+   "n_incorrect": 65,
+   "viol_correct": 29,
+   "n_correct": 68,
+   "rate_incorrect": 0.3231,
+   "rate_correct": 0.4265,
+   "odds_ratio": 0.6418,
+   "p": 0.2827,
+   "cmh": {
+    "stat": 3.6271,
+    "p": 0.0568,
+    "or_mh": 0.342,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.5655,
+   "supported": false,
+   "supported_holm": false,
+   "supported_cmh": false
+  },
+  "Ex6 squat": {
+   "exercise": "squat",
+   "rule": "knee_over_ankle",
+   "threshold_kind": "calibrated",
+   "threshold": 0.5589,
+   "n_test": 122,
+   "n_nonfinite_score": 0,
+   "table": [
+    [
+     20,
+     10
+    ],
+    [
+     24,
+     68
+    ]
+   ],
+   "viol_incorrect": 20,
+   "n_incorrect": 44,
+   "viol_correct": 10,
+   "n_correct": 78,
+   "rate_incorrect": 0.4545,
+   "rate_correct": 0.1282,
+   "odds_ratio": 5.6667,
+   "p": 0.0001,
+   "cmh": {
+    "stat": 20.7475,
+    "p": 0.0,
+    "or_mh": 10.0236,
+    "n_strata_used": 6
+   },
+   "p_holm": 0.0006,
+   "supported": true,
+   "supported_holm": true,
+   "supported_cmh": true
+  }
+ }
+}
