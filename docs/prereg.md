@@ -517,3 +517,52 @@ threshold was changed and no frozen file was written. Each exercise has 6 test p
 - **Conclusion.** No change is proposed. Switching the input to world landmarks is not supported for the front
   camera, and for the side camera it would need thresholds re-derived for the world skeleton (the push-up
   literature threshold in particular). Nothing is deployed.
+
+### 4.11 Item 5: rep counting, relative threshold for the streaming counter (specification, 2026-12-07, before the test run)
+
+Written after the original test results were known (E2 and E2-stream in `results/SUMMARY.md`).
+
+- **Data available.** `Segmentation.csv` and the mocap joints are not on this machine. The annotated reps were
+  rebuilt from the cached MediaPipe feature table (video, exercise, person, first and last frame), and the working
+  side of leg abduction and lunge was recovered by matching the cached working-side knee minimum with the left and
+  right value recomputed from the landmarks (`eval/a4_reps_lib.py`). With this rebuilt table the frozen E2 and
+  E2-stream numbers for both MediaPipe inputs are reproduced exactly (all fields of `results/e2_reps.json` and
+  `results/e2_stream.json`). That check re-ran the frozen counters on test persons; it produced no new number. Only
+  MediaPipe inputs can be evaluated, and no frozen file was written.
+- **What the product does.** The demo uses the streaming counter (`src/formcheck/stream_reps.py`, 0.3 s causal
+  smoothing, 1.0 s minimum period) with one fixed threshold in degrees per exercise (`stream_min_depth`), fitted on
+  dev persons on the exercise's source camera: 10, 50, 50, 15 (camera 17, exercises 1-4), 25, 20 (camera 18, lunge
+  and squat). This is "smoothed, min_depth (b)" in E2-stream.
+- **Dev observation (dev persons only, `results/amendment4/reps_dev.txt`).** On dev sets the count error changes
+  sharply between neighbouring threshold values for leg abduction and lunge (for example leg abduction on camera 17:
+  mean absolute error 3.8, 1.4, 3.6, 7.0 at 10, 15, 20, 25 degrees), so a fixed threshold in degrees fitted on three
+  persons is fragile for a new person.
+- **Candidate G.** Threshold D = max(floor, 0.3 x median height of the reps counted so far in this set), where
+  height = peak minus starting valley of the smoothed signal, and floor = the frozen `stream_min_depth`. Before the
+  first rep D = floor. Everything else is the demo counter. In words: after the first reps, a movement counts as a
+  rep only if it is at least 30% of the person's typical rep.
+- **Hypothesis.** Small movements between reps (noise, repositioning) are counted as reps by the fixed threshold;
+  scaling the threshold to the person's own rep size removes some of these over-counts for new persons.
+- **Dev evidence.** (a) Leave-one-dev-person-out with both counters treated alike (fixed threshold fitted on two
+  dev persons, both counters scored at that value on the third): mean-of-6 count error 2.10 -> 1.90, 1.42 -> 1.42,
+  3.25 -> 2.92 on camera 17 and 6.07 -> 5.27, 2.83 -> 2.83, 2.50 -> 2.17 on camera 18; never worse, better in 4 of
+  6 folds. (b) In-sample on dev with the frozen thresholds the candidate is neutral (mean of both cameras 1.75 ->
+  1.72). (c) Checked on all dev sets and grid values: with f = 0 the re-implementation returns exactly the demo
+  counter's reps, and at the same floor the candidate never counts more reps than the fixed counter. So it can only
+  correct over-counts; it cannot help where the demo counter under-counts, and it can make an under-count worse.
+- **Disclosures.** 16 configurations were tried on dev (f = 0.3, 0.4, 0.5, 0.6; median or maximum of the heights;
+  floor = frozen threshold or 10 degrees for all exercises). A floor of 10 degrees for all exercises was clearly
+  worse on dev. f = 0.3 was preferred over 0.5 after seeing held-out dev folds in an earlier version of the
+  leave-one-out (0.5 was better on camera 17 and much worse on camera 18). The dev evidence is thin: 3 persons, 2-7
+  sets per exercise, effects of a fraction of a rep.
+- **Test run.** `eval/a4_reps.py test`, once, configuration hard-coded (f = 0.3, median, floor = frozen
+  `stream_min_depth` of the input). Protocol of E2-stream: one set = one video, counting window from 1 s before the
+  first to 1 s after the last annotated rep, full-video count alongside. The script asserts that the baseline
+  reproduces the frozen E2-stream numbers and writes only under `results/amendment4/`.
+- **Primary comparison.** Each exercise on its demo source camera; mean over the 6 exercises of the count MAE
+  (window), candidate minus frozen counter, paired person bootstrap (2,000 resamples, seed 0): "helped" if the 95%
+  CI is below 0. Secondary: the same for the full-video count, for each camera with all 6 exercises, and per
+  exercise the count MAE, signed error, exact, within 1, IoU, and the number of sets that improved, worsened or
+  stayed the same.
+- A JavaScript port in `demo/index.html` and a parity test would be needed before any deployment. Nothing is
+  deployed; `src/formcheck/stream_reps.py` and the demo are unchanged.
