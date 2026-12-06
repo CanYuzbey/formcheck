@@ -9,18 +9,26 @@ candidate. 95% CI: person bootstrap, 2,000 resamples, seed 0. J = sensitivity + 
 "frozen" = `results/SUMMARY.md`, all test reps. "before" = same frozen rule and threshold on the reps left after
 removing the 3 calibration reps of each video. "after" = baseline-relative threshold fitted on dev persons.
 
-| Exercise | camera | sens / spec frozen (all reps) | sens / spec before | sens / spec after | J before -> after | difference in J [95% CI] | within-person AUROC frozen (all reps) | before / after |
+| Exercise | camera | sens / spec frozen (all reps) | sens / spec before | sens / spec after | J before -> after | difference in J [95% CI] | within-person AUROC frozen (all reps) | within-person AUROC before / after (reduced set) |
 |---|---|---|---|---|---|---|---|---|
-| Ex1 arm abduction | 17 | 0.53 / 0.64 | 0.53 / 0.64 | 0.54 / 0.59 | 0.17 -> 0.13 | -0.03 [-0.24, 0.15] | 0.60 [0.46, 0.71] | 0.56 / 0.56 |
-| Ex2 arm VW | 17 | 0.30 / 0.59 | 0.30 / 0.71 | 0.13 / 0.88 | 0.01 -> 0.01 | -0.00 [-0.21, 0.28] | 0.49 [0.38, 0.55] | 0.63 / 0.63 |
-| Ex3 push-up | 17 | 0.71 / 0.52 | 0.77 / 0.60 | 0.77 / 1.00 | 0.37 -> 0.77 | +0.40 [0.08, 0.75] | 1.00 [1.00, 1.00] | 1.00 / 1.00 |
-| Ex4 leg abduction | 17 | 0.57 / 0.90 | 0.57 / 0.90 | 0.63 / 0.84 | 0.47 -> 0.47 | -0.00 [-0.30, 0.22] | 0.84 [0.74, 0.96] | 0.85 / 0.86 |
-| Ex5 lunge | 18 | 0.32 / 0.57 | 0.29 / 0.65 | 0.26 / 0.80 | -0.06 -> 0.07 | +0.12 [0.03, 0.23] | 0.42 [0.23, 0.56] | 0.50 / 0.50 |
-| Ex6 squat | 18 | 0.46 / 0.87 | 0.46 / 0.83 | 0.64 / 0.73 | 0.29 -> 0.37 | +0.08 [-0.07, 0.19] | 0.80 [0.69, 0.93] | 0.81 / 0.81 |
+| Ex1 arm abduction | 17 | 0.53 / 0.64 | 0.53 / 0.64 | 0.54 / 0.59 | 0.17 -> 0.13 | -0.03 [-0.24, 0.15] | 0.60 [0.46, 0.71] | 0.56 [0.42, 0.67] / 0.56 [0.42, 0.67] |
+| Ex2 arm VW | 17 | 0.30 / 0.59 | 0.30 / 0.71 | 0.13 / 0.88 | 0.01 -> 0.01 | -0.00 [-0.21, 0.28] | 0.49 [0.38, 0.55] | 0.63 [0.52, 0.74] / 0.63 [0.52, 0.74] |
+| Ex3 push-up | 17 | 0.71 / 0.52 | 0.77 / 0.60 | 0.77 / 1.00 | 0.37 -> 0.77 | +0.40 [0.08, 0.75] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] / 1.00 [1.00, 1.00] |
+| Ex4 leg abduction | 17 | 0.57 / 0.90 | 0.57 / 0.90 | 0.63 / 0.84 | 0.47 -> 0.47 | -0.00 [-0.30, 0.22] | 0.84 [0.74, 0.96] | 0.85 [0.78, 0.95] / 0.86 [0.78, 0.96] |
+| Ex5 lunge | 18 | 0.32 / 0.57 | 0.29 / 0.65 | 0.26 / 0.80 | -0.06 -> 0.07 | +0.12 [0.03, 0.23] | 0.42 [0.23, 0.56] | 0.50 [0.30, 0.68] / 0.50 [0.30, 0.68] |
+| Ex6 squat | 18 | 0.46 / 0.87 | 0.46 / 0.83 | 0.64 / 0.73 | 0.29 -> 0.37 | +0.08 [-0.07, 0.19] | 0.80 [0.69, 0.93] | 0.81 [0.70, 0.93] / 0.81 [0.70, 0.93] |
 | **Mean of 6** | | | | | **0.21 -> 0.30** | camera 17, all 6 exercises: +0.06 [-0.03, 0.14]; camera 18: +0.03 [-0.07, 0.12] | | |
 
-Reading: no reliable gain overall. Push-up specificity is the one clear improvement. The lunge row is a rule at
-chance; its change means nothing. Squat trades specificity for sensitivity.
+Reading: no reliable gain overall. Push-up specificity is the one improvement whose interval excludes 0, and it rests
+on 10 correct push-up reps in the evaluation set: 6 of 10 -> 10 of 10 not flagged, a change of 4 reps. The lunge row is
+a rule at chance; its change means nothing. Squat trades specificity for sensitivity.
+
+Notes. (1) The "before" AUROC differs from the frozen one because the first 3 reps of every video are removed (arm VW
+0.49 -> 0.63, lunge 0.42 -> 0.50, on fewer reps). So in the test videos the first reps do not score like the later
+correct reps for these two rules, which is a problem for any first-reps baseline. On dev persons the first 3 reps and
+the later correct reps of the same video show no consistent difference (mixed signs, 1-7 videos per exercise). (2) The
+Fisher and CMH tests of results/SUMMARY.md were not computed for the calibrated decision; they were not in the
+specification written before the run.
 
 ## Candidate B: lunge rule, frozen `rear_knee_90` vs new `front_knee_over_ankle` (front-shin lean), fixed threshold
 

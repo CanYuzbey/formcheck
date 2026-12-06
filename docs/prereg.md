@@ -179,7 +179,8 @@ knowing which frozen rules failed on test persons, so the test persons are no lo
 - **Dataset documentation.** The Zenodo record (zenodo.org/records/13305826) defines the lunge as "pushing a knee of
   the back leg down while keeping a right angle on the front knee" and says "the physiotherapist suggested different
   exercise mistakes for each subject". It does not list the mistakes per exercise. `Segmentation.txt` and the full
-  SISAP 2024 paper were not read (not available here). So no single rule can be expected to cover every incorrect lunge.
+  SISAP 2024 paper were not read before the run (corrected in 4.3). So no single rule can be expected to cover every
+  incorrect lunge.
 - **Rule.** Score (higher = worse) = front-shin lean: the smaller of the two legs' maximum shank angle from vertical
   during the rep, in degrees. The rear shank is about horizontal, so the smaller value is the front leg and no
   left/right label is needed. Direction and feature come from dev person 2 and the documentation, not from the test
@@ -204,7 +205,8 @@ knowing which frozen rules failed on test persons, so the test persons are no lo
 
 #### 4.3 Results of the two test-person runs (2026-12-06, one run each, after commit `b8148f6`)
 Full tables: `results/amendment4/calib_test.md`, `results/amendment4/lunge_test.md`; summary with the frozen numbers
-alongside: `results/amendment4/SUMMARY.md`. Nothing was changed after seeing these numbers.
+alongside: `results/amendment4/SUMMARY.md`. No rule, threshold, parameter or script logic was changed after seeing
+these numbers; wording edits to 4.1-4.2 are listed at the end of this section.
 - **Candidate A, per-video baseline: no reliable gain; one exception.** Primary arm (first 3 reps in time), MediaPipe
   2D from the demo's source camera, mean Youden J over 6 exercises 0.21 -> 0.30. Per camera the change in mean J is
   +0.06 [-0.03, 0.14] (camera 17) and +0.03 [-0.07, 0.12] (camera 18): both intervals include 0. The exception is
@@ -225,5 +227,19 @@ alongside: `results/amendment4/SUMMARY.md`. Nothing was changed after seeing the
   separate. The pre-registered Fisher test calls the rule supported on MediaPipe camera 18 (p = 0.009); with
   specificity 0.15 that verdict has no practical value. Adding the per-video baseline to the new rule did not help
   (MediaPipe camera 18: J -0.08 [-0.14, -0.02]).
+- **Small numbers.** The push-up specificity gain is 10 correct reps in the evaluation set: 6 of 10 -> 10 of 10 not
+  flagged. Removing the first 3 reps of each video also changes the within-person AUROC of the frozen rule (arm VW
+  0.49 -> 0.63, lunge 0.42 -> 0.50), so in the test videos the first reps do not score like later correct reps for
+  those rules. On dev persons there is no consistent difference between the first 3 reps and later correct reps of the
+  same video (checked after the run, dev persons only). Fisher and CMH were not computed for candidate A's calibrated
+  decision; they were not in the specification.
+- **Documentation, read after the run.** `Segmentation.txt` (Zenodo) describes the CSV columns only; correctness is
+  binary and no error type is recorded. The dataset authors' 2026 paper "Real-Time Monitoring and Analysis of
+  Rehabilitation Exercises from a Smartphone Camera Video Stream" (doi 10.1145/3805622.3810429) does not describe the
+  simulated errors either. The SISAP 2024 dataset paper itself was not read in this work; `docs/rules.md` already
+  records the team's note that it does not state the error per exercise.
+- **Edits to the pre-run text made in the results commit.** In 4.2 the words "on camera 18" were added to the sentence
+  about MediaPipe's front-shin lean in person 2's correct reps (the 37-45 deg figure is camera 18), and the sentence
+  about `Segmentation.txt` was reworded as above. No specification, threshold or number was changed.
 - **Not changed.** `src/formcheck/rules.py`, `demo/config.json`, the demo and `results/SUMMARY.md` are as before.
   Neither candidate is deployed.
