@@ -175,6 +175,16 @@ errors get flagged. After the per-exercise camera change (Amendment 3) the sampl
 reps, no console errors, and each exercise's rule panel names its source camera (17 for arm abduction, arm VW,
 push-up, leg abduction; 18 for lunge and squat).
 
+**Accuracy exploration (Amendment 4: exploratory, made after all original test results were known; nothing is deployed).**
+Seven candidate changes were each designed on development persons 1–3, written down, and then run once on the test
+persons ([results/amendment4/SUMMARY.md](results/amendment4/SUMMARY.md), [docs/prereg.md](docs/prereg.md) sections
+4.1–4.12). Rules, thresholds, the demo and every number above are unchanged. A per-session baseline from the first three
+reps gave no reliable gain. A lunge rule on the front shin (the leg the dataset's incorrect lunges actually differ in)
+raised MediaPipe within-person AUROC on the side camera from 0.42 to 0.92 [0.90, 0.96], but only to 0.69 from the front
+camera. MediaPipe 3D world landmarks did not help. A rep-counter threshold relative to the person's own rep size cut the
+mean count error on the demo cameras from 1.95 to 1.34 reps per set (difference −0.61 [−1.02, −0.25]), almost all of it
+from arm abduction, and it was not a blind prediction. These are leads that need new persons to confirm, not results.
+
 ## Reproduce the evaluation
 
 Tested on Windows 11, Python 3.12, CPU only. Requires Python >= 3.12 (`requirements-lock.txt` pins numpy 2.5.5, which

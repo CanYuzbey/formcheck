@@ -143,6 +143,16 @@ half-profile, not the side view the page asks for. We left this visible. The cli
 of the six AUROC values the demo uses, 0.80, and the same camera as the squat calibration), which is not the same as
 flagging errors. After the per-exercise camera change the clip was re-run in the browser: again 11 of 11 reps.
 
+**Accuracy exploration (Amendment 4: exploratory, made after all original test results were known; nothing is deployed).**
+Seven candidate changes were each designed on development persons 1–3, written down, and then run once on the test
+persons (`results/amendment4/SUMMARY.md`, `docs/prereg.md` sections
+4.1–4.12). Rules, thresholds, the demo and every number above are unchanged. A per-session baseline from the first three
+reps gave no reliable gain. A lunge rule on the front shin (the leg the dataset's incorrect lunges actually differ in)
+raised MediaPipe within-person AUROC on the side camera from 0.42 to 0.92 [0.90, 0.96], but only to 0.69 from the front
+camera. MediaPipe 3D world landmarks did not help. A rep-counter threshold relative to the person's own rep size cut the
+mean count error on the demo cameras from 1.95 to 1.34 reps per set (difference −0.61 [−1.02, −0.25]), almost all of it
+from arm abduction, and it was not a blind prediction. These are leads that need new persons to confirm, not results.
+
 **Not done:** no patient data (KIMORE download failed), no MediaPipe "heavy" comparison, no home or phone videos, no
 evaluation of the demo's camera-placement guidance or of the visibility gate, no clinical review of rules, thresholds or
 Turkish texts.
