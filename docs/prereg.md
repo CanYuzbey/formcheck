@@ -192,7 +192,7 @@ knowing which frozen rules failed on test persons, so the test persons are no lo
 - **Dev evidence is one person.** Only person 2 has correct and incorrect lunges (10 and 10); person 1 has no lunge.
   With MediaPipe the signal is absent on dev: within-person AUROC of front-shin lean for person 2 is 0.58 (camera 17)
   and 0.57 (camera 18) in 2D, 0.57 in 3D world, against 0.99 for the mocap projection into camera 18. MediaPipe's
-  maximum front-shin lean in person 2's correct reps is about 37-45 deg where mocap 2D gives 13 deg. Expectation
+  maximum front-shin lean in person 2's correct reps on camera 18 is about 37-45 deg where mocap 2D gives 13 deg. Expectation
   before the run: the rule works on mocap and does not work on MediaPipe.
 - **Test run.** Lunge only, all 7 inputs; primary input MediaPipe 2D camera 18 (side view, the demo's source camera).
   Primary arm: fixed dev-fitted threshold. Metrics: within-person AUROC with CI for the frozen and the new rule on the
@@ -201,3 +201,29 @@ knowing which frozen rules failed on test persons, so the test persons are no lo
 - **Planned next, not run.** A per-frame statistic that is less sensitive to single bad frames than the maximum (for
   example shin lean at the frame of deepest front-knee flexion) needs the MediaPipe landmarks, which are not in the
   per-rep cache. This was decided from the dev evidence above, before the test run of candidate B.
+
+#### 4.3 Results of the two test-person runs (2026-12-06, one run each, after commit `b8148f6`)
+Full tables: `results/amendment4/calib_test.md`, `results/amendment4/lunge_test.md`; summary with the frozen numbers
+alongside: `results/amendment4/SUMMARY.md`. Nothing was changed after seeing these numbers.
+- **Candidate A, per-video baseline: no reliable gain; one exception.** Primary arm (first 3 reps in time), MediaPipe
+  2D from the demo's source camera, mean Youden J over 6 exercises 0.21 -> 0.30. Per camera the change in mean J is
+  +0.06 [-0.03, 0.14] (camera 17) and +0.03 [-0.07, 0.12] (camera 18): both intervals include 0. The exception is
+  push-up on camera 17: specificity 0.60 -> 1.00 at unchanged sensitivity 0.77 (J +0.40 [0.08, 0.75]); part of that
+  comes from dropping the 160 deg literature threshold, because the frozen results already show 0.71 / 0.76 for a
+  fixed dev-fitted threshold on the full set. Squat on camera 18, the case the hypothesis was built on: sensitivity
+  0.46 -> 0.64, specificity 0.83 -> 0.73, J +0.08 [-0.07, 0.19]; this is a move along the ROC curve, not a clear
+  gain, and the dev estimate (J -0.05 -> 0.54) did not replicate. Arm abduction, arm VW and leg abduction: no gain.
+  The supervised arm (first 3 correct reps) is no better (mean J 0.27 -> 0.34). On mocap inputs the mean change is
+  +0.02 to +0.06 with intervals that include 0.
+- **Candidate B, lunge `front_knee_over_ankle`: the ranking is fixed, the MediaPipe threshold is not usable.**
+  Within-person AUROC, frozen rule -> new rule on the same reps: mocap 3D 0.58 -> 0.97 [0.93, 1.00]; mocap 2D camera 18
+  0.46 -> 0.93 [0.88, 0.97]; MediaPipe 2D camera 18 0.42 -> 0.68 [0.55, 0.82] (paired difference +0.26 [0.04, 0.50]);
+  MediaPipe 2D camera 17 0.40 -> 0.67 [0.62, 0.72]. So the simulated error is mainly the front knee travelling
+  forward, and MediaPipe keeps part of the signal (more than the dev person suggested). At the dev-fitted threshold
+  the rule is useful on mocap 3D (sensitivity 0.58, specificity 0.98) but not on MediaPipe 2D camera 18 (0.98 / 0.15:
+  it flags nearly every rep), because the threshold was fitted on one dev person whose MediaPipe scores did not
+  separate. The pre-registered Fisher test calls the rule supported on MediaPipe camera 18 (p = 0.009); with
+  specificity 0.15 that verdict has no practical value. Adding the per-video baseline to the new rule did not help
+  (MediaPipe camera 18: J -0.08 [-0.14, -0.02]).
+- **Not changed.** `src/formcheck/rules.py`, `demo/config.json`, the demo and `results/SUMMARY.md` are as before.
+  Neither candidate is deployed.

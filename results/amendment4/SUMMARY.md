@@ -1,0 +1,39 @@
+# Amendment 4 summary (exploratory, 2026-12-06)
+
+Made after the original test results were known (docs/prereg.md, Amendment 4). The frozen results in
+`results/SUMMARY.md` are unchanged and are repeated here in the "frozen" columns. Test persons 4-10, one run per
+candidate. 95% CI: person bootstrap, 2,000 resamples, seed 0. J = sensitivity + specificity - 1.
+
+## Candidate A: per-video baseline (median score of the first 3 reps in time), MediaPipe 2D, demo source camera
+
+"frozen" = `results/SUMMARY.md`, all test reps. "before" = same frozen rule and threshold on the reps left after
+removing the 3 calibration reps of each video. "after" = baseline-relative threshold fitted on dev persons.
+
+| Exercise | camera | sens / spec frozen (all reps) | sens / spec before | sens / spec after | J before -> after | difference in J [95% CI] | within-person AUROC frozen (all reps) | before / after |
+|---|---|---|---|---|---|---|---|---|
+| Ex1 arm abduction | 17 | 0.53 / 0.64 | 0.53 / 0.64 | 0.54 / 0.59 | 0.17 -> 0.13 | -0.03 [-0.24, 0.15] | 0.60 [0.46, 0.71] | 0.56 / 0.56 |
+| Ex2 arm VW | 17 | 0.30 / 0.59 | 0.30 / 0.71 | 0.13 / 0.88 | 0.01 -> 0.01 | -0.00 [-0.21, 0.28] | 0.49 [0.38, 0.55] | 0.63 / 0.63 |
+| Ex3 push-up | 17 | 0.71 / 0.52 | 0.77 / 0.60 | 0.77 / 1.00 | 0.37 -> 0.77 | +0.40 [0.08, 0.75] | 1.00 [1.00, 1.00] | 1.00 / 1.00 |
+| Ex4 leg abduction | 17 | 0.57 / 0.90 | 0.57 / 0.90 | 0.63 / 0.84 | 0.47 -> 0.47 | -0.00 [-0.30, 0.22] | 0.84 [0.74, 0.96] | 0.85 / 0.86 |
+| Ex5 lunge | 18 | 0.32 / 0.57 | 0.29 / 0.65 | 0.26 / 0.80 | -0.06 -> 0.07 | +0.12 [0.03, 0.23] | 0.42 [0.23, 0.56] | 0.50 / 0.50 |
+| Ex6 squat | 18 | 0.46 / 0.87 | 0.46 / 0.83 | 0.64 / 0.73 | 0.29 -> 0.37 | +0.08 [-0.07, 0.19] | 0.80 [0.69, 0.93] | 0.81 / 0.81 |
+| **Mean of 6** | | | | | **0.21 -> 0.30** | camera 17, all 6 exercises: +0.06 [-0.03, 0.14]; camera 18: +0.03 [-0.07, 0.12] | | |
+
+Reading: no reliable gain overall. Push-up specificity is the one clear improvement. The lunge row is a rule at
+chance; its change means nothing. Squat trades specificity for sensitivity.
+
+## Candidate B: lunge rule, frozen `rear_knee_90` vs new `front_knee_over_ankle` (front-shin lean), fixed threshold
+
+| input | within-person AUROC frozen | within-person AUROC new | difference [95% CI] | sens / spec frozen | sens / spec new | Fisher p, supported |
+|---|---|---|---|---|---|---|
+| mocap 3D | 0.58 [0.33, 0.79] | 0.97 [0.93, 1.00] | +0.38 [0.19, 0.64] | 0.41 / 0.57 | 0.58 / 0.98 | <0.001, yes |
+| mocap 2D cam17 | 0.45 [0.31, 0.58] | 0.79 [0.73, 0.85] | +0.35 [0.22, 0.49] | 0.25 / 0.66 | 0.29 / 1.00 | <0.001, yes |
+| mocap 2D cam18 | 0.46 [0.27, 0.64] | 0.93 [0.88, 0.97] | +0.47 [0.29, 0.68] | 0.21 / 0.65 | 0.69 / 0.85 | <0.001, yes |
+| MediaPipe 2D cam17 | 0.40 [0.25, 0.53] | 0.67 [0.62, 0.72] | +0.27 [0.16, 0.43] | 0.45 / 0.40 | 0.60 / 0.57 | 0.057, no |
+| MediaPipe 2D cam18 (demo camera) | 0.42 [0.23, 0.56] | 0.68 [0.55, 0.82] | +0.26 [0.04, 0.50] | 0.32 / 0.57 | 0.98 / 0.15 | 0.009, yes |
+| MediaPipe 3D world cam17 | 0.35 [0.21, 0.47] | 0.64 [0.48, 0.79] | +0.29 [0.07, 0.53] | 0.54 / 0.29 | 0.05 / 0.97 | 0.676, no |
+| MediaPipe 3D world cam18 | 0.38 [0.21, 0.52] | 0.72 [0.58, 0.84] | +0.34 [0.11, 0.55] | 0.32 / 0.53 | 0.71 / 0.56 | 0.003, yes |
+
+Reading: the new rule ranks correctly on every input and nearly perfectly on mocap. On MediaPipe 2D from the demo
+camera the dev-fitted threshold flags almost every rep (specificity 0.15), so the rule cannot be deployed as it is.
+Full tables, the supervised calibration arm and the baseline arm of the new rule: `calib_test.md`, `lunge_test.md`.
