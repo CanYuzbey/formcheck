@@ -147,5 +147,5 @@ far in the set). frozen = the demo's streaming counter with its fixed threshold 
 
 Reading: G helped on the demo cameras, and the gain is almost all arm abduction, where the frozen threshold of 10
 degrees over-counts on new persons. The frozen table already shows 2.00 for the same counter at 20 degrees, so a
-better-chosen fixed threshold would recover most of it. G cannot fix under-counts (push-up, leg abduction) and made
+better-chosen fixed threshold would recover most of it. Post hoc from frozen numbers: arm abduction at 20 degrees and the rest as frozen gives a mean of 1.51 (frozen 1.95, G 1.34). Dev gave no evidence for the arm-abduction gain, and the frozen row was known before G was designed. G cannot fix under-counts (push-up, leg abduction) and made
 arm abduction from the side camera slightly worse.

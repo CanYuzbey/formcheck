@@ -594,3 +594,23 @@ the frozen E2-stream numbers (asserted). 38 sets, 7 test persons. The frozen res
   configuration was picked from 16 on three dev persons. Only MediaPipe inputs were evaluated, with annotated reps
   rebuilt from the cache (4.11). The counting window is derived from the annotations, as in E2. No JavaScript port
   exists; nothing is deployed.
+
+**Additions to 4.12 after the run (2026-12-07; the text of 4.11 and the results above are unchanged, no further
+test-person run).**
+- *Where the gain came from, against what dev predicted.* 4.11 motivated G with leg abduction and lunge. On their
+  demo cameras leg abduction did not change and lunge changed in one set. The gain is arm abduction on camera 17,
+  where the dev error was zero at every threshold, so dev gave no evidence for it. The frozen E2-stream row for this
+  exercise (MAE 4.67 at 10 degrees, 2.00 at 20 degrees) had been read before G was designed. The arm-abduction gain
+  is therefore not a blind prediction.
+- *Fixed-threshold alternative, post hoc, from frozen numbers only (no interval, no new run).* With arm abduction at
+  20 degrees and the other five exercises as frozen, the demo-camera mean count MAE is (2.00 + 1.17 + 2.00 + 3.00 +
+  0.86 + 0.00) / 6 = 1.51, against 1.95 frozen and 1.34 for G. Both this tie-break change and G are informed by the
+  test persons and would need fresh persons to confirm.
+- *Dev error script.* The per-threshold dev grid quoted in 4.11 (leg abduction 3.8, 1.4, 3.6, 7.0) and "every grid
+  value gave zero error" for arm abduction came from a script that was not in the repository. It is now
+  `eval/a4_reps_errors_dev.py`, output in `results/amendment4/reps_errors_dev.txt`; the pointer to `reps_dev.txt`
+  in 4.11 for that grid should read `reps_errors_dev.txt`.
+- *Dev runs restricted to dev videos.* The first version of the dev grid in `eval/a4_reps.py` computed the 16
+  configurations on every video and kept only dev persons afterwards; no test number was printed or read. It now
+  computes on dev videos only, and `reps_dev.txt` is identical after the change.
+- *Test suite.* `pytest`: 82 passed, 1 skipped, after all Amendment 4 files were added.

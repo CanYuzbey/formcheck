@@ -94,10 +94,10 @@ def dev():
     grid = [(f, a, fl) for fl in ('frozen', 10) for a in ('median', 'max') for f in (0.3, 0.4, 0.5, 0.6)]
     tabs = {}
     for src in ('mp_c17', 'mp_c18'):
-        base = per_set(src, frozen_counter(src)); base = base[base.person.isin(DEV_PERSONS)]
+        base = per_set(src, frozen_counter(src), DEV_PERSONS)
         tabs[src, 'frozen counter'] = base
         for g in grid:
-            d = per_set(src, cand_counter(src, *g)); tabs[src, g] = d[d.person.isin(DEV_PERSONS)]
+            tabs[src, g] = per_set(src, cand_counter(src, *g), DEV_PERSONS)
     print('DEV persons: count MAE per exercise (window), mean of 6, per camera; then mean over both cameras')
     rows = []
     for cfg in ['frozen counter'] + grid:
