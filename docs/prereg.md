@@ -243,3 +243,32 @@ these numbers; wording edits to 4.1-4.2 are listed at the end of this section.
   about `Segmentation.txt` was reworded as above. No specification, threshold or number was changed.
 - **Not changed.** `src/formcheck/rules.py`, `demo/config.json`, the demo and `results/SUMMARY.md` are as before.
   Neither candidate is deployed.
+
+#### 4.4 Candidate C: lunge `front_knee_over_ankle` with a swap-proof bottom-phase statistic (specified before its test run)
+Written after the test results of candidates A and B (4.3) were known. The plan to replace the per-rep maximum by a
+sturdier per-frame statistic was recorded in 4.2 before candidate B's test run; the choice of the statistic below was
+made afterwards, on dev persons only. The test persons have now been used once for the same rule idea (candidate B),
+so this run is less independent than B's.
+- **Data.** MediaPipe landmarks of the release `landmarks-v1` (`mp_full_landmarks.zip`, SHA-256 checked against
+  Amendment 3: `496f624f...3e9d5`). Only the two dev lunge videos were opened for the design. The raw mocap joints are
+  still not available, so candidate C is evaluated on the four MediaPipe inputs only.
+- **Hypothesis.** On MediaPipe the per-rep maximum of the front-shin lean is corrupted by frames in which the pose
+  model swaps the left and right leg (seen in the side view of dev person 2: the two shank angles jump between about
+  5 deg and 50 deg from one frame to the next). A statistic that ignores leg identity per frame and is a median over
+  the bottom of the lunge recovers the signal that mocap shows.
+- **Definition (`eval/a4_lunge_frames.py`, S3).** Per frame: front = the smaller, rear = the larger of the two shank
+  angles from vertical. Bottom phase = the frames of the rep in which the rear angle is in its top quartile. Score
+  (higher = worse) = median front angle over the bottom phase, in degrees. Threshold: Youden on dev persons 2 and 3,
+  per input. Rule meaning and source (S6) are those of candidate B.
+- **Dev evidence (41 dev lunge reps, persons 2 and 3).** Three statistics were compared: S1 swap-proof maximum, S2
+  90th percentile, S3 bottom-phase median. Agreement with the mocap front-shin lean of the same reps (Spearman, no
+  label used), MediaPipe 2D camera 18: candidate B 0.52, S1 0.73, S2 0.87, S3 0.93; camera 17: 0.91, 0.93, 0.97, 0.96.
+  Within-person AUROC of person 2, camera 18: B 0.57, S1 0.70, S2 0.75, S3 0.98; camera 17: 0.58, 0.65, 0.75, 0.86.
+  S3 was chosen for the 2D inputs, which are the product's input. On the 3D world landmarks S2 agrees with mocap
+  slightly better than S3 (0.82 vs 0.84 camera 18, 0.90 vs 0.78 camera 17); S3 is used there too, one statistic for
+  all inputs. Dev threshold for MediaPipe 2D camera 18: 10.2 deg (person 2: median 4.9 deg correct, 26.2 deg
+  incorrect). The threshold still rests on one person with both classes.
+- **Test run.** Lunge only; inputs MediaPipe 2D cameras 17 and 18 and MediaPipe 3D world cameras 17 and 18; primary
+  input MediaPipe 2D camera 18. One arm, fixed dev-fitted threshold (no per-video baseline: it did not help candidate
+  B). Metrics on the same reps: within-person AUROC with CI for the frozen rule, candidate B and candidate C; paired
+  differences C - frozen and C - B; sensitivity and specificity of C with CI; the pre-registered Fisher test and CMH.
