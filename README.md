@@ -9,7 +9,7 @@ Built for *AI for Medicine: A Global Student Hackathon on the Future of Care* (D
 - **Live demo (no install):** https://canyuzbey.github.io/formcheck/ (sample clip starts with one click; camera optional). Source: `demo/index.html`.
 - **Evaluation results:** [results/SUMMARY.md](results/SUMMARY.md) (generated), details in `results/*.json`, `results/e1_angles.md`.
 - **Pre-registered protocol:** [docs/prereg.md](docs/prereg.md) (commit `4cb38ae`); rules frozen in commit `3c8b0b1`;
-  first test-person result in commit `d5aadc5` (13:18, 13:19 and 13:21 UTC on 2026-12-06; no git tags exist). Commit
+  first test-person result in commit `d5aadc5` (13:18, 13:19 and 13:21 UTC on 2026-12-06; no pre-registration tags exist; the only tag, `landmarks-v1`, marks the landmark release). Commit
   order is our only evidence that the rules were frozen before test results; it cannot prove that test data were not
   looked at earlier.
 - **Rule registry and sources:** [docs/rules.md](docs/rules.md), [src/formcheck/rules.py](src/formcheck/rules.py).
@@ -101,7 +101,7 @@ What this shows:
 - **Fixed thresholds miss many incorrect reps.** At the deployed thresholds, squat on camera 18 has sensitivity 0.45
   (20/44), specificity 0.87. Two causes are both present: (a) people differ in their baseline score (squat, camera 18:
   median score of correct reps ranges from 0.285 to 0.486 across the 9 persons with squat data, 0.285 to 0.427 across the
-  test persons), and (b) the view: the same person scores lower in the half-profile block than in the side-view block
+  test persons; computed from `results/cache/features_mp_c18.pkl`, no results file lists the per-person medians), and (b) the view: the same person scores lower in the half-profile block than in the side-view block
   (correct reps only, all 9 persons including dev persons 1-3: lower in 8 of 9, by 0.03 to 0.21, and higher by 0.05 in person 8). Within the side view alone the
   median score of correct reps still ranges from 0.31 to 0.54 across the 9 persons. So one threshold for everybody
   fits some people, and some views, much better than others.
@@ -136,7 +136,9 @@ Overall median 4.8°, MAE 8.4°, 90th percentile 15.7°. On camera 17, MAE is 6.
 half-profile and 10.4° in profile; profile sessions are all push-ups, so view and exercise are confounded there
 (within arm and leg abduction, half-profile is also worse than front). Error is larger for landmarks MediaPipe marks
 as poorly visible (14.6% of angle-frames have a landmark with visibility < 0.5). Room lights on/off made no difference
-on camera 17 (MAE 7.0° both). A pose was detected in every frame. Mocap joint centres and MediaPipe landmarks are not
+on camera 17 (MAE 7.0° both), but on camera 18 MAE is 11.0° with lights off against 9.2° with lights on; the comparison is
+not adjusted for exercise or view, which are distributed differently between the lighting sessions (e.g. lunge: 20 reps
+with lights off, 154 on). A pose was detected in every frame. Mocap joint centres and MediaPipe landmarks are not
 defined identically (e.g. hip joint centre vs surface landmark), so part of this error is definitional.
 
 **E2: repetition counting** (one set = one video, held-out persons). The primary counting window (1 s before the first
@@ -160,7 +162,7 @@ from `demo/index.html` and run under Node on the cached MediaPipe landmarks of t
 the Python pipeline the per-frame signals differ by at most 8.8e-10, rule scores by 2.9e-10, and rep counts and rep
 frames are identical for all 6 exercises ([results/js_parity.json](results/js_parity.json)). (2) *Browser:* the page
 processes the sample clip frame by frame (deterministic seeking, not real-time playback) and counts 11 of 11 reps; a
-second run in the same page changed three rep scores by 0.01 (MediaPipe keeps tracking state between runs). The page
+second run in the same page changed three rep scores by 0.01 (MediaPipe keeps tracking state between runs; not logged). The page
 runs MediaPipe on a downscaled copy of the clip, so its scores differ slightly from Python on the original video.
 (3) *What it shows:* at the fixed squat threshold 0.559 no rep of the clip is flagged (Python scores on the original
 video 0.29–0.54), although the incorrect reps score higher than the correct ones (within the clip: 5 of the 6 incorrect
@@ -175,7 +177,8 @@ push-up, leg abduction; 18 for lunge and squat).
 
 ## Reproduce the evaluation
 
-Tested on Windows 11, Python 3.12, CPU only.
+Tested on Windows 11, Python 3.12, CPU only. Requires Python >= 3.12 (`requirements-lock.txt` pins numpy 2.5.5, which
+needs it).
 
 ```
 git clone https://github.com/CanYuzbey/formcheck && cd formcheck
@@ -185,7 +188,8 @@ pip install -e . pytest
 pytest -q                         # the JS parity test needs Node.js and the cached landmarks; it skips otherwise
 ```
 
-Data (not redistributed here; CC BY-NC 4.0, non-commercial research use):
+Data (the raw dataset is not included; CC BY-NC 4.0, non-commercial research use. The committed feature tables
+`results/cache/*.pkl`, the demo clip and the landmark release are derived from REHAB24-6 and are CC BY-NC 4.0 derivatives):
 
 1. Download REHAB24-6 from Zenodo, doi:[10.5281/zenodo.13305826](https://doi.org/10.5281/zenodo.13305826):
    `Segmentation.csv`, the 30 fps `2d_joints` and `3d_joints` folders, and `videos.zip`.
@@ -212,7 +216,7 @@ are a release asset: https://github.com/CanYuzbey/formcheck/releases/tag/landmar
 python eval/run_all.py             # E1-E3 from the cached landmarks
 ```
 
-Tested on a fresh clone of commit `e04d893` (Windows 11, Python 3.12, CPU): `pip install -r requirements-lock.txt -e .`,
+Tested on a fresh clone of commit `e04d893` (Windows 11, Python 3.12, CPU; no log of this run is committed): `pip install -r requirements-lock.txt -e .`,
 asset downloaded and SHA-256 checked, `python eval/run_all.py` exited 0 and `git diff` was empty afterwards, i.e. every
 committed results file, `results/SUMMARY.md` and `demo/config.json` was reproduced byte-identically. A separate fresh
 clone with the lock file gave `pytest`: 82 passed, 1 skipped (JS parity skips without the landmark cache). Changes made
@@ -231,8 +235,8 @@ python eval/run_all.py --extract   # MediaPipe over 130 videos (~1-1.5 h on 8 CP
 everything else is deterministic (a second run in the same environment gives byte-identical JSON). Exact library
 versions are in `requirements-lock.txt` (`pip install -r requirements-lock.txt`). Against the mocap E3 numbers committed earlier
 (`d5aadc5`), rules and logistic regression reproduce exactly; gradient boosting differs by up to 0.008 AUROC in one
-exercise (arm abduction, LOSO). The cause is likely different library versions; this was not verified. Per-rep feature tables are committed in `results/cache/*.pkl`,
-so E3 can be re-run without the videos: `python eval/e3_correctness.py results/cache/features_mp_c17.pkl mp_c17`.
+exercise (arm abduction, LOSO). The cause is likely different library versions; this was not verified. Per-rep feature tables are committed in `results/cache/*.pkl` (they need **pandas >= 3** to load; `pd.read_pickle`
+fails on pandas 2.x), so E3 can be re-run without the videos: `python eval/e3_correctness.py results/cache/features_mp_c17.pkl mp_c17`.
 
 | Step | Script | What it measures |
 |---|---|---|
@@ -303,7 +307,7 @@ Serve locally: `python -m http.server -d demo 8000` → http://localhost:8000. H
 - The pre-registered Fisher test, the paired comparison and the streaming-counter evaluation were added after the
   first full results; the demo counter's smoothing was added after seeing its test-person error (Amendment 2); the
   demo's per-exercise source camera was chosen after the results were known (Amendment 3).
-- Pre-registration rests on commit order only (no tags; commits minutes apart).
+- Pre-registration rests on commit order only (no pre-registration tags; commits minutes apart).
 - No physiotherapist or clinician has reviewed the rules, thresholds or Turkish feedback texts.
 - Rule sources: S3 (leg abduction) and S2 (lunge) support their rules; the squat cue is not supported by S1; the
   push-up 160° is our own threshold; the arm rules are not in the cited S4 leaflet (levels 2 and 3 not checked).

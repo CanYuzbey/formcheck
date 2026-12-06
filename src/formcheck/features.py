@@ -29,7 +29,7 @@ def frame_angles(J, dim=3):
         out[f'{s}_shoulder'] = angle_at(J[f'{s}_hip'], J[f'{s}_shoulder'], J[f'{s}_elbow'])
         out[f'{s}_bodyline'] = angle_at(J[f'{s}_shoulder'], J[f'{s}_hip'], J[f'{s}_ankle'])
         out[f'{s}_tibia_lean'] = angle_to_vertical(J[f'{s}_ankle'], J[f'{s}_knee'], up=up)
-        # thigh vs trunk axis (hip abduction/flexion combined, 0 = aligned with trunk downward)
+        # thigh vs trunk axis (hip abduction/flexion combined; about 180 deg when standing upright, smaller when the hip flexes or abducts)
         out[f'{s}_thigh_trunk'] = angle_at(shc, J[f'{s}_hip'], J[f'{s}_knee'])
         shank = np.linalg.norm(J[f'{s}_knee'] - J[f'{s}_ankle'], axis=-1)
         # horizontal knee-ankle offset normalised by shank length
@@ -40,7 +40,7 @@ def frame_angles(J, dim=3):
         arm = np.linalg.norm(J[f'{s}_shoulder'] - J[f'{s}_elbow'], axis=-1) + np.linalg.norm(J[f'{s}_elbow'] - J[f'{s}_wrist'], axis=-1)
         dy = (J[f'{s}_wrist'][:, 1] - J[f'{s}_shoulder'][:, 1]) * (1 if dim == 3 else -1)
         out[f'{s}_wrist_height'] = dy / np.where(arm == 0, np.nan, arm)
-    out['trunk_lateral'] = np.abs(out['trunk_lean'])  # placeholder kept for API symmetry
+    out['trunk_lateral'] = np.abs(out['trunk_lean'])  # duplicate of trunk_lean (abs of an already unsigned angle); kept for API symmetry, so the ML baselines see this feature twice
     return out
 
 

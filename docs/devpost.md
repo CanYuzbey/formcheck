@@ -65,9 +65,9 @@ correct/incorrect label shown next to FormCheck's verdict for every repetition.
 ## Evaluation
 Everything below is reproducible with one command (`python eval/run_all.py`) from public data; the protocol was
 pre-registered and the rules frozen (commits `4cb38ae`, `3c8b0b1`) before the first held-out result was committed
-(`d5aadc5`). The three commits are minutes apart and untagged; commit order is our only evidence and cannot prove that
+(`d5aadc5`). The three commits are minutes apart and carry no pre-registration tags; commit order is our only evidence and cannot prove that
 test data were not looked at earlier. With the precomputed landmarks from our GitHub release, a fresh clone of commit `e04d893` reproduced
-every committed results file byte-identically without the videos. Changes made later are listed as dated amendments in
+every committed results file byte-identically without the videos (no log of this run is committed). Changes made later are listed as dated amendments in
 `docs/prereg.md`, including three made after seeing test metrics (rep boundaries for IoU; smoothing in the demo's
 streaming counter; the demo's per-exercise source camera) and the pre-registered Fisher test, which we ran late.
 
@@ -124,7 +124,8 @@ data); all 5 are ranked perfectly, so the bootstrap CI is degenerate, not a sign
 lean 1.4/2.3, hip 3.5/3.5, knee 3.9/5.5, shoulder 7.0/7.0, elbow 6.5/8.2 (camera 17/18); overall median 4.8, MAE 8.4,
 90th percentile 15.7. Error is larger in side views (camera 17 MAE: front 6.5, half-profile 7.6, profile 10.4; profile
 sessions are all push-ups, so view and exercise are confounded) and for elbow and shoulder (90th percentile up to 36).
-Lights on/off did not change error on camera 17.
+Lights on/off did not change error on camera 17 (MAE 7.0 both) but did on camera 18 (11.0 off, 9.2 on; not adjusted for
+exercise or view).
 
 **E2 - repetition counting.** Mean absolute count error per set (~20 reps), counting window derived from the
 annotations (optimistic) [full video]: 2.59 [2.85] (camera 17) and 2.99 [3.21] (camera 18) with MediaPipe, 1.62
@@ -135,7 +136,7 @@ development people: 2.61 [2.71] on camera 18, 2.79 [3.08] on camera 17 (explorat
 
 **Demo check.** The demo's JavaScript, extracted from the page and run under Node on the same landmarks as the
 Python pipeline, matches it to 8.8e-10 (signals) and 2.9e-10 (rule scores) with identical rep counts. In the browser
-the sample clip is processed frame by frame and all 11 reps are counted (a second run changed three scores by 0.01).
+the sample clip is processed frame by frame and all 11 reps are counted (a second run changed three scores by 0.01; not logged).
 At the fixed squat threshold (0.559) it flags none of the 6 incorrect reps (Python scores on the original video
 0.29-0.54), even though within the clip the incorrect reps score higher than the correct ones. All 11 clip reps are
 half-profile, not the side view the page asks for. We left this visible. The clip is a favourable case (third-highest
@@ -175,7 +176,7 @@ Turkish texts.
 - Several analyses were added after the first full results (Fisher test run late, paired comparison, streaming-counter
   evaluation); the streaming counter's smoothing was added after seeing its test error, and the demo's per-exercise
   source camera was chosen after the results were known. All listed in Amendments 2 and 3.
-- Pre-registration evidence is commit order only (no tags, commits minutes apart).
+- Pre-registration evidence is commit order only (no pre-registration tags, commits minutes apart).
 - No physiotherapist or clinician has reviewed the rules, thresholds or Turkish feedback texts.
 - Rule sources: leg abduction and lunge are supported by their sources; the squat cue is not supported by S1; the
   push-up 160 degrees is our own threshold; the arm rules are not in the cited shoulder leaflet.

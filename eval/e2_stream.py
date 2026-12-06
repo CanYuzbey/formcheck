@@ -7,9 +7,9 @@ between counts, both fixed a priori from the offline method's Savitzky-Golay win
 look-ahead) and do not interpolate NaNs. Frame drops in the browser are not modelled (the demo processes the sample
 clip frame by frame); the working side for leg abduction / lunge is the annotated one (the user selects it).
 Two min_depth choices per exercise and input:
-  (a) 'offline' = min_depth_dev of the offline counter in results/e2_reps.json (for mp_c18 this is what the demo uses);
+  (a) 'offline' = min_depth_dev of the offline counter in results/e2_reps.json (the demo uses the values of each exercise's source camera, see SOURCE_CAMERA in eval/export_demo_config.py);
   (b) 'stream_dev' = picked on development persons 1-3 for that streaming counter (lowest mean |count error|, GRID,
-      ties -> smallest). For 'smoothed' on mp_c18 this is the demo's stream_min_depth (eval/export_demo_config.py).
+      ties -> smallest). For 'smoothed' this is the demo's stream_min_depth for the exercises whose source camera is that input (eval/export_demo_config.py).
 Test persons 4-10 are reported.
 Usage: python eval/e2_stream.py [3d mp_c17 mp_c18 ...]"""
 import sys, os, json
@@ -80,7 +80,7 @@ def to_md(res):
     lines = ['# E2-stream: demo streaming rep counter vs offline counter (test persons 4-10; exploratory)', '',
              'Streaming = port of the browser counter; smoothed = current demo (0.3 s causal moving average, 1.0 s minimum '
              'period, fixed a priori), raw = earlier demo (no smoothing, no minimum period). Frame drops not modelled. '
-             'min_depth (a) = offline counter\'s dev pick (results/e2_reps.json; for mp_c18 = what the demo uses), '
+             'min_depth (a) = offline counter\'s dev pick (results/e2_reps.json; the demo uses the values of each exercise's source camera), '
              '(b) = dev pick for the streaming counter. Window = 1 s before first to 1 s after last annotated rep '
              '(derived from annotations, optimistic); full video given alongside.', '']
     cols = ('min_depth', 'count_mae', 'exact', 'within1', 'count_mae_full_video', 'mean_iou')

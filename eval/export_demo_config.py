@@ -1,6 +1,6 @@
 """Write demo/config.json from the evaluation results, so the demo uses the measured thresholds, not hand-typed ones.
 Per exercise: frozen rule + its deployed threshold on MediaPipe 2D angles from the lab camera whose view matches the
-placement the demo recommends for that exercise (SOURCE_CAMERA below, fixed a priori; literature value, or the
+placement the demo recommends for that exercise (SOURCE_CAMERA below, chosen knowing the per-camera results, Amendment 3; literature value, or the
 value calibrated on dev persons 1-3), the test-person within-person AUROC of that arm, and the rep-count min_depth
 chosen on dev persons in E2 (min_depth: offline counter, eval/e2_reps.py; stream_min_depth: the demo's streaming
 counter, eval/e2_stream.py 'smoothed' variant, dev persons 1-3 - this is the one the demo uses). 'validated' = lower end of the 95% CI of the test AUROC > 0.5.
@@ -105,6 +105,8 @@ def sample_reps():
 
 
 def main():
+    if hasattr(sys.stdout, 'reconfigure'):  # Turkish text below: do not crash on a cp1252 / piped stdout (Windows)
+        sys.stdout.reconfigure(encoding='utf-8')
     fisher = json.load(open('results/e3_fisher.json', encoding='utf-8'))  # pre-registered rule-level test (raw p < 0.05, right direction)
     e2all = json.load(open('results/e2_reps.json', encoding='utf-8'))
     e2sall = json.load(open('results/e2_stream.json', encoding='utf-8'))

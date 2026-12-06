@@ -33,11 +33,11 @@ Dev-trained ML sees the same 3 persons as the rules. LOSO ML also trains on the 
 | Exercise | mocap 3D | mocap 2D cam17 | mocap 2D cam18 | MediaPipe 2D cam17 | MediaPipe 2D cam18 | MediaPipe 3D world cam17 (exploratory) | MediaPipe 3D world cam18 (exploratory) |
 |---|---|---|---|---|---|---|---|
 | Ex1 arm abduction | 0.84 / 0.30 | 0.95 / 0.20 | 0.33 / 0.68 | 0.53 / 0.64 | 0.71 / 0.50 | 0.14 / 0.84 | 0.81 / 0.34 |
-| Ex2 arm VW | 0.56 / 0.31 | 0.35 / 0.59 | 0.57 / 0.47 | 0.30 / 0.59 | 0.46 / 0.57 | 0.48 / 0.50 | 0.65 / 0.47 |
-| Ex3 push-up | 0.88 / 0.48 | 0.82 / 0.72 | 0.56 / 1.00 | 0.71 / 0.52 | 0.29 / 1.00 | 0.77 / 0.04 | 0.68 / 0.64 |
-| Ex4 leg abduction | 0.41 / 0.83 | 0.27 / 0.93 | 0.86 / 0.58 | 0.57 / 0.90 | 0.47 / 0.85 | 0.67 / 0.78 | 0.33 / 0.93 |
-| Ex5 lunge | 0.41 / 0.57 | 0.25 / 0.66 | 0.21 / 0.65 | 0.45 / 0.40 | 0.32 / 0.57 | 0.54 / 0.29 | 0.32 / 0.53 |
-| Ex6 squat | 0.84 / 0.81 | 0.59 / 0.83 | 0.66 / 0.86 | 0.50 / 0.95 | 0.46 / 0.87 | 0.29 / 0.92 | 0.61 / 0.83 |
+| Ex2 arm VW | 0.56 / 0.31 | 0.35 / 0.59 | 0.57 / 0.47 | 0.30 / 0.59 | 0.45 / 0.57 | 0.48 / 0.50 | 0.65 / 0.47 |
+| Ex3 push-up | 0.88 / 0.48 | 0.82 / 0.72 | 0.56 / 1.00 | 0.71 / 0.52 | 0.29 / 1.00 | 0.76 / 0.04 | 0.68 / 0.64 |
+| Ex4 leg abduction | 0.41 / 0.83 | 0.27 / 0.93 | 0.86 / 0.58 | 0.57 / 0.90 | 0.47 / 0.86 | 0.67 / 0.78 | 0.33 / 0.93 |
+| Ex5 lunge | 0.42 / 0.57 | 0.25 / 0.66 | 0.22 / 0.65 | 0.45 / 0.40 | 0.32 / 0.57 | 0.54 / 0.29 | 0.32 / 0.53 |
+| Ex6 squat | 0.84 / 0.81 | 0.59 / 0.83 | 0.66 / 0.86 | 0.50 / 0.95 | 0.45 / 0.87 | 0.30 / 0.92 | 0.61 / 0.83 |
 
 ## E3: rule-level claims, Fisher exact test (pre-registered) with Holm and CMH
 
@@ -223,16 +223,16 @@ The functions frameSignals, countSignal, ruleScore, newState, step are extracted
 
 ## Demo configuration (demo/config.json)
 
-Each exercise takes its threshold, validation flag and streaming-counter parameter from the lab camera that films it from the view the demo recommends (eval/export_demo_config.py, SOURCE_CAMERA). This per-exercise mapping replaced an all-camera-18 choice after the first full results were known (prereg Amendment 3). validated = lower end of the 95% CI of the MediaPipe test AUROC > 0.5; exercises that are not validated get no feedback in the demo. source verified: true = cited wording checked, false = could not be verified, null = not re-checked (docs/rules.md).
+Each exercise takes its threshold, validation flag and streaming-counter parameter from the lab camera that films it from the view the demo recommends (eval/export_demo_config.py, SOURCE_CAMERA). This per-exercise mapping replaced an all-camera-18 choice after the first full results were known (prereg Amendment 3). validated = lower end of the 95% CI of the MediaPipe test AUROC > 0.5 AND the pre-registered Fisher verdict "supported"; exercises that are not validated get no feedback in the demo. source verified: true = cited wording supports the rule, false = it does not, null = partly (docs/rules.md).
 
 | exercise | rule | source camera | threshold | test AUROC [95% CI] | validated | sens / spec | stream min_depth | source verified |
 |---|---|---|---|---|---|---|---|---|
 | Ex1 arm abduction | keep_body_still | 17 | 5.242 (calibrated) | 0.60 [0.46, 0.71] | False | 0.53 / 0.64 | 10 | False |
 | Ex2 arm VW | full_arm_raise | 17 | -0.901 (calibrated) | 0.49 [0.38, 0.55] | False | 0.30 / 0.59 | 50 | False |
-| Ex3 push-up | straight_body_line | 17 | 0.0 (literature) | 1.00 [1.00, 1.00] | True | 0.71 / 0.52 | 50 | None |
+| Ex3 push-up | straight_body_line | 17 | 0.0 (literature) | 1.00 [1.00, 1.00] | False | 0.71 / 0.52 | 50 | None |
 | Ex4 leg abduction | no_trunk_lean | 17 | 13.98 (calibrated) | 0.84 [0.74, 0.96] | True | 0.57 / 0.90 | 15 | True |
-| Ex5 lunge | rear_knee_90 | 18 | 0.0 (literature) | 0.42 [0.23, 0.56] | False | 0.32 / 0.57 | 25 | None |
-| Ex6 squat | knee_over_ankle | 18 | 0.559 (calibrated) | 0.80 [0.69, 0.93] | True | 0.46 / 0.87 | 20 | None |
+| Ex5 lunge | rear_knee_90 | 18 | 0.0 (literature) | 0.42 [0.23, 0.56] | False | 0.32 / 0.57 | 25 | True |
+| Ex6 squat | knee_over_ankle | 18 | 0.559 (calibrated) | 0.80 [0.69, 0.93] | True | 0.45 / 0.87 | 20 | False |
 
 Push-up, camera 17: the AUROC of 1.00 [1.00, 1.00] rests on 5 test persons with both classes (person 5 has only incorrect push-up reps, person 7 has no push-up data); every one of them is ranked perfectly, so the bootstrap CI is degenerate and says nothing about uncertainty.
 
