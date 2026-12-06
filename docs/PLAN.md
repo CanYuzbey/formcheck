@@ -134,11 +134,11 @@ Data is not committed. `scripts/` documents where to download it and the expecte
 - R2. Şikayetvar, Sağlık Bakanlığı "fizik tedavi" complaints category (accessed 2026-12-06).
 - R3. Straub RK, Powers CM. A Biomechanical Review of the Squat Exercise: Implications for Clinical Practice. Int J Sports Phys Ther. 2024;19(4):490-501. PMID 38576836.
 - R4. Boyd J, Milton K. The Undervalued Lunge. NSCA Personal Training Quarterly 4(4):44-49.
-- R5. Černek A., Sedmidubský J., Budíková P. REHAB24-6: Physical Therapy Dataset for Analyzing Pose Estimation Methods. SISAP 2024, LNCS. doi:10.1007/978-3-031-75823-2_2. Data: doi:10.5281/zenodo.13305826.
+- R5. (authors to verify) REHAB24-6: Physical Therapy Dataset for Analyzing Pose Estimation Methods. SISAP 2024, LNCS. doi:10.1007/978-3-031-75823-2_2. Data: doi:10.5281/zenodo.13305826.
 - R6. FitnessGram 90° push-up test protocol (Cooper Institute).
 - R7. Google MediaPipe Pose Landmarker (BlazePose). Bazarevsky V. et al., BlazePose: On-device Real-time Body Pose tracking, arXiv:2006.10204 (2020).
 - R8. When Does Exercise-Specific Joint Selection Help? An Audit of Evaluation and Control Design. arXiv:2610.01188 (2026).
 - R9. Right for the Wrong Reasons? Hidden Shortcuts in Rehabilitation Exercise Assessment Datasets (submitted to IEEE JBHI, 2026). Code: github.com/Ihtesham-star/rehab-shortcut-audit.
 - R10. South Tees Hospitals NHS FT. Hip abduction in standing (patient leaflet).
 - R11. Capecci M. et al. The KIMORE dataset: KInematic assessment of MOvement and clinical scores for remote monitoring of physical REhabilitation. IEEE TNSRE 27(7), 2019. doi:10.1109/TNSRE.2019.2923060.
-- R12. Vakanski A. et al. A Data Set of Human Body Movements for Physical Rehabilitation Exercises. Data 3(1):2, 2018 (UI-PRMD).
+- R12. Vakanski A. et al. (verify) A Data Set of Human Body Movements for Physical Rehabilitation Exercises. Data 3(1):2, 2018 (UI-PRMD).

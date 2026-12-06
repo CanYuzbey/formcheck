@@ -5,3 +5,4 @@ models/*.task
 __pycache__/
 *.pyc
 results/raw/
+*.egg-info/
