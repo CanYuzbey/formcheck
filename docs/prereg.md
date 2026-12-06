@@ -6,6 +6,12 @@ they do not exist. The record is the commit history: this protocol is commit `4c
 Written after inspecting only the file formats and label counts of REHAB24-6 (Segmentation.csv columns,
 joint names, array shapes, per-person rep counts). No angle has been compared with a correctness label yet.
 
+*Note (2026-12-07, added after a third audit; the sentence above is left as written): this statement cannot be verified
+from the repository. The protocol (`4cb38ae`), the rule freeze (`3c8b0b1`) and the first test-person result (`d5aadc5`)
+were committed 105 s and 73 s apart, so the development-person analysis behind the rules must have been done before the
+protocol was committed, or the protocol text was written well before its commit. The order of work before these commits
+was not logged, and no script or log of the development-only rule design exists in the repository.*
+
 ## Split
 - Development persons: 1, 2, 3. Used to look at videos and angles, design rules and fit calibrated thresholds.
 - Test persons: 4–10. Untouched until rules are frozen (commit `3c8b0b1`; planned tag `rules-frozen` was never created).

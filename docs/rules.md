@@ -64,4 +64,4 @@ Sources
 | Arm VW | to define after seeing data | | | |
 
 The REHAB24-6 paper does not state which error was simulated per exercise; rules are frozen after a
-look at training-subject videos only, before any test-subject evaluation (logged in .scratch).
+look at training-subject videos only, before any test-subject evaluation; this step was not logged (see the 2026-12-07 note in docs/prereg.md).
