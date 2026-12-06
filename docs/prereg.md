@@ -156,3 +156,7 @@ Numbering note: the `demo-live` and `accuracy-exploration` work may add its own 
   the fixed threshold does not transfer between views.
 - **Clip.** "5 of the 6 incorrect reps above every correct rep" holds inside the 11-rep demo clip only. The video's first five
   correct reps (side block, scores 0.39-0.43) score above four of those six incorrect reps (0.29, 0.36, 0.37, 0.37).
+- **Demo gating (2026-12-06, a change toward the pre-registered protocol).** "Rule-level claims" says feedback text is
+  supported only if the Fisher test passes, but the demo's `validated` flag used only the AUROC CI lower bound > 0.5.
+  `eval/export_demo_config.py` now requires both. Effect: push-up (camera 17: Fisher p = 0.107, specificity 0.52) loses its
+  feedback in the demo; the other five flags are unchanged. No result changes.

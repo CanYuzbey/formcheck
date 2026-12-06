@@ -75,8 +75,11 @@ What this shows:
   "validated" here means "separated reps on these 7 people", not more.
 - **What the demo uses (changed after the results, Amendment 3):** each exercise takes its threshold from the lab
   camera that mostly films it from near the recommended view: camera 17 (front) for arm abduction, arm VW and leg
-  abduction, camera 17 (side) for push-up, camera 18 (side) for lunge and squat. So the demo gives feedback for push-up, leg
-  abduction and squat, and none for arm abduction (camera 17 not validated), arm VW and lunge. Before, every
+  abduction, camera 17 (side) for push-up, camera 18 (side) for lunge and squat. So the demo gives feedback for leg
+  abduction and squat only. It gives none for push-up (camera 17: within-person AUROC 1.00 but the pre-registered Fisher
+  test is not supported, p = 0.107, specificity 0.52), arm abduction (camera 17 not validated), arm VW and lunge. The demo's
+  "validated" flag now requires both the CI lower bound > 0.5 and the pre-registered Fisher verdict (it required only the
+  CI until 2026-12-06; the protocol says feedback text is supported only if the Fisher test passes). Before, every
   threshold came from camera 18, which sees the standing exercises mostly from the side while the demo asked for a front view.
   **Correction (2026-12-06, [Amendment 4](docs/prereg.md)):** "films it from the recommended view" holds for only about half
   of the reps. 35 of the 64 videos contain two body orientations and 462 of the 1,057 reps are labelled half-profile
@@ -279,7 +282,7 @@ Thresholds come from `demo/config.json`, produced by `eval/export_demo_config.py
   camera that mostly films it from near the recommended view (camera 17: arm abduction, arm VW, leg abduction, push-up; camera 18:
   lunge, squat), decided from measured camera geometry (taken at the first rep of each video) but after the results were
   known (Amendment 3). That camera films the recommended view in only about half of the reps (Amendment 4). Feedback is
-  given for push-up, leg abduction and squat; arm abduction, arm VW and lunge show "rule not validated, no feedback".
+  given for leg abduction and squat; push-up, arm abduction, arm VW and lunge show "rule not validated, no feedback".
 - **Rule panel:** shows the rule, its source with a "source verified" or "unverified source" badge (arm abduction, arm
   VW and squat), the source camera, the threshold, test AUROC with CI, and sensitivity/specificity at that threshold. (right/left) can be chosen for arm abduction, leg abduction and lunge; default right, as in the dataset.
 - **Camera placement** is shown per exercise: side view for squat, lunge and push-up, because those rules measure
@@ -304,8 +307,10 @@ Serve locally: `python -m http.server -d demo 8000` → http://localhost:8000. H
 - No physiotherapist or clinician has reviewed the rules, thresholds or Turkish feedback texts.
 - Rule sources: S3 (leg abduction) and S2 (lunge) support their rules; the squat cue is not supported by S1; the
   push-up 160° is our own threshold; the arm rules are not in the cited S4 leaflet (levels 2 and 3 not checked).
-- Push-up on camera 17: AUROC 1.00 from 5 test persons, degenerate CI; at the literature threshold it flags 48% of
-  correct push-up reps (specificity 0.52).
+- Push-up on camera 17: AUROC 1.00 from 5 test persons, degenerate CI; at the fixed 160° line it flags 48% of
+  correct push-up reps (specificity 0.52) and the pre-registered Fisher test is not supported, so the demo gives no
+  push-up feedback. The fixed line is arbitrary per person (all five correct reps of person 9 are flagged; none of
+  person 5's ten incorrect reps is).
 - The visibility gate ("not sure, ask your physiotherapist") is not evaluated.
 - E2's primary counting window is derived from the annotations (optimistic); full-video counts are reported too.
 - Camera-placement guidance and the working-side selector in the demo are not evaluated.

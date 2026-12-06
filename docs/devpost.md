@@ -26,8 +26,8 @@ Point a phone or laptop camera at yourself, pick the exercise, and exercise. For
 4. checks each repetition against one rule with a cited source, and says in Turkish what to fix
    ("Bacağını açarken gövdeni dik tut, yana eğilme" - keep your upper body upright while lifting the leg),
 5. says "not sure, ask your physiotherapist" when the body parts the rule needs are not clearly visible (this gate is
-   not evaluated), and gives no feedback at all for the three exercises whose rule is not validated on the camera the
-   demo uses (arm abduction, arm VW, lunge),
+   not evaluated), and gives no feedback at all for the four exercises whose rule is not validated (CI lower bound > 0.5 and the pre-registered
+   Fisher test) on the camera the demo uses (push-up, arm abduction, arm VW, lunge),
 6. tells you where to put the camera for each exercise (side view for squat, lunge, push-up; front view for the
    abduction and arm exercises, from what each rule measures) and lets you pick the working side,
 7. shows, for each exercise, the rule, its source with a "verified" or "unverified source" badge, the lab camera the
@@ -92,7 +92,8 @@ because pooled AUROC rewards telling people apart rather than reps.
 \* Only 5 test people have both correct and incorrect push-ups (one did all reps incorrectly, one has no push-up
 data); all 5 are ranked perfectly, so the bootstrap CI is degenerate, not a sign of certainty.
 
-- **Validated (95% CI lower bound > 0.5):** push-up (camera 17 CI degenerate), squat, leg abduction on both cameras;
+- **CI lower bound > 0.5:** push-up (camera 17 CI degenerate, and its pre-registered Fisher test is not supported, so the
+  demo gives no push-up feedback), squat, leg abduction on both cameras;
   arm abduction on camera 18 only, so with the camera the demo now uses (17) it is not validated and gets no
   feedback. Arm VW and lunge are not validated; the lunge rule flags incorrect reps less often than correct ones on camera 17.
   Exploratory, post hoc explanation (not a code bug): in motion capture the incorrect lunges differ in the front leg (front
@@ -160,7 +161,8 @@ Turkish texts.
     definitions and is untested.
   - *Unreviewed advice:* no physiotherapist has reviewed the rules or the Turkish sentences; the arm rules are not in
     their cited leaflet, and the squat cue (knees not past toes) is not supported by the squat review we cite.
-  - *False alarms on push-ups:* at the literature threshold the push-up rule flags 48% of correct reps on camera 17.
+  - *False alarms on push-ups:* at the 160 degree line the push-up rule flags 48% of correct reps on camera 17, which
+    is why the demo gives no push-up feedback.
   - *Different cameras:* thresholds were calibrated on the two lab cameras, never on a laptop or phone.
 - **Mitigations in the demo:** visibility gate with "not sure, ask your physiotherapist"; no feedback at all for
   exercises whose rule failed on held-out people; camera-placement and calibration notes on the page; no diagnosis or

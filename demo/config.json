@@ -109,7 +109,7 @@
     1.0
    ],
    "auroc_source": "camera 17, test persons 4-10",
-   "validated": true,
+   "validated": false,
    "sens": 0.706,
    "spec": 0.52,
    "direction": "min",

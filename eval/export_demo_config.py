@@ -105,6 +105,7 @@ def sample_reps():
 
 
 def main():
+    fisher = json.load(open('results/e3_fisher.json', encoding='utf-8'))  # pre-registered rule-level test (raw p < 0.05, right direction)
     e2all = json.load(open('results/e2_reps.json', encoding='utf-8'))
     e2sall = json.load(open('results/e2_stream.json', encoding='utf-8'))
     cfg = dict(visibility_min=0.5, source_cameras={str(ex): SOURCE_CAMERA[ex] for ex in RULES}, exercises={})
@@ -125,7 +126,9 @@ def main():
                             f'{VIEW_REPS[ex][1]} reps of this exercise {VIEW_EN[ex]}'
                             + ('.' if VIEW_REPS[ex][0] == VIEW_REPS[ex][1] else '; the rest are half-profile, so it matches the placement we recommend only in part.')),
             auroc=r['rule_auc']['within_auroc'], auroc_ci=r['rule_auc']['ci'], auroc_source=f'camera {cam}, test persons 4-10',
-            validated=bool(r['rule_auc']['ci'][0] > 0.5), sens=r['sens_deployed'], spec=r['spec_deployed'], direction=DIRECTION[ex], min_depth=e2[k]['min_depth_dev'],
+            # validated = CI lower bound > 0.5 AND the pre-registered Fisher verdict ("supported"); the protocol says feedback text is
+            # supported only if the Fisher test passes. Fisher-unsupported rules (push-up on camera 17) give no feedback.
+            validated=bool(r['rule_auc']['ci'][0] > 0.5 and fisher[f'mp_c{cam}'][k]['supported']), sens=r['sens_deployed'], spec=r['spec_deployed'], direction=DIRECTION[ex], min_depth=e2[k]['min_depth_dev'],
             stream_min_depth=e2s[k]['min_depth'],
             side='r', side_select=ex in SIDE_HINT_TR, side_hint_tr=SIDE_HINT_TR.get(ex), side_hint_en=SIDE_HINT_EN.get(ex),
             camera_tr=CAMERA_TR[ex], camera_en=CAMERA_EN[ex], vis_joints=VIS_JOINTS[ex])
