@@ -1,0 +1,66 @@
+
+== Ex1 mocap_3d: 61 features; LOPO AUROC of the full LR per held-out dev person: [0.22, 0.91, 0.79]
+   L1 (C=0.1) non-zero: {'w_bodyline_range': 0.88, 'o_shoulder_range': 0.25, 'w_wrist_height_range': -0.03, 'w_bodyline_max': 0.02}
+
+== Ex1 mocap2d_c17: 61 features; LOPO AUROC of the full LR per held-out dev person: [0.5, 0.72, 0.66]
+   L1 (C=0.1) non-zero: {'o_thigh_trunk_range': 0.3, 'w_thigh_trunk_min': -0.2, 'o_wrist_height_range': 0.14, 'w_elbow_min': -0.1}
+
+== Ex1 mp_c17: 61 features; LOPO AUROC of the full LR per held-out dev person: [0.21, 0.4, 0.58]
+   L1 (C=0.1) non-zero: {'w_bodyline_max': 0.22, 'w_elbow_min': -0.08}
+
+== Ex1 mp_c18: 61 features; LOPO AUROC of the full LR per held-out dev person: [0.71, 0.76, 0.67]
+   L1 (C=0.1) non-zero: {'w_knee_max': 0.35, 'o_thigh_trunk_max': 0.28, 'trunk_lateral_min': -0.03}
+
+Ex1: standardised coefficients (positive = more likely incorrect), top 18 by mean |coef|
+                      mocap_3d  mocap2d_c17  mp_c17  mp_c18  mean_abs  same_sign
+w_shoulder_min            0.33        -0.91   -0.92    0.75      0.73      False
+w_thigh_trunk_range      -0.52        -0.32    1.22    0.54      0.65      False
+o_thigh_trunk_range       0.58         0.70    1.26    0.06      0.65       True
+w_bodyline_range          0.89         0.40   -0.42    0.73      0.61      False
+o_thigh_trunk_max         0.30         0.42    0.10    1.18      0.50       True
+w_elbow_max               0.17        -0.93   -0.69   -0.18      0.49      False
+o_shoulder_range          0.75        -0.30    0.77   -0.14      0.49      False
+w_knee_min                0.27         0.44    0.24    0.59      0.39       True
+w_knee_max                0.25         0.47    0.13    0.59      0.36       True
+o_bodyline_range          0.71         0.26   -0.16    0.28      0.35      False
+w_wrist_height_range     -0.56        -0.23   -0.40    0.19      0.34      False
+w_thigh_trunk_max        -0.06        -0.88    0.13    0.30      0.34      False
+o_thigh_trunk_min         0.02        -0.05   -0.61    0.67      0.34      False
+w_wrist_height_min        0.45        -0.02    0.33   -0.54      0.34      False
+o_elbow_min               0.22         0.54    0.21    0.37      0.33       True
+o_elbow_range            -0.20         0.54   -0.23   -0.36      0.33      False
+o_shoulder_max            0.66         0.09    0.44   -0.14      0.33      False
+w_wrist_height_max       -0.53        -0.23   -0.39    0.18      0.33      False
+
+== Ex2 mocap_3d: 61 features; LOPO AUROC of the full LR per held-out dev person: [0.82, 0.53, 0.38]
+   L1 (C=0.1) non-zero: {'r_wrist_height_max': -0.4, 'duration_s': -0.31, 'l_shoulder_min': -0.15, 'l_wrist_height_max': -0.14}
+
+== Ex2 mocap2d_c17: 61 features; LOPO AUROC of the full LR per held-out dev person: [0.8, 0.56, 0.57]
+   L1 (C=0.1) non-zero: {'r_shoulder_min': -0.55, 'duration_s': -0.28}
+
+== Ex2 mp_c17: 61 features; LOPO AUROC of the full LR per held-out dev person: [0.58, 0.49, 0.69]
+   L1 (C=0.1) non-zero: {'r_shoulder_min': -0.67, 'duration_s': -0.34}
+
+== Ex2 mp_c18: 61 features; LOPO AUROC of the full LR per held-out dev person: [0.79, 0.79, 0.59]
+   L1 (C=0.1) non-zero: {'duration_s': -0.31, 'l_shoulder_min': -0.3, 'l_wrist_height_min': -0.17}
+
+Ex2: standardised coefficients (positive = more likely incorrect), top 18 by mean |coef|
+                      mocap_3d  mocap2d_c17  mp_c17  mp_c18  mean_abs  same_sign
+duration_s               -2.02        -1.62   -1.94   -1.81      1.85       True
+r_shoulder_max           -0.42        -0.69   -0.72   -0.51      0.59       True
+r_shoulder_min           -0.54        -0.92   -0.83    0.00      0.57      False
+r_elbow_min               0.04        -0.93   -0.71    0.50      0.54      False
+r_bodyline_max            0.34         0.73    0.55   -0.48      0.52      False
+r_wrist_height_max       -0.76        -0.28   -0.02   -0.87      0.48       True
+l_elbow_min               0.40         0.64    0.68    0.12      0.46       True
+r_elbow_max              -0.00        -0.63   -0.52   -0.63      0.45       True
+l_shoulder_range          0.10         0.40    0.36    0.72      0.40       True
+r_bodyline_min            0.52         0.54    0.16   -0.33      0.39      False
+trunk_lateral_min        -0.30        -0.67   -0.46    0.08      0.38      False
+trunk_lean_min           -0.30        -0.67   -0.46    0.08      0.38      False
+l_wrist_height_min       -0.24        -0.32   -0.38   -0.54      0.37       True
+r_shoulder_range          0.41         0.42    0.40   -0.22      0.36      False
+l_elbow_max               0.34         0.16    0.45    0.47      0.36       True
+l_wrist_height_range      0.08         0.35    0.39    0.57      0.35       True
+l_thigh_trunk_min        -0.38         0.39    0.42   -0.17      0.34      False
+l_shoulder_min           -0.33        -0.13   -0.25   -0.64      0.34       True

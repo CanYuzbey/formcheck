@@ -1,0 +1,128 @@
+
+== Ex1 mocap_3d
+  held p1: AUROC frozen 0.91 -> OR 0.89; sens/spec frozen 0.90/0.79 -> OR 1.00/0.57 | single criteria: body_sway=0.91 elbow_bend=0.11 trunk_lean=0.67 other_arm_moves=0.77
+  held p2: AUROC frozen 0.98 -> OR 0.89; sens/spec frozen 0.40/1.00 -> OR 1.00/0.70 | single criteria: body_sway=0.98 elbow_bend=0.95 trunk_lean=0.69 other_arm_moves=1.00
+  held p3: AUROC frozen 1.00 -> OR 1.00; sens/spec frozen 1.00/0.60 -> OR 1.00/0.10 | single criteria: body_sway=1.00 elbow_bend=0.20 trunk_lean=1.00 other_arm_moves=0.77
+
+== Ex1 mp_c17
+  held p1: AUROC frozen 0.57 -> OR 0.58; sens/spec frozen 0.60/0.43 -> OR 1.00/0.00 | single criteria: body_sway=0.57 elbow_bend=0.34 trunk_lean=0.63 other_arm_moves=0.78
+  held p2: AUROC frozen 0.57 -> OR 0.76; sens/spec frozen 0.20/1.00 -> OR 0.80/0.40 | single criteria: body_sway=0.57 elbow_bend=0.71 trunk_lean=0.41 other_arm_moves=0.72
+  held p3: AUROC frozen 0.59 -> OR 0.63; sens/spec frozen 0.60/0.30 -> OR 1.00/0.00 | single criteria: body_sway=0.59 elbow_bend=0.66 trunk_lean=0.63 other_arm_moves=0.56
+
+== Ex1 mp_c18
+  held p1: AUROC frozen 0.20 -> OR 0.11; sens/spec frozen 0.50/0.07 -> OR 0.80/0.00 | single criteria: body_sway=0.20 elbow_bend=0.09 trunk_lean=0.24 other_arm_moves=0.27
+  held p2: AUROC frozen 0.68 -> OR 0.64; sens/spec frozen 0.10/0.90 -> OR 0.70/0.50 | single criteria: body_sway=0.68 elbow_bend=0.47 trunk_lean=0.81 other_arm_moves=0.64
+  held p3: AUROC frozen 0.98 -> OR 0.98; sens/spec frozen 1.00/0.20 -> OR 1.00/0.00 | single criteria: body_sway=0.98 elbow_bend=0.50 trunk_lean=0.98 other_arm_moves=0.76
+
+== Ex1 mpworld_c17
+  held p1: AUROC frozen 0.89 -> OR 0.26; sens/spec frozen 0.40/1.00 -> OR 0.80/0.21 | single criteria: body_sway=0.89 elbow_bend=0.41 trunk_lean=0.38 other_arm_moves=0.34
+  held p2: AUROC frozen 0.51 -> OR 0.78; sens/spec frozen 0.90/0.10 -> OR 1.00/0.10 | single criteria: body_sway=0.51 elbow_bend=0.97 trunk_lean=0.95 other_arm_moves=0.19
+  held p3: AUROC frozen 0.69 -> OR 0.89; sens/spec frozen 0.50/0.50 -> OR 1.00/0.00 | single criteria: body_sway=0.69 elbow_bend=0.99 trunk_lean=0.74 other_arm_moves=0.01
+
+== Ex2 mocap_3d
+  held p1: AUROC frozen 0.96 -> OR 0.93; sens/spec frozen 0.92/0.57 -> OR 1.00/0.00 | single criteria: low_V=0.96 hands_drop_in_W=0.58 elbows_bent_in_V=0.02 elbow_asymmetry=0.44 trunk_lean=0.86
+  held p2: AUROC frozen 0.77 -> OR 0.61; sens/spec frozen 0.23/1.00 -> OR 1.00/0.08 | single criteria: low_V=0.77 hands_drop_in_W=0.90 elbows_bent_in_V=0.44 elbow_asymmetry=0.47 trunk_lean=0.27
+  held p3: AUROC frozen 1.00 -> OR 1.00; sens/spec frozen 1.00/0.10 -> OR 1.00/0.10 | single criteria: low_V=1.00 hands_drop_in_W=1.00 elbows_bent_in_V=0.99 elbow_asymmetry=0.98 trunk_lean=0.28
+
+== Ex2 mp_c17
+  held p1: AUROC frozen 0.77 -> OR 0.76; sens/spec frozen 0.33/0.86 -> OR 1.00/0.14 | single criteria: low_V=0.77 hands_drop_in_W=0.72 elbows_bent_in_V=0.22 elbow_asymmetry=0.79 trunk_lean=0.57
+  held p2: AUROC frozen 0.49 -> OR 0.67; sens/spec frozen 0.00/0.92 -> OR 0.85/0.50 | single criteria: low_V=0.49 hands_drop_in_W=0.57 elbows_bent_in_V=0.38 elbow_asymmetry=0.65 trunk_lean=0.76
+  held p3: AUROC frozen 0.86 -> OR 1.00; sens/spec frozen 1.00/0.00 -> OR 1.00/0.00 | single criteria: low_V=0.86 hands_drop_in_W=1.00 elbows_bent_in_V=0.67 elbow_asymmetry=0.88 trunk_lean=0.59
+
+== Ex2 mp_c18
+  held p1: AUROC frozen 0.91 -> OR 0.76; sens/spec frozen 0.92/0.43 -> OR 1.00/0.00 | single criteria: low_V=0.91 hands_drop_in_W=0.55 elbows_bent_in_V=0.43 elbow_asymmetry=0.49 trunk_lean=0.76
+  held p2: AUROC frozen 0.73 -> OR 0.45; sens/spec frozen 0.23/1.00 -> OR 0.92/0.08 | single criteria: low_V=0.73 hands_drop_in_W=0.65 elbows_bent_in_V=0.61 elbow_asymmetry=0.21 trunk_lean=0.53
+  held p3: AUROC frozen 0.47 -> OR 0.62; sens/spec frozen 0.42/0.50 -> OR 1.00/0.10 | single criteria: low_V=0.47 hands_drop_in_W=0.73 elbows_bent_in_V=0.65 elbow_asymmetry=0.57 trunk_lean=0.71
+
+== Ex2 mpworld_c17
+  held p1: AUROC frozen 0.58 -> OR 0.72; sens/spec frozen 0.33/1.00 -> OR 1.00/0.00 | single criteria: low_V=0.58 hands_drop_in_W=0.70 elbows_bent_in_V=0.49 elbow_asymmetry=0.56 trunk_lean=0.39
+  held p2: AUROC frozen 0.51 -> OR 0.41; sens/spec frozen 0.15/0.58 -> OR 1.00/0.00 | single criteria: low_V=0.51 hands_drop_in_W=0.66 elbows_bent_in_V=0.50 elbow_asymmetry=0.72 trunk_lean=0.45
+  held p3: AUROC frozen 0.87 -> OR 0.88; sens/spec frozen 1.00/0.10 -> OR 1.00/0.10 | single criteria: low_V=0.87 hands_drop_in_W=0.99 elbows_bent_in_V=0.73 elbow_asymmetry=0.51 trunk_lean=0.36
+
+== Ex1 mocap 3D, dev: median correct / incorrect [AUROC] per person and view
+w_shoulder_max         p1fron 131.3/121.0 [0.00] | p1half 128.2/119.6 [0.00] | p2fron 119.7/132.9 [0.80] | p2half 120.6/124.9 [0.84] | p3fron 130.9/135.3 [0.80] | p3half 132.8/134.0 [0.52]
+w_elbow_min            p1fron 159.2/163.1 [0.72] | p1half 160.2/166.1 [1.00] | p2fron 154.8/135.6 [0.00] | p2half 142.1/121.6 [0.00] | p3fron 164.7/166.2 [0.88] | p3half 163.4/165.7 [0.72]
+w_wrist_height_max     p1fron 0.7/0.5 [0.00] | p1half 0.7/0.4 [0.00] | p2fron 0.5/0.7 [0.80] | p2half 0.6/0.6 [0.84] | p3fron 0.7/0.7 [0.72] | p3half 0.7/0.7 [0.60]
+w_bodyline_range       p1fron 3.5/6.7 [0.88] | p1half 3.4/6.0 [1.00] | p2fron 2.1/5.6 [1.00] | p2half 3.1/4.7 [0.92] | p3fron 3.8/7.5 [1.00] | p3half 4.6/8.9 [1.00]
+trunk_lean_range       p1fron 1.7/1.8 [0.54] | p1half 1.3/2.0 [0.85] | p2fron 1.2/3.2 [0.80] | p2half 2.1/2.0 [0.48] | p3fron 1.9/6.3 [1.00] | p3half 2.3/5.1 [1.00]
+o_shoulder_range       p1fron 1.2/2.0 [0.86] | p1half 1.5/1.7 [0.60] | p2fron 0.6/4.2 [1.00] | p2half 0.8/4.4 [1.00] | p3fron 1.2/1.8 [0.72] | p3half 1.4/2.6 [0.80]
+duration_s             p1fron 6.5/7.2 [0.72] | p1half 6.7/6.5 [0.50] | p2fron 5.7/4.5 [0.02] | p2half 5.5/5.2 [0.44] | p3fron 3.8/4.5 [0.80] | p3half 4.7/6.0 [1.00]
+
+== Ex2 mocap 3D, dev: median correct / incorrect [AUROC] per person and view
+m_wrist_height_max     p1fron 0.8/0.7 [0.11] | p1half 0.9/0.7 [0.00] | p2fron 0.9/0.9 [0.41] | p2half 0.9/0.8 [0.00] | p3fron 0.9/0.8 [0.00] | p3half 0.9/0.8 [0.00]
+m_wrist_height_min     p1fron 0.1/0.2 [0.44] | p1half 0.2/0.1 [0.36] | p2fron 0.3/0.1 [0.14] | p2half 0.3/0.2 [0.07] | p3fron 0.2/0.1 [0.00] | p3half 0.3/0.1 [0.00]
+m_shoulder_max         p1fron 139.6/129.7 [0.10] | p1half 144.7/128.1 [0.00] | p2fron 147.9/150.8 [0.61] | p2half 150.2/141.9 [0.00] | p3fron 149.7/133.6 [0.00] | p3half 149.5/138.2 [0.00]
+m_shoulder_min         p1fron 56.7/50.7 [0.29] | p1half 65.9/48.8 [0.04] | p2fron 74.4/71.9 [0.41] | p2half 77.7/66.3 [0.27] | p3fron 70.7/46.1 [0.00] | p3half 73.0/49.8 [0.00]
+m_elbow_max            p1fron 160.2/169.1 [0.94] | p1half 161.7/170.9 [1.00] | p2fron 146.7/147.7 [0.61] | p2half 146.4/147.4 [0.47] | p3fron 170.5/148.8 [0.00] | p3half 171.4/160.2 [0.04]
+m_elbow_min            p1fron 65.5/61.1 [0.22] | p1half 75.0/70.5 [0.20] | p2fron 68.7/72.5 [0.69] | p2half 71.8/63.8 [0.07] | p3fron 54.6/60.3 [0.69] | p3half 53.9/65.8 [1.00]
+asym_elbow_min         p1fron 1.9/1.1 [0.30] | p1half 3.7/3.4 [0.48] | p2fron 4.4/2.0 [0.35] | p2half 1.2/2.8 [0.73] | p3fron 2.2/10.7 [1.00] | p3half 1.4/5.9 [1.00]
+trunk_lean_range       p1fron 5.3/8.6 [0.89] | p1half 5.7/7.7 [0.76] | p2fron 1.7/1.2 [0.29] | p2half 1.4/0.9 [0.20] | p3fron 2.4/1.6 [0.31] | p3half 2.4/1.8 [0.24]
+duration_s             p1fron 7.8/6.4 [0.29] | p1half 10.0/6.4 [0.06] | p2fron 6.0/5.2 [0.14] | p2half 4.8/4.0 [0.00] | p3fron 5.5/4.7 [0.00] | p3half 4.7/4.2 [0.20]
+
+== Ex1 mp_c17: working arm picked as {'r': 64} (the exercise is right-arm); AUROC per person and view, then within-person over dev
+statistic                  p1fron p1half p2fron p2half p3fron p3half  WP
+score                        0.60   0.50   0.16   1.00   0.24   1.00  0.58
+bodyline_rrange              0.64   0.45   0.16   1.00   0.20   1.00  0.58
+bodyline_range               0.62   0.55   0.16   1.00   0.28   1.00  0.58
+trunk_rrange                 0.68   0.75   0.80   0.52   0.76   0.96  0.68
+trunk_top_minus_rest         0.76   0.75   0.92   0.56   0.24   1.00  0.68
+tilt_rrange                  1.00   0.75   0.44   0.88   0.84   0.72  0.74
+tilt_top_minus_rest          1.00   0.90   0.36   0.36   0.28   0.44  0.61
+elev_rrange                  1.00   0.65   0.40   0.64   0.80   0.40  0.59
+elev_top_minus_rest          1.00   1.00   0.24   0.24   0.20   0.20  0.45
+bodyline_top_minus_rest      0.72   0.10   0.24   0.92   0.56   1.00  0.58
+abd_peak                     0.00   0.00   0.96   1.00   1.00   1.00  0.63
+neg_abd_peak                 1.00   1.00   0.04   0.00   0.00   0.00  0.37
+elbow_bend                   0.00   0.00   0.80   1.00   0.24   1.00  0.45
+other_arm_move               0.62   1.00   1.00   0.64   0.92   0.16  0.74
+
+== Ex1 mp_c18: working arm picked as {'r': 49, 'l': 15} (the exercise is right-arm); AUROC per person and view, then within-person over dev
+statistic                  p1fron p1half p2fron p2half p3fron p3half  WP
+score                        0.34   0.00   0.80   0.36   1.00   0.92  0.57
+bodyline_rrange              0.78   0.00   0.80   0.60   1.00   0.80  0.65
+bodyline_range               0.70   0.00   0.80   0.44   1.00   0.96  0.63
+trunk_rrange                 0.44   0.20   0.80   0.84   1.00   0.96  0.65
+trunk_top_minus_rest         0.56   0.50   0.84   0.84   1.00   0.68  0.70
+tilt_rrange                  0.00   0.15   1.00   0.32   1.00   0.60  0.40
+tilt_top_minus_rest          0.06   0.85   0.56   0.44   1.00   0.48  0.51
+elev_rrange                  0.24   0.20   0.44   0.32   1.00   0.72  0.52
+elev_top_minus_rest          0.42   0.90   0.40   0.56   1.00   0.52  0.59
+bodyline_top_minus_rest      0.50   0.90   1.00   0.32   1.00   0.08  0.59
+abd_peak                     0.00   0.00   0.60   0.40   1.00   0.68  0.48
+neg_abd_peak                 1.00   1.00   0.40   0.60   0.00   0.32  0.52
+elbow_bend                   0.06   0.00   0.72   0.12   1.00   0.00  0.32
+other_arm_move               0.00   0.70   0.84   1.00   1.00   0.56  0.53
+
+== Ex1 mpworld_c17: working arm picked as {'r': 64} (the exercise is right-arm); AUROC per person and view, then within-person over dev
+statistic                  p1fron p1half p2fron p2half p3fron p3half  WP
+score                        0.76   1.00   0.36   0.72   0.92   0.84  0.72
+bodyline_rrange              0.88   1.00   0.32   0.88   0.92   0.84  0.76
+bodyline_range               0.78   1.00   0.32   0.80   0.92   0.88  0.73
+trunk_rrange                 0.50   0.90   0.80   0.00   0.20   0.76  0.51
+trunk_top_minus_rest         0.56   0.85   0.76   0.40   0.04   1.00  0.57
+tilt_rrange                  0.90   0.40   0.44   0.92   1.00   1.00  0.70
+tilt_top_minus_rest          0.90   0.30   0.44   1.00   0.40   0.12  0.60
+elev_rrange                  0.82   0.40   0.72   0.96   1.00   0.80  0.66
+elev_top_minus_rest          0.94   0.60   0.68   0.88   0.36   0.04  0.63
+bodyline_top_minus_rest      1.00   1.00   0.16   0.68   0.44   0.48  0.69
+abd_peak                     0.00   0.00   1.00   0.96   0.88   1.00  0.54
+neg_abd_peak                 1.00   1.00   0.00   0.04   0.12   0.00  0.46
+elbow_bend                   0.64   0.00   1.00   1.00   1.00   1.00  0.70
+other_arm_move               0.44   0.40   0.32   0.00   0.00   0.00  0.21
+
+== Ex1 mpworld_c18: working arm picked as {'r': 48, 'l': 16} (the exercise is right-arm); AUROC per person and view, then within-person over dev
+statistic                  p1fron p1half p2fron p2half p3fron p3half  WP
+score                        0.60   0.95   0.76   0.96   1.00   0.64  0.81
+bodyline_rrange              0.88   0.95   0.72   1.00   1.00   0.48  0.86
+bodyline_range               0.94   0.95   0.76   0.84   1.00   0.60  0.86
+trunk_rrange                 0.36   0.00   0.64   1.00   1.00   1.00  0.65
+trunk_top_minus_rest         0.32   0.60   0.24   1.00   1.00   0.88  0.65
+tilt_rrange                  0.02   0.00   0.96   0.16   1.00   0.52  0.40
+tilt_top_minus_rest          0.12   0.35   0.76   0.12   0.20   0.64  0.30
+elev_rrange                  0.34   0.00   1.00   0.64   1.00   0.68  0.64
+elev_top_minus_rest          0.06   0.00   0.84   0.60   1.00   0.72  0.56
+bodyline_top_minus_rest      0.00   0.70   0.68   0.00   1.00   0.68  0.49
+abd_peak                     0.00   0.00   0.76   0.84   1.00   1.00  0.51
+neg_abd_peak                 1.00   1.00   0.24   0.16   0.00   0.00  0.49
+elbow_bend                   0.00   0.20   0.60   0.00   1.00   0.16  0.32
+other_arm_move               0.00   0.95   0.96   1.00   1.00   1.00  0.63

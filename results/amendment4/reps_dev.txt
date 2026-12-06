@@ -1,0 +1,33 @@
+DEV persons: count MAE per exercise (window), mean of 6, per camera; then mean over both cameras
+                   config  c17 Ex1  c17 Ex2  c17 Ex3  c17 Ex4  c17 Ex5  c17 Ex6  c17 mean  c18 Ex1  c18 Ex2  c18 Ex3  c18 Ex4  c18 Ex5  c18 Ex6  c18 mean  both
+           frozen counter      0.0     1.00     0.33      1.4      2.0     1.33      1.01     2.43     2.50     3.00      5.0      1.0     1.00      2.49  1.75
+(0.3, 'median', 'frozen')      0.0     1.00     0.33      1.4      2.0     1.00      0.96     2.57     2.50     3.00      4.8      1.0     1.00      2.48  1.72
+(0.4, 'median', 'frozen')      0.0     1.00     0.33      1.4      2.0     1.33      1.01     2.43     2.50     3.00      5.2      1.5     1.33      2.66  1.84
+(0.5, 'median', 'frozen')      0.0     1.00     0.33      1.4      1.0     1.33      0.84     2.00     2.33     3.00      7.6      3.5     2.67      3.52  2.18
+(0.6, 'median', 'frozen')      0.0     1.00     0.33      1.6      2.0     2.33      1.21     2.29     2.50     3.00      8.2      5.0     2.00      3.83  2.52
+   (0.3, 'max', 'frozen')      0.0     1.00     0.33      1.4      2.5     0.67      0.98     2.29     2.50     2.67      7.2      0.5     1.67      2.80  1.89
+   (0.4, 'max', 'frozen')      0.0     1.00     0.33      1.4      3.0     1.33      1.18     2.57     1.83     4.00      8.0      3.5     2.67      3.76  2.47
+   (0.5, 'max', 'frozen')      0.0     0.83     0.33      1.8      4.5     1.67      1.52     2.43     1.67     4.00      8.0      5.0     2.33      3.90  2.71
+   (0.6, 'max', 'frozen')      0.0     0.83     0.33      2.4      4.5     3.67      1.96     2.43     1.33     5.33      8.4      6.5     6.00      5.00  3.48
+      (0.3, 'median', 10)      0.0     1.33     3.67      3.4      2.0     1.00      1.90     2.14    15.33     5.00      4.8      3.0     1.00      5.21  3.56
+      (0.4, 'median', 10)      0.0     1.33     3.00      3.2      2.0     1.33      1.81     1.57    13.00     4.00      5.2      1.0     1.33      4.35  3.08
+      (0.5, 'median', 10)      0.0     1.33     1.33      3.4      1.0     1.33      1.40     1.29    11.00     3.00      7.6      2.5     2.67      4.68  3.04
+      (0.6, 'median', 10)      0.0     1.33     0.33      3.6      2.0     2.33      1.60     1.14     8.17     1.33      8.2      4.0     2.00      4.14  2.87
+         (0.3, 'max', 10)      0.0     1.33     3.00      3.4      1.5     0.67      1.65     1.29     7.00     0.67      7.2      2.5     1.67      3.39  2.52
+         (0.4, 'max', 10)      0.0     1.33     2.33      2.8      2.5     1.33      1.72     1.43     4.83     1.33      8.0      2.5     2.67      3.46  2.59
+         (0.5, 'max', 10)      0.0     1.17     0.67      2.4      4.0     1.67      1.65     1.43     3.33     1.67      8.0      4.0     2.33      3.46  2.55
+         (0.6, 'max', 10)      0.0     1.17     0.33      2.6      4.0     3.67      1.96     1.43     2.00     3.67      8.4      5.5     6.00      4.50  3.23
+
+Leave-one-dev-person-out: configuration chosen on two dev persons (lowest mean-of-6 MAE over both cameras), scored on the third
+  held-out person 1: chosen (0.3, 'median', 'frozen'); frozen counter 1.88 -> candidate 1.88
+  held-out person 2: chosen (0.3, 'median', 'frozen'); frozen counter 2.08 -> candidate 2.08
+  held-out person 3: chosen (0.4, 'median', 'frozen'); frozen counter 1.12 -> candidate 1.50
+
+Fair leave-one-dev-person-out (mean-of-6 count MAE on the held-out dev person; floor = fixed counter pick on the other two)
+  mp_c17 held-out person 1: fixed threshold 2.10 -> relative (f=0.3, median) 1.90
+  mp_c17 held-out person 2: fixed threshold 1.42 -> relative (f=0.3, median) 1.42
+  mp_c17 held-out person 3: fixed threshold 3.25 -> relative (f=0.3, median) 2.92
+  mp_c18 held-out person 1: fixed threshold 6.07 -> relative (f=0.3, median) 5.27
+  mp_c18 held-out person 2: fixed threshold 2.83 -> relative (f=0.3, median) 2.83
+  mp_c18 held-out person 3: fixed threshold 2.50 -> relative (f=0.3, median) 2.17
+  checked on all dev sets and all grid values: f = 0 reproduces the demo counter exactly; the candidate never counts more reps than the fixed counter at the same floor
