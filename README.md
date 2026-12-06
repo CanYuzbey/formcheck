@@ -144,7 +144,7 @@ held-out sample clip (REHAB24-6 person 6, squat, camera 18; 5 correct + 6 incorr
 your camera, draws the skeleton, counts reps and gives the rule feedback, next to the dataset's own label for each rep.
 Thresholds come from `demo/config.json`, produced by `eval/export_demo_config.py` from the results.
 
-Serve locally: `python -m http.server -d demo 8000` → http://localhost:8000. Any static host works (GitHub Pages).
+Serve locally: `python -m http.server -d demo 8000` → http://localhost:8000. Hosted: `.github/workflows/pages.yml` publishes `demo/` to GitHub Pages on every push to `main` (Settings → Pages → Source: GitHub Actions).
 
 ## Limitations
 
