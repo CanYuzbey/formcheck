@@ -288,3 +288,6 @@ Full table: `results/amendment4/lunge_c_test.md`. Nothing was changed after seei
   are a different error (shallow depth, seen in dev person 3) that this rule does not target. Not compared with mocap
   (raw joints not available). No physiotherapist has reviewed the rule, and the "knee over toes" cue is contested (4.2).
 - **Not changed.** `src/formcheck/rules.py`, `demo/config.json`, the demo and `results/SUMMARY.md` are as before.
+- **Correction to 4.4 (text left as written).** On the 3D world landmarks, S2 agrees with mocap better than S3 only
+  on camera 17 (0.90 vs 0.78); on camera 18 S3 is slightly better (0.84 vs 0.82). The sentence in 4.4 says S2 is
+  better on both. The specification and the run are not affected.
