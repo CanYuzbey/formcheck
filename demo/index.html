@@ -320,6 +320,7 @@ function liveMeasure(ex, s, lms, side){
       m = { at: best(25, 26), tr:'diz → bilek', en:'knee past ankle', val: num(v), sub: `eşik / threshold ${e.threshold.toFixed(2)}`, over: v > e.threshold }; }
   }
   m.over = !!(e.validated && m.over);
+  if (!e.validated) m.sub = 'kural doğrulanmadı, geri bildirim yok / rule not validated, no feedback';   // no target next to an unvalidated rule
   return m;
 }
 
