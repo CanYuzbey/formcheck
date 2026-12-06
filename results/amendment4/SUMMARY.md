@@ -104,3 +104,21 @@ Reading: D helped on the front camera only: the ranking gain is small and its in
 gain is in specificity (0.64 -> 0.92) when a per-session baseline is used. It did not help on the side camera or on
 world landmarks. E did not help: the tempo effect seen in the dev persons did not carry over. E is also not a
 joint-angle rule and uses annotated rep boundaries.
+
+## Item 4: MediaPipe 3D world landmarks minus MediaPipe 2D (paired re-analysis of frozen test scores, 2026-12-07)
+
+Frozen rules and deployed thresholds; no new rule and no new test-person run. The point estimates are the frozen
+ones from `results/SUMMARY.md` and were known beforehand; only the paired intervals are new (docs/prereg.md 4.9,
+4.10; full table `world_vs_2d_test.md`). 6 test persons per exercise.
+
+| Comparison | AUROC 2D (frozen) | AUROC world (frozen) | world - 2D [95% CI] | sens / spec 2D | sens / spec world | Youden J difference [95% CI] |
+|---|---|---|---|---|---|---|
+| Squat, camera 18 (demo camera, primary) | 0.80 | 0.85 | +0.05 [-0.01, +0.10] | 0.45 / 0.87 | 0.61 / 0.83 | +0.12 [-0.03, +0.27] |
+| Squat, camera 17 | 0.79 | 0.83 | +0.04 [-0.15, +0.32] | 0.50 / 0.95 | 0.30 / 0.92 | -0.23 [-0.59, +0.03] |
+| Mean of 6, camera 18 | 0.689 | 0.723 | +0.034 [+0.007, +0.070] | | | |
+| Mean of 6, camera 17 | 0.686 | 0.680 | -0.006 [-0.088, +0.082] | | | |
+
+Reading: world landmarks did not reliably help squat (interval includes 0). From the side camera there is a small
+ranking gain over the 6 exercises; from the front camera none, and at the deployed thresholds world landmarks are
+worse there (push-up specificity 0.52 -> 0.04, arm abduction J -0.20). On dev persons no per-frame variant of the
+squat signal beat the frozen feature (`squat_dev.txt`), so no new squat rule was proposed.

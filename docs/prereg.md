@@ -486,3 +486,34 @@ Written after the original test results were known.
   is above 0. This is not a blind test, because both point estimates were known. The other five exercises, camera
   17, the mean of 6 and Youden J are secondary and descriptive.
 - Switching the app's input to world landmarks would be a team decision. Nothing is deployed.
+
+### 4.10 Item 4: result of the paired world-minus-2D re-analysis (2026-12-07)
+
+Exploratory; made after the original test results were known. `eval/a4_world.py` was run once, after commit ac016b2
+(the specification in 4.9). Tables: `results/amendment4/world_vs_2d_test.md` and `.json`. The script's assertions
+passed: AUROC, thresholds, sensitivity and specificity reproduce the frozen `results/e3_mp*.json`. No rule or
+threshold was changed and no frozen file was written. Each exercise has 6 test persons.
+
+- **Primary, squat on camera 18: not shown.** Within-person AUROC 0.80 (2D) -> 0.85 (world), difference +0.05
+  [-0.01, +0.10]. The interval includes 0, so the criterion is not met. Sensitivity / specificity 0.45 / 0.87 ->
+  0.61 / 0.83, Youden J difference +0.12 [-0.03, +0.27].
+- **Squat on camera 17:** +0.04 [-0.15, +0.32]; at the threshold world is worse (0.50 / 0.95 -> 0.30 / 0.92, J
+  difference -0.23 [-0.59, +0.03]).
+- **Mean of 6 exercises.** Camera 18 (side view): 0.689 -> 0.723, +0.034 [+0.007, +0.070]. Camera 17 (front view):
+  0.686 -> 0.680, -0.006 [-0.088, +0.082]. So world landmarks give a small ranking gain from the side view and none
+  from the front view.
+- **Per exercise, camera 18:** push-up +0.05 [0.00, +0.16], arm VW +0.07 [-0.02, +0.15], leg abduction +0.04
+  [-0.01, +0.09], arm abduction +0.03 [-0.11, +0.17], lunge -0.04 [-0.07, -0.02] (both are below 0.5 with the frozen
+  lunge rule).
+- **At the deployed thresholds world landmarks are not better.** Camera 17: push-up specificity falls from 0.52 to
+  0.04 (J difference -0.42 [-0.66, -0.15]) because the literature threshold of 160 degrees does not suit the world
+  skeleton's body-line angle; arm abduction J difference -0.20 [-0.37, -0.01]. Camera 18: no J difference has an
+  interval that excludes 0.
+- **Reading.** The 2D projection does lose squat signal (mocap 3D 0.94, mocap 2D 0.74 and 0.81), but MediaPipe's
+  world landmarks recover little of it: the estimated depth is too noisy to restore what the projection removed.
+  The gain that exists is on the side camera, which is the demo camera only for lunge and squat. The interval for
+  the mean on camera 18 is a percentile bootstrap over 6-7 persons and one of two cameras looked at; it is weak
+  evidence.
+- **Conclusion.** No change is proposed. Switching the input to world landmarks is not supported for the front
+  camera, and for the side camera it would need thresholds re-derived for the world skeleton (the push-up
+  literature threshold in particular). Nothing is deployed.
