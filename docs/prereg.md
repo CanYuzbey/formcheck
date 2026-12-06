@@ -327,3 +327,74 @@ Written after 4.5. No candidate from this analysis was run on test persons. Scri
   using a trained model to design rules is a team decision (ML is allowed only as an evaluation baseline).
 - **Conclusion.** No rule change is proposed for arm abduction or arm VW, and the test persons were not touched for
   item 3.
+
+### 4.7 Item 3b: two arm candidates suggested by a dev-trained regression (specification, 2026-12-06, before the test run)
+
+Written after the original test results were known, and after 4.6. **Provenance:** with the user's approval, the
+coefficients of the baseline logistic regression were inspected, fitted on dev persons 1-3 only
+(`eval/a4_arm_lr_dev.py`, output in `results/amendment4/arm_lr_dev.txt`). The regression was used to point at
+features; no model, coefficient or learned weight is part of either candidate, and nothing is deployed. Each
+candidate is one hand-written feature with one threshold. Test persons were not used.
+
+**Candidate D, arm abduction, `body_line_max`.**
+- *Rule.* Score = maximum of the working-side shoulder-hip-ankle angle within the rep, in degrees
+  (`w_bodyline_max`); a rep is flagged when the score is above the threshold. The frozen rule `keep_body_still` uses
+  the range (max - min) of the same angle.
+- *Hypothesis.* The maximum carries the signal and the minimum adds noise, so the maximum ranks incorrect reps above
+  correct reps within a person better than the range does on MediaPipe 2D camera 17.
+- *Dev evidence.* Within each dev person, AUROC of the maximum: mocap 3D 0.99, 0.99, 0.99 (medians correct/incorrect
+  158.4/161.8, 167.5/170.4, 161.8/165.8 degrees); MediaPipe 2D camera 17 0.76, 0.91, 0.71 (within-person 0.79 against
+  0.58 for the frozen rule); camera 18 0.57, 0.86, 0.77 (0.71 against 0.57). It is worse than the frozen rule on dev
+  for MediaPipe world landmarks (0.57 against 0.72, and 0.70 against 0.81) and about equal on mocap 2D camera 17.
+- *Mechanism is open.* The three dev persons simulated different errors (4.6), yet the maximum separates all three
+  on mocap 3D. On dev it does not consistently follow how high the arm goes (Spearman with peak shoulder angle -0.59,
+  +0.62, +0.21 on mocap 3D); it follows trunk-lean range in persons 2 and 3 (+0.60, +0.77) but not in person 1
+  (+0.34, -0.08 in correct reps). The effect is 3-4 degrees and the persons' own levels differ by about 9 degrees.
+  So the name is neutral, and no claim is made that it measures a shoulder hike or a trunk lean.
+- *Guideline source: partial.* WWL Teaching Hospitals NHS Foundation Trust, "Shoulder Exercises Level 1" (leaflet
+  Tpy 026, v2): "as far as you can without lifting your shoulders". This wording belongs to a different exercise
+  (table slides), not to standing arm abduction. No verified wording was found for "do not lean the trunk" in arm
+  abduction. The guideline support is therefore weaker than for the frozen rules.
+- *Thresholds.* Fixed: Youden on dev persons, per input. Baseline arm: score minus the median score of the first 3
+  reps in time of the same video (as in 4.1), threshold by Youden on the dev reps after the calibration reps.
+- *Primary comparison.* Input MediaPipe 2D camera 17 (the demo camera for this exercise). (1) Paired difference in
+  within-person AUROC, candidate minus frozen rule, same test reps: "helped" if the 95% CI is above 0. (2) Because
+  the persons' levels differ by more than the effect, the primary arm for sensitivity and specificity is the
+  baseline arm: Youden J of the candidate with baseline minus J of the frozen rule with its frozen threshold, on the
+  reps after the calibration reps: "usable" if the 95% CI is above 0. The fixed-threshold arm and the other six
+  inputs are secondary.
+
+**Candidate E, arm VW, `not_rushed`.**
+- *Rule.* Score = minus the rep duration in seconds; a rep is flagged when it is shorter than the threshold.
+- *Not a joint-angle rule.* The team's chain is landmarks -> joint angles -> guideline thresholds. Duration is
+  hand-written and has a threshold, but it does not come from a joint angle. Whether it fits the constraint is a
+  team decision.
+- *Hypothesis.* Incorrect arm VW reps are done faster than correct ones, so minus duration ranks them within a
+  person better than the frozen rule `full_arm_raise`.
+- *Dev evidence.* In the regression, duration has the largest standardised coefficient on all four inputs inspected
+  (-1.6 to -2.0). AUROC of minus duration within each dev person: 0.82, 0.85, 0.83 (median duration correct ->
+  incorrect 8.0 -> 6.4 s, 5.9 -> 4.3 s, 5.2 -> 4.4 s).
+- *Limits.* (a) Duration comes from the annotated rep boundaries, which are the same for every input, so the
+  candidate gives **one** result, not seven; only the frozen-rule side differs by input. (b) It is an upper bound
+  for the app, whose rep counter segments arm VW poorly (E2). (c) It may be an artefact of acting: a person
+  simulating an error may simply move faster. (d) The persons' tempos differ, so one threshold in seconds is weak.
+- *Guideline source.* Same WWL leaflet, general instruction: "Complete each exercise slowly and in a controlled
+  manner; you should take your time and not rush." Queen Victoria Hospital NHS Foundation Trust, "Shoulder
+  exercises": "Slowly lower your arm." Neither gives a number of seconds.
+- *Thresholds.* Fixed: Youden on dev persons. Baseline arm as for D.
+- *Primary comparison.* (1) Within-person AUROC of minus duration on test persons, with its person-bootstrap CI,
+  and the paired difference to the frozen rule on MediaPipe 2D camera 17: "helped" if the 95% CI of the difference is
+  above 0. (2) Sensitivity and specificity with the fixed dev threshold (on dev the baseline arm did not improve J:
+  -0.03 [-0.25, 0.29]); the baseline arm is secondary.
+
+**Common.**
+- Script `eval/a4_arm.py test`, one invocation for both candidates, run once. Metrics as in `results/SUMMARY.md`:
+  within-person AUROC, sensitivity and specificity at the threshold, 95% CI from a person bootstrap (2,000
+  resamples, seed 0), Fisher exact test with the pre-registered support rule, CMH by person as sensitivity analysis.
+- The frozen rule's threshold is the frozen one: both frozen rules are of kind "calibrated", and the dev Youden
+  threshold computed by the script equals the `threshold` field of `results/e3_<input>.json` for all 7 inputs
+  (checked before the run). The frozen rule's sensitivity and specificity in the fixed arm should therefore
+  reproduce the frozen values; any difference will be explained in 4.8.
+- `results/amendment4/arm_de_dev.md` is an in-sample smoke test of the script on dev persons (thresholds fitted and
+  scored on the same reps). It is not evidence; the dev evidence is the per-person AUROCs above.
+- The frozen results are not changed. `src/formcheck/rules.py` and the demo are not changed.
