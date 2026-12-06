@@ -296,6 +296,22 @@ Thresholds come from `demo/config.json`, produced by `eval/export_demo_config.py
   squat and lunge rules only measure what they claim from the side.
 - **Calibration note:** the thresholds come from the lab cameras of the dataset; none was tested on a laptop or phone
   camera.
+- **Live overlay (camera and sample clip):** thin green lines with small red dots on the tracked joints when MediaPipe's
+  visibility is at least 0.5, amber and dashed below; the live value of what the current rule measures next to its
+  joint; the rep count as a number; and the rule's verdict as outlined text when a rep ends. Drawing only: the five
+  parity-checked functions are unchanged and the sample clip still counts 11 of 11. A fullscreen button enlarges the video.
+- **Frame outline and movement check (live camera only, not evaluated):** the outline is green when shoulders, hips,
+  knees and ankles are inside the image (1% margin) and at least one side of each pair is visible (visibility at least
+  0.5). After 0.7 s outside it turns red ("BODY OUTSIDE FRAME"). It turns amber ("TOO MUCH MOVEMENT") for 1 s whenever
+  both ankle landmarks travel more than 0.25 trunk lengths within 0.6 s (walking, jumping, dancing). No reps are
+  counted while it is red or amber; the rep in progress is dropped. Both were set by looking at one phone recording of
+  one person (Galaxy A55 front camera, about 9 fps; the movement limit sits above the 0.19 seen during its 5 squats)
+  and checked only by replaying that same recording, so the result is optimistic: the count went from 45 to 5, exactly
+  the 5 real squats; 2 squats done with the feet out of frame and 38 counts that were not squats were no longer
+  counted. The recording contains walking and furniture moving but no jumping or dancing, and it is not in the
+  repository, so this figure cannot be reproduced from it. Exercises that move both feet at once would be paused by
+  the movement check. For exercises marked not validated the live value is shown without a target. A green outline
+  does not mean the measurement is correct.
 
 Serve locally: `python -m http.server -d demo 8000` → http://localhost:8000. Hosted: `.github/workflows/pages.yml` publishes `demo/` to GitHub Pages on every push to `main` (Settings → Pages → Source: GitHub Actions).
 
@@ -318,6 +334,8 @@ Serve locally: `python -m http.server -d demo 8000` → http://localhost:8000. H
 - The visibility gate ("not sure, ask your physiotherapist") is not evaluated.
 - E2's primary counting window is derived from the annotations (optimistic); full-video counts are reported too.
 - Camera-placement guidance and the working-side selector in the demo are not evaluated.
+- The live-camera frame outline and movement check (both pause counting) are not evaluated; they were set on one phone
+  recording of one person. Movements that keep the feet in place but are not the exercise can still be counted.
 - No validation on Turkish home videos, phones, clothing or rooms other than the dataset lab.
 - Two of six rules (arm VW, lunge) do not separate correct from incorrect reps on held-out persons.
 - "Validated" in the demo is not an end-to-end result: E3 scores the rules on the annotated rep boundaries, whereas the demo

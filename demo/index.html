@@ -11,15 +11,17 @@
   header { padding:14px 20px; border-bottom:1px solid var(--line); background:#fff; }
   header h1 { margin:0; font-size:20px; }
   header p { margin:4px 0 0; color:var(--muted); font-size:13px; }
-  main { display:grid; grid-template-columns: minmax(0,1fr) 360px; gap:20px; padding:20px; max-width:1200px; margin:0 auto; }
-  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  main { display:grid; grid-template-columns: minmax(0,1fr) 360px; gap:20px; padding:20px; max-width:1700px; margin:0 auto; }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0,1fr); padding:12px; gap:12px; } .stage { min-height:0; } .stage canvas { max-height:84vh; } }
   .stage { position:relative; background:#111; border-radius:8px; overflow:hidden; display:flex; justify-content:center; align-items:center; min-height:420px; }
   .stage video { display:none; }
-  .stage canvas { max-width:100%; max-height:78vh; display:block; }
+  .stage canvas { width:100%; height:auto; max-height:88vh; object-fit:contain; display:block; }
+  .stage:fullscreen { border-radius:0; } .stage:fullscreen canvas { height:100vh; max-height:100vh; }
   .overlay-msg { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#eee; text-align:center; padding:20px; }
   .panel { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; }
   .panel h2 { font-size:14px; margin:0 0 8px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
   .row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  select { max-width:100%; }
   button, select { font:inherit; padding:8px 12px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
   button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
   button:disabled { opacity:.5; cursor:default; }
@@ -39,7 +41,7 @@
   .badge.no { background:#fbeaea; color:var(--bad); }
   .guide { margin:0 0 10px; padding:10px 12px; border-radius:6px; background:#eef3fa; font-size:13px; }
   .guide b { color:var(--accent); }
-  .proc { position:absolute; left:8px; top:8px; padding:3px 8px; border-radius:4px; background:rgba(0,0,0,.6); color:#fff; font-size:12px; }
+  .proc { position:absolute; right:8px; top:8px; padding:3px 8px; border-radius:4px; background:rgba(0,0,0,.6); color:#fff; font-size:12px; }
   .note { margin:10px 0 0; padding:8px 10px; border-left:3px solid var(--warn); background:#fbf3e0; font-size:12px; }
 </style>
 </head>
@@ -65,6 +67,7 @@
       <div class="row">
         <button class="primary" id="btnSample" disabled>Örnek klip / Sample clip</button>
         <button id="btnCam" disabled>Kamera / Camera</button>
+        <button id="btnFull">Tam ekran / Fullscreen</button>
       </div>
       <h2>Egzersiz / Exercise</h2>
       <div class="row"><select id="exercise"></select></div>
@@ -78,6 +81,7 @@
       <div class="guide" id="camguide"></div>
       <p class="meta" id="ruleinfo"></p>
       <p class="note" id="calnote"></p>
+      <p class="note" id="framenote">Kadraj çerçevesi ve hareket kontrolü (yalnızca canlı kamera) değerlendirilmedi; tek bir kişinin tek bir telefon kaydına bakılarak ayarlandı. Çerçeve kırmızıyken (vücut kadraj dışında) ya da turuncuyken (çok fazla hareket: iki ayak birden yer değiştiriyor) tekrar sayılmaz. Çerçevenin yeşil olması ölçümün doğru olduğu anlamına gelmez.<span class="en">The frame outline and the movement check (live camera only) are not evaluated; they were set by looking at one phone recording of one person. No reps are counted while the outline is red (body outside the frame) or amber (too much movement: both feet changing place). A green outline does not mean the measurement is correct.</span></p>
     </div>
     <div class="panel" style="margin-top:16px">
       <h2>Tekrar / Reps</h2>
@@ -237,12 +241,13 @@ function gtLabelAt(frame){
 }
 function logRep(res, frame){
   $('count').textContent = res.n; showFeedback(res.verdict);
+  ov.flash = { n: res.n, cls: res.verdict.cls, tr: res.verdict.tr, en: res.verdict.en, until: performance.now() + FLASH_MS };
   const tr = document.createElement('tr');
   const lab = res.verdict.flag === true ? 'uyarı / flag' : res.verdict.flag === false ? 'iyi / ok' : '—';
   tr.innerHTML = `<td>${res.n}</td><td>${Number.isFinite(res.score) ? res.score.toFixed(2) : '—'}</td><td>${lab}</td><td>${gtLabelAt(frame)}</td>`;
   $('log').querySelector('tbody').prepend(tr);
 }
-function reset(){ state = newState(); $('count').textContent = '0'; $('log').querySelector('tbody').innerHTML = '';
+function reset(){ state = newState(); ov = newOverlay(); $('count').textContent = '0'; $('log').querySelector('tbody').innerHTML = '';
   const e = CFG.exercises[curEx()];
   $('sidebox').hidden = !e.side_select;
   if (e.side_select) $('sidehint').textContent = `${e.side_hint_tr} / ${e.side_hint_en}`;
@@ -251,14 +256,140 @@ function reset(){ state = newState(); $('count').textContent = '0'; $('log').que
   $('ruleinfo').innerHTML = ruleInfoHTML(e);
   showFeedback({cls:'', tr:'Hazır. Egzersize başla.', en:'Ready. Start exercising.'}); }
 
-function draw(lms, w, h){
-  ctx.drawImage(video, 0, 0, w, h);
-  if (!lms) return;
-  ctx.lineWidth = Math.max(2, w/200); ctx.strokeStyle = '#4fd1c5'; ctx.fillStyle = '#fff';
-  for (const [a,b] of EDGES){ if (lms[a].visibility < 0.3 || lms[b].visibility < 0.3) continue;
-    ctx.beginPath(); ctx.moveTo(lms[a].x*w, lms[a].y*h); ctx.lineTo(lms[b].x*w, lms[b].y*h); ctx.stroke(); }
-  for (const i of Object.values(MPI)){ const p = lms[i]; if (p.visibility < 0.3) continue;
-    ctx.beginPath(); ctx.arc(p.x*w, p.y*h, Math.max(3, w/150), 0, 7); ctx.fill(); }
+// ---------- overlay (display only; nothing here feeds the rule score or the evaluated counter) ----------
+const DRAWN = [0,11,12,13,14,15,16,23,24,25,26,27,28,31,32];   // joints that get a dot
+const FRAME_CORE = [11,12,23,24,25,26,27,28], FRAME_PAIRS = [[11,12],[23,24],[25,26],[27,28]];
+const COL = { bone:'#39ff14', joint:'#ff2d2d', ok:'#22c55e', unsure:'#fbbf24', bad:'#ef4444', ink:'rgba(10,12,14,.72)' };
+const FRAME_OK_MS = 600, FRAME_BAD_MS = 700, MOVE_WIN_MS = 600, MOVE_LIMIT = 0.25, MOVE_HOLD_MS = 1000, FLASH_MS = 3000;
+let ov = newOverlay();
+function newOverlay(){ return { frame:'bad', okSince:null, badSince:null, mv:[], moveUntil:-Infinity, flash:null, t:0 }; }
+const confident = p => p.visibility >= CFG.visibility_min;
+
+// Body in frame (live camera only): shoulders, hips, knees and ankles inside the image (1% margin) and, for each
+// left/right pair, at least one side confidently visible (in a side view the far side is hidden). The outline turns
+// red only after 0.7 s outside, so a brief landmark slip does not flash red. Not evaluated.
+function bodyInFrame(lms){
+  if (!lms) return false;
+  const inside = p => p.x >= 0.01 && p.x <= 0.99 && p.y >= 0.01 && p.y <= 0.99;
+  return FRAME_CORE.every(i => inside(lms[i])) && FRAME_PAIRS.every(([a, b]) => confident(lms[a]) || confident(lms[b]));
+}
+function updateFrameState(lms, t){
+  if (bodyInFrame(lms)){ ov.badSince = null; if (ov.okSince === null) ov.okSince = t; if (t - ov.okSince >= FRAME_OK_MS) ov.frame = 'ok'; }
+  else { ov.okSince = null; if (ov.badSince === null) ov.badSince = t; if (t - ov.badSince >= FRAME_BAD_MS) ov.frame = 'bad'; }
+}
+// Too much movement (live camera only): when BOTH ankle landmarks travel more than MOVE_LIMIT x trunk length within
+// 0.6 s (walking, jumping, dancing; in the exercises here at least one foot stays put), counting is paused for 1 s.
+// MOVE_LIMIT is above the largest value seen during 5 recorded squats (0.19). Not evaluated.
+function updateMotion(lms, w, h, t){
+  if (!lms){ ov.mv = []; return; }
+  const P = i => [lms[i].x * w, lms[i].y * h];
+  ov.mv.push({ t, a: [P(27), P(28)], trunk: norm(sub(mid(P(11), P(12)), mid(P(23), P(24)))) });
+  while (t - ov.mv[0].t > MOVE_WIN_MS) ov.mv.shift();
+  if (ov.mv.length < 3) return;
+  const trunk = ov.mv.reduce((a, m) => a + m.trunk, 0) / ov.mv.length || 1;
+  const travel = j => { const xs = ov.mv.map(m => m.a[j][0]), ys = ov.mv.map(m => m.a[j][1]);
+    return Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) / trunk; };
+  if (Math.min(travel(0), travel(1)) > MOVE_LIMIT) ov.moveUntil = t + MOVE_HOLD_MS;
+}
+// live camera, body not in frame or moving too much: drop the rep in progress and the smoothing buffer, keep the count
+function pauseCounting(){
+  if (state.phase === 'rest' && state.valley === null && !state.buf.length) return;
+  const { count, lastCountT } = state; state = newState(); state.count = count; state.lastCountT = lastCountT;
+}
+// what the current rule measures, live: where to draw it, its value, and whether it is past the threshold right now
+// (only for validated rules whose per-frame value can be compared with the threshold directly)
+function liveMeasure(ex, s, lms, side){
+  const e = CFG.exercises[ex], opp = side === 'l' ? 'r' : 'l';
+  const best = (a, b) => lms[a].visibility >= lms[b].visibility ? a : b;
+  const deg = v => Number.isFinite(v) ? v.toFixed(0) + '°' : '—', num = v => Number.isFinite(v) ? v.toFixed(2) : '—';
+  let m;
+  switch (ex){
+    case 1: m = { at: MPI[side+'_hip'], tr:'gövde çizgisi', en:'body line', val: deg(s[side+'_bodyline']), sub: 'kural: tekrar içindeki değişim / rule: range within the rep' }; break;
+    case 2: { const v = nanmean([s.l_wrist_height, s.r_wrist_height]);
+      m = { at: best(15, 16), tr:'bilek yüksekliği', en:'wrist height', val: num(v), sub: `kural: tekrardaki en yüksek değer, eşik / rule: highest value in the rep, threshold ${(-e.threshold).toFixed(2)}` }; break; }
+    case 3: { const v = nanmean([s.l_bodyline, s.r_bodyline]);
+      m = { at: best(23, 24), tr:'gövde çizgisi', en:'body line', val: deg(v), sub: `eşik / threshold ${(160 - e.threshold).toFixed(0)}°`, over: v < 160 - e.threshold }; break; }
+    case 4: m = { at: best(11, 12), tr:'gövde eğimi', en:'trunk lean', val: deg(s.trunk_lean), sub: 'kural: tekrar içindeki değişim / rule: range within the rep' }; break;
+    case 5: { const v = s[opp+'_knee'];
+      m = { at: MPI[opp+'_knee'], tr:'arka diz', en:'rear knee', val: deg(v), sub: `hedef / target ≤ ${(90 + e.threshold).toFixed(0)}°` }; break; }
+    default: { const v = nanmean([s.l_knee_over_ankle, s.r_knee_over_ankle]);
+      m = { at: best(25, 26), tr:'diz → bilek', en:'knee past ankle', val: num(v), sub: `eşik / threshold ${e.threshold.toFixed(2)}`, over: v > e.threshold }; }
+  }
+  m.over = !!(e.validated && m.over);
+  if (!e.validated) m.sub = 'kural doğrulanmadı, geri bildirim yok / rule not validated, no feedback';   // no target next to an unvalidated rule
+  return m;
+}
+
+function drawSkeleton(lms, w, h){
+  const u = Math.min(w, h) / 100, X = i => lms[i].x * w, Y = i => lms[i].y * h;
+  ctx.lineCap = 'round'; ctx.lineWidth = 0.55 * u;
+  for (const [a, b] of EDGES){
+    const sure = confident(lms[a]) && confident(lms[b]);
+    ctx.setLineDash(sure ? [] : [1.2*u, 1.2*u]); ctx.strokeStyle = sure ? COL.bone : COL.unsure;
+    ctx.beginPath(); ctx.moveTo(X(a), Y(a)); ctx.lineTo(X(b), Y(b)); ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  for (const i of DRAWN){
+    ctx.fillStyle = confident(lms[i]) ? COL.joint : COL.unsure;
+    ctx.beginPath(); ctx.arc(X(i), Y(i), (i > 28 ? 0.6 : 0.85) * u, 0, 7); ctx.fill();
+  }
+}
+function wrapLines(text, maxW){
+  const out = []; let line = '';
+  for (const word of text.split(' ')){ const t = line ? line + ' ' + word : word;
+    if (line && ctx.measureText(t).width > maxW){ out.push(line); line = word; } else line = t; }
+  if (line) out.push(line); return out;
+}
+const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
+// text with a thin black outline, no backdrop; shrinks to fit maxW
+function txt(text, x, y, size, fill, align = 'left', maxW = Infinity){
+  ctx.font = `800 ${size}px ${FONT}`; const tw = ctx.measureText(text).width;
+  if (tw > maxW){ size *= maxW / tw; ctx.font = `800 ${size}px ${FONT}`; }
+  ctx.textAlign = align; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2, size * 0.16); ctx.strokeStyle = 'rgba(0,0,0,.9)';
+  ctx.strokeText(text, x, y); ctx.fillStyle = fill; ctx.fillText(text, x, y); ctx.textAlign = 'left';
+  return size;
+}
+// text is drawn after the mirror transform is undone, so it stays readable; mirror = live camera (selfie view)
+function drawHud(lms, s, w, h, mirror){
+  const f = Math.min(w, h) / 18, pad = f * 0.5, now = performance.now();
+  ctx.textBaseline = 'top';
+  // frame outline + a few large words when counting is paused (live camera only)
+  if (mirror){
+    const st = ov.frame !== 'ok' ? 'bad' : ov.t < ov.moveUntil ? 'move' : 'ok';
+    const c = st === 'bad' ? COL.bad : st === 'move' ? COL.unsure : COL.ok, g = f * (st === 'ok' ? 0.6 : 1.1);
+    const glow = (x0, y0, x1, y1, rx, ry, rw, rh) => { const gr = ctx.createLinearGradient(x0, y0, x1, y1);
+      gr.addColorStop(0, c + (st === 'ok' ? '77' : 'aa')); gr.addColorStop(1, c + '00'); ctx.fillStyle = gr; ctx.fillRect(rx, ry, rw, rh); };
+    glow(0, 0, 0, g, 0, 0, w, g); glow(0, h, 0, h - g, 0, h - g, w, g); glow(0, 0, g, 0, 0, 0, g, h); glow(w, 0, w - g, 0, w - g, 0, g, h);
+    ctx.lineWidth = Math.max(3, f * 0.16); ctx.strokeStyle = c; ctx.strokeRect(ctx.lineWidth / 2, ctx.lineWidth / 2, w - ctx.lineWidth, h - ctx.lineWidth);
+    if (st !== 'ok'){
+      const msg = st === 'move' ? ['TOO MUCH MOVEMENT', 'ÇOK FAZLA HAREKET'] : lms ? ['BODY OUTSIDE FRAME', 'VÜCUT KADRAJ DIŞINDA'] : ['NO PERSON', 'KİMSE GÖRÜNMÜYOR'];
+      const y = w > h ? pad : pad + f * 3.6, sz = txt(msg[0], w / 2, y, f * 1.35, c, 'center', w - pad * 4);
+      txt(msg[1], w / 2, y + sz * 1.15, f * 0.75, '#fff', 'center', w - pad * 4);
+    }
+  }
+  // rep count: just the number
+  txt(String(state.count), pad * 1.2, pad * 0.4, f * 3.4, '#fff');
+  // live value of what the rule measures, next to its joint
+  const mj = lms && s ? liveMeasure(curEx(), s, lms, curSide()) : null;
+  if (mj && lms[mj.at].x >= 0 && lms[mj.at].x <= 1 && lms[mj.at].y >= 0 && lms[mj.at].y <= 1){   // hidden while its joint is outside the image
+    const p = lms[mj.at], sure = confident(p), over = sure && mj.over, c = over ? COL.bad : sure ? '#fff' : COL.unsure;
+    const jx = mirror ? (1 - p.x) * w : p.x * w, jy = p.y * h;
+    ctx.lineWidth = f * 0.22; ctx.strokeStyle = 'rgba(0,0,0,.9)'; ctx.beginPath(); ctx.arc(jx, jy, f * 0.7, 0, 7); ctx.stroke();
+    ctx.lineWidth = f * 0.11; ctx.strokeStyle = c; ctx.beginPath(); ctx.arc(jx, jy, f * 0.7, 0, 7); ctx.stroke();
+    ctx.font = `800 ${f * 1.2}px ${FONT}`; const bw = Math.max(ctx.measureText(mj.val).width, f * 3.2);
+    const right = jx + f * 1.1 + bw <= w - pad, x = right ? jx + f * 1.1 : jx - f * 1.1, al = right ? 'left' : 'right';
+    const y = Math.max(pad, Math.min(h - pad - f * 1.9, jy - f * 0.95));
+    txt(mj.en, x, y, f * 0.55, '#fff', al); txt(mj.val, x, y + f * 0.62, f * 1.2, c, al);
+  }
+  // a rep just ended: what the rule said
+  if (ov.flash && now < ov.flash.until){
+    const fl = ov.flash, c = fl.cls === 'bad' ? '#ff5a5a' : fl.cls === 'ok' ? COL.bone : COL.unsure, maxW = w - pad * 4;
+    ctx.font = `800 ${f * 0.9}px ${FONT}`; const l1 = wrapLines(fl.tr, maxW);
+    ctx.font = `800 ${f * 0.58}px ${FONT}`; const l2 = wrapLines(fl.en, maxW);
+    let y = h - pad * 1.6 - l1.length * f * 1.08 - l2.length * f * 0.72;
+    for (const l of l1){ txt(l, w / 2, y, f * 0.9, c, 'center'); y += f * 1.08; }
+    for (const l of l2){ txt(l, w / 2, y, f * 0.58, '#fff', 'center'); y += f * 0.72; }
+  }
 }
 
 // one video frame: detect (tDet = monotonic detector timestamp), draw, count (tCount = counter timestamp, ms)
@@ -267,17 +398,23 @@ function processFrame(tDet, tCount, frameNo){
   if (canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; }
   const r = landmarker.detectForVideo(video, tDet); lastTs = tDet;
   const lms = r.landmarks && r.landmarks[0];
-  if (mode === 'camera'){ ctx.save(); ctx.translate(w, 0); ctx.scale(-1, 1); draw(lms, w, h); ctx.restore(); } else draw(lms, w, h);
+  const cam = mode === 'camera'; let s = null; ov.t = tCount;
+  if (cam){ updateFrameState(lms, tCount); updateMotion(lms, w, h, tCount); }
   if (lms){
     const J = {}; for (const [k,i] of Object.entries(MPI)) J[k] = [lms[i].x*w, lms[i].y*h];
-    const s = frameSignals(J);
+    s = frameSignals(J);
     const ex = curEx(); const e = CFG.exercises[ex];
     const visMean = nanmean(visJoints(e).map(k => lms[MPI[k]].visibility));
-    const res = step(ex, s, visMean, tCount);
-    if (res) logRep(res, frameNo);
+    // live camera: no counting while the body is outside the frame (red) or moving too much (amber); the sample clip is never gated
+    if (cam && (ov.frame !== 'ok' || tCount < ov.moveUntil)) pauseCounting();
+    else { const res = step(ex, s, visMean, tCount); if (res) logRep(res, frameNo); }
     const c = countSignal(ex, s, curSide());
     $('angles').textContent = `diz/knee L ${s.l_knee.toFixed(0)}° R ${s.r_knee.toFixed(0)}° · gövde/trunk ${s.trunk_lean.toFixed(0)}° · sayım sinyali ${Number.isFinite(c) ? c.toFixed(0) : '—'}`;
-  }
+  } else if (cam) pauseCounting();
+  ctx.save(); if (cam){ ctx.translate(w, 0); ctx.scale(-1, 1); }
+  ctx.drawImage(video, 0, 0, w, h); if (lms) drawSkeleton(lms, w, h);
+  ctx.restore();
+  drawHud(lms, s, w, h, cam);
 }
 
 // camera: real time, timestamps = performance.now() (shifted so detector timestamps stay increasing after a sample run)
@@ -332,9 +469,8 @@ async function startCam(){
   await video.play(); $('msg').style.display = 'none'; running = true; requestAnimationFrame(loop);
 }
 function camInfoHTML(){
-  const e = CFG.exercises[curEx()];
-  return 'Canlı kamera: görüntü cihazından çıkmaz. / Live camera: video never leaves your device.' +
-    `<span class="guide" style="display:block;margin-top:6px">${camGuideHTML(e)}</span>`;
+  return 'Canlı kamera: görüntü cihazından çıkmaz. / Live camera: video never leaves your device. ' +
+    'Çerçeve yeşilken sayım açık; kamera yerleşimi aşağıda. / Counting is on while the outline is green; camera placement is below.';
 }
 function stopCam(){ running = false; ++runToken; $('proc').hidden = true; if (stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }
 
@@ -354,6 +490,7 @@ async function init(){
   $('msg').textContent = 'Hazır. Örnek klibi ya da kamerayı başlat. / Ready: start the sample clip or the camera.';
   $('btnSample').disabled = false; $('btnCam').disabled = false;
   $('btnSample').onclick = startSample; $('btnCam').onclick = startCam;
+  $('btnFull').onclick = () => { const st = document.querySelector('.stage'); if (document.fullscreenElement) document.exitFullscreen(); else if (st.requestFullscreen) st.requestFullscreen(); };
   reset();
   if (new URLSearchParams(location.search).has('autoplay')) startSample();
 }
