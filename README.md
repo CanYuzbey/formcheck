@@ -247,6 +247,17 @@ Thresholds come from `demo/config.json`, produced by `eval/export_demo_config.py
   squat and lunge rules only measure what they claim from the side.
 - **Calibration note:** the thresholds come from the lab cameras of the dataset; none was tested on a laptop or phone
   camera.
+- **Live overlay (camera and sample clip):** dots and lines on the tracked joints, green when MediaPipe's visibility is
+  at least 0.5 and amber/dashed below; the live value of what the current rule measures next to its joint; the rep
+  count; and a banner with the rule's verdict when a rep ends. Drawing only: the five parity-checked functions are
+  unchanged and the sample clip still counts 11 of 11.
+- **Frame outline (live camera only, not evaluated):** the outline is green when head, shoulders, hips, knees, ankles
+  and toes are inside the image and at least one side of each pair is visible; otherwise it is red and no reps are
+  counted (the rep in progress is dropped). An amber outline with "clear the space around you" appears when an ankle
+  landmark changes direction 4 or more times within a second; this is a warning only. Both were set by looking at one
+  phone recording of one person (Galaxy A55 front camera, about 9 fps). Replaying that same recording, the red outline
+  removed 35 of 40 counts that were not squats, kept all 5 real squats, and did not count 2 squats done with the feet
+  out of frame; 5 counts that were not squats remained. A green outline does not mean the measurement is correct.
 
 Serve locally: `python -m http.server -d demo 8000` → http://localhost:8000. Hosted: `.github/workflows/pages.yml` publishes `demo/` to GitHub Pages on every push to `main` (Settings → Pages → Source: GitHub Actions).
 
@@ -267,6 +278,8 @@ Serve locally: `python -m http.server -d demo 8000` → http://localhost:8000. H
 - The visibility gate ("not sure, ask your physiotherapist") is not evaluated.
 - E2's primary counting window is derived from the annotations (optimistic); full-video counts are reported too.
 - Camera-placement guidance and the working-side selector in the demo are not evaluated.
+- The live-camera frame outline (counting gate) and jitter warning are not evaluated; they were set on one phone
+  recording of one person, and reps are still counted from movements that are not the exercise.
 - No validation on Turkish home videos, phones, clothing or rooms other than the dataset lab.
 - Two of six rules (arm VW, lunge) do not separate correct from incorrect reps on held-out persons.
 - Not a medical device; it does not diagnose or prescribe.

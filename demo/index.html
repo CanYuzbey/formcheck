@@ -12,7 +12,7 @@
   header h1 { margin:0; font-size:20px; }
   header p { margin:4px 0 0; color:var(--muted); font-size:13px; }
   main { display:grid; grid-template-columns: minmax(0,1fr) 360px; gap:20px; padding:20px; max-width:1200px; margin:0 auto; }
-  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0,1fr); padding:12px; gap:12px; } .stage { min-height:0; } .stage canvas { max-height:84vh; } }
   .stage { position:relative; background:#111; border-radius:8px; overflow:hidden; display:flex; justify-content:center; align-items:center; min-height:420px; }
   .stage video { display:none; }
   .stage canvas { max-width:100%; max-height:78vh; display:block; }
@@ -20,6 +20,7 @@
   .panel { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; }
   .panel h2 { font-size:14px; margin:0 0 8px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
   .row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  select { max-width:100%; }
   button, select { font:inherit; padding:8px 12px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
   button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
   button:disabled { opacity:.5; cursor:default; }
@@ -39,7 +40,7 @@
   .badge.no { background:#fbeaea; color:var(--bad); }
   .guide { margin:0 0 10px; padding:10px 12px; border-radius:6px; background:#eef3fa; font-size:13px; }
   .guide b { color:var(--accent); }
-  .proc { position:absolute; left:8px; top:8px; padding:3px 8px; border-radius:4px; background:rgba(0,0,0,.6); color:#fff; font-size:12px; }
+  .proc { position:absolute; right:8px; top:8px; padding:3px 8px; border-radius:4px; background:rgba(0,0,0,.6); color:#fff; font-size:12px; }
   .note { margin:10px 0 0; padding:8px 10px; border-left:3px solid var(--warn); background:#fbf3e0; font-size:12px; }
 </style>
 </head>
@@ -78,6 +79,7 @@
       <div class="guide" id="camguide"></div>
       <p class="meta" id="ruleinfo"></p>
       <p class="note" id="calnote"></p>
+      <p class="note" id="framenote">Kadraj çerçevesi ve titreme uyarısı (yalnızca canlı kamera) değerlendirilmedi; tek bir kişinin tek bir telefon kaydına bakılarak ayarlandı. Çerçeve kırmızıyken tekrar sayılmaz. Çerçevenin yeşil olması ölçümün doğru olduğu anlamına gelmez.<span class="en">The frame outline and the jitter warning (live camera only) are not evaluated; they were set by looking at one phone recording of one person. No reps are counted while the outline is red. A green outline does not mean the measurement is correct.</span></p>
     </div>
     <div class="panel" style="margin-top:16px">
       <h2>Tekrar / Reps</h2>
@@ -237,12 +239,13 @@ function gtLabelAt(frame){
 }
 function logRep(res, frame){
   $('count').textContent = res.n; showFeedback(res.verdict);
+  ov.flash = { n: res.n, cls: res.verdict.cls, tr: res.verdict.tr, en: res.verdict.en, until: performance.now() + FLASH_MS };
   const tr = document.createElement('tr');
   const lab = res.verdict.flag === true ? 'uyarı / flag' : res.verdict.flag === false ? 'iyi / ok' : '—';
   tr.innerHTML = `<td>${res.n}</td><td>${Number.isFinite(res.score) ? res.score.toFixed(2) : '—'}</td><td>${lab}</td><td>${gtLabelAt(frame)}</td>`;
   $('log').querySelector('tbody').prepend(tr);
 }
-function reset(){ state = newState(); $('count').textContent = '0'; $('log').querySelector('tbody').innerHTML = '';
+function reset(){ state = newState(); ov = newOverlay(); $('count').textContent = '0'; $('log').querySelector('tbody').innerHTML = '';
   const e = CFG.exercises[curEx()];
   $('sidebox').hidden = !e.side_select;
   if (e.side_select) $('sidehint').textContent = `${e.side_hint_tr} / ${e.side_hint_en}`;
@@ -251,14 +254,181 @@ function reset(){ state = newState(); $('count').textContent = '0'; $('log').que
   $('ruleinfo').innerHTML = ruleInfoHTML(e);
   showFeedback({cls:'', tr:'Hazır. Egzersize başla.', en:'Ready. Start exercising.'}); }
 
-function draw(lms, w, h){
-  ctx.drawImage(video, 0, 0, w, h);
-  if (!lms) return;
-  ctx.lineWidth = Math.max(2, w/200); ctx.strokeStyle = '#4fd1c5'; ctx.fillStyle = '#fff';
-  for (const [a,b] of EDGES){ if (lms[a].visibility < 0.3 || lms[b].visibility < 0.3) continue;
-    ctx.beginPath(); ctx.moveTo(lms[a].x*w, lms[a].y*h); ctx.lineTo(lms[b].x*w, lms[b].y*h); ctx.stroke(); }
-  for (const i of Object.values(MPI)){ const p = lms[i]; if (p.visibility < 0.3) continue;
-    ctx.beginPath(); ctx.arc(p.x*w, p.y*h, Math.max(3, w/150), 0, 7); ctx.fill(); }
+// ---------- overlay (display only; nothing here feeds the rule score or the evaluated counter) ----------
+const DRAWN = [0,11,12,13,14,15,16,23,24,25,26,27,28,31,32];   // joints that get a dot
+const HOLLOW = new Set([0,15,16,27,28]);                       // head, hands, feet: larger hollow circles
+const FRAME_CORE = [0,11,12,23,24,25,26,27,28], FRAME_PAIRS = [[11,12],[23,24],[25,26],[27,28]];
+const COL = { ok:'#22c55e', unsure:'#fbbf24', bad:'#ef4444', ink:'rgba(10,12,14,.72)' };
+const FRAME_OK_MS = 600, FRAME_BAD_MS = 300, JIT_STEP_MS = 90, JIT_WIN_MS = 1000, JIT_MIN_MOVE = 0.04, JIT_REVERSALS = 4, JIT_HOLD_MS = 1500, FLASH_MS = 3000;
+let ov = newOverlay();
+function newOverlay(){ return { frame:'bad', okSince:null, badSince:null, jit:[], jitUntil:-Infinity, flash:null, t:0 }; }
+const confident = p => p.visibility >= CFG.visibility_min;
+
+// Whole body in frame (live camera only): head, shoulders, hips, knees, ankles inside the image with a 2% margin, hands,
+// elbows and toes inside the image, and for each left/right pair at least one side confidently visible (in a side view
+// the far side is hidden). Not evaluated.
+function bodyInFrame(lms){
+  if (!lms) return false;
+  const inside = (p, m) => p.x >= m && p.x <= 1 - m && p.y >= m && p.y <= 1 - m;
+  if (!FRAME_CORE.every(i => inside(lms[i], 0.02)) || !DRAWN.every(i => inside(lms[i], 0))) return false;
+  return confident(lms[0]) && FRAME_PAIRS.every(([a, b]) => confident(lms[a]) || confident(lms[b]));
+}
+function updateFrameState(lms, t){
+  if (bodyInFrame(lms)){ ov.badSince = null; if (ov.okSince === null) ov.okSince = t; if (t - ov.okSince >= FRAME_OK_MS) ov.frame = 'ok'; }
+  else { ov.okSince = null; if (ov.badSince === null) ov.badSince = t; if (t - ov.badSince >= FRAME_BAD_MS) ov.frame = 'bad'; }
+}
+// Jitter warning (live camera only): an ankle landmark that changes direction >= JIT_REVERSALS times within 1 s (steps
+// larger than 4% of trunk length, sampled every >= 90 ms) is treated as unstable tracking. Warning only. Not evaluated.
+function updateJitter(lms, w, h, t){
+  if (!lms){ ov.jit = []; return; }
+  if (ov.jit.length && t - ov.jit[ov.jit.length - 1].t < JIT_STEP_MS) return;
+  const P = i => [lms[i].x * w, lms[i].y * h];
+  const trunk = norm(sub(mid(P(11), P(12)), mid(P(23), P(24)))) || 1;
+  ov.jit.push({ t, p: [27, 28].map(i => P(i).map(c => c / trunk)) });
+  while (t - ov.jit[0].t > JIT_WIN_MS) ov.jit.shift();
+  for (let j = 0; j < 2; j++){
+    let n = 0, pd = null;
+    for (let k = 1; k < ov.jit.length; k++){
+      const d = sub(ov.jit[k].p[j], ov.jit[k-1].p[j]); if (norm(d) < JIT_MIN_MOVE) continue;
+      if (pd && d[0]*pd[0] + d[1]*pd[1] < 0) n++; pd = d;
+    }
+    if (n >= JIT_REVERSALS) ov.jitUntil = t + JIT_HOLD_MS;
+  }
+}
+// live camera, body not in frame: drop the rep in progress and the smoothing buffer, keep the count
+function pauseCounting(){
+  if (state.phase === 'rest' && state.valley === null && !state.buf.length) return;
+  const { count, lastCountT } = state; state = newState(); state.count = count; state.lastCountT = lastCountT;
+}
+// what the current rule measures, live: where to draw it, its value, and whether it is past the threshold right now
+// (only for validated rules whose per-frame value can be compared with the threshold directly)
+function liveMeasure(ex, s, lms, side){
+  const e = CFG.exercises[ex], opp = side === 'l' ? 'r' : 'l';
+  const best = (a, b) => lms[a].visibility >= lms[b].visibility ? a : b;
+  const deg = v => Number.isFinite(v) ? v.toFixed(0) + '°' : '—', num = v => Number.isFinite(v) ? v.toFixed(2) : '—';
+  let m;
+  switch (ex){
+    case 1: m = { at: MPI[side+'_hip'], tr:'gövde çizgisi', en:'body line', val: deg(s[side+'_bodyline']), sub: 'kural: tekrar içindeki değişim / rule: range within the rep' }; break;
+    case 2: { const v = nanmean([s.l_wrist_height, s.r_wrist_height]);
+      m = { at: best(15, 16), tr:'bilek yüksekliği', en:'wrist height', val: num(v), sub: `kural: tekrardaki en yüksek değer, eşik / rule: highest value in the rep, threshold ${(-e.threshold).toFixed(2)}` }; break; }
+    case 3: { const v = nanmean([s.l_bodyline, s.r_bodyline]);
+      m = { at: best(23, 24), tr:'gövde çizgisi', en:'body line', val: deg(v), sub: `eşik / threshold ${(160 - e.threshold).toFixed(0)}°`, over: v < 160 - e.threshold }; break; }
+    case 4: m = { at: best(11, 12), tr:'gövde eğimi', en:'trunk lean', val: deg(s.trunk_lean), sub: 'kural: tekrar içindeki değişim / rule: range within the rep' }; break;
+    case 5: { const v = s[opp+'_knee'];
+      m = { at: MPI[opp+'_knee'], tr:'arka diz', en:'rear knee', val: deg(v), sub: `hedef / target ≤ ${(90 + e.threshold).toFixed(0)}°` }; break; }
+    default: { const v = nanmean([s.l_knee_over_ankle, s.r_knee_over_ankle]);
+      m = { at: best(25, 26), tr:'diz → bilek', en:'knee past ankle', val: num(v), sub: `eşik / threshold ${e.threshold.toFixed(2)}`, over: v > e.threshold }; }
+  }
+  m.over = !!(e.validated && m.over);
+  return m;
+}
+
+function drawSkeleton(lms, w, h){
+  const u = Math.min(w, h) / 100, X = i => lms[i].x * w, Y = i => lms[i].y * h;
+  ctx.lineCap = 'round';
+  for (const pass of [0, 1]) for (const [a, b] of EDGES){
+    const sure = confident(lms[a]) && confident(lms[b]);
+    ctx.setLineDash(sure ? [] : [1.6*u, 1.6*u]);
+    ctx.lineWidth = pass ? 0.9*u : 1.5*u; ctx.strokeStyle = pass ? (sure ? COL.ok : COL.unsure) : 'rgba(0,0,0,.45)';
+    ctx.beginPath(); ctx.moveTo(X(a), Y(a)); ctx.lineTo(X(b), Y(b)); ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  for (const i of DRAWN){
+    const c = confident(lms[i]) ? COL.ok : COL.unsure;
+    if (HOLLOW.has(i)){
+      const r = (i === 0 ? 3.4 : 2.3) * u;
+      ctx.lineWidth = 1.3*u; ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.arc(X(i), Y(i), r, 0, 7); ctx.stroke();
+      ctx.lineWidth = 0.8*u; ctx.strokeStyle = c; ctx.beginPath(); ctx.arc(X(i), Y(i), r, 0, 7); ctx.stroke();
+    } else {
+      const r = (i > 28 ? 0.9 : 1.4) * u;
+      ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.arc(X(i), Y(i), r + 0.5*u, 0, 7); ctx.fill();
+      ctx.fillStyle = c; ctx.beginPath(); ctx.arc(X(i), Y(i), r, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(X(i), Y(i), r * 0.45, 0, 7); ctx.fill();
+    }
+  }
+}
+function box(x, y, bw, bh, r, fill){ ctx.fillStyle = fill; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, bw, bh, r); else ctx.rect(x, y, bw, bh); ctx.fill(); }
+function wrapLines(text, maxW){
+  const out = []; let line = '';
+  for (const word of text.split(' ')){ const t = line ? line + ' ' + word : word;
+    if (line && ctx.measureText(t).width > maxW){ out.push(line); line = word; } else line = t; }
+  if (line) out.push(line); return out;
+}
+const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
+// text is drawn after the mirror transform is undone, so it stays readable; mirror = live camera (selfie view)
+function drawHud(lms, s, w, h, mirror){
+  const f = Math.min(w, h) / 18, pad = f * 0.45, now = performance.now();
+  ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+  // frame outline + status (live camera only)
+  let topY = pad;
+  if (mirror){
+    const jit = ov.frame === 'ok' && ov.t < ov.jitUntil;
+    const c = ov.frame !== 'ok' ? COL.bad : jit ? COL.unsure : COL.ok, g = f * 1.1;
+    const glow = (x0, y0, x1, y1, rx, ry, rw, rh) => { const gr = ctx.createLinearGradient(x0, y0, x1, y1);
+      gr.addColorStop(0, c + 'aa'); gr.addColorStop(1, c + '00'); ctx.fillStyle = gr; ctx.fillRect(rx, ry, rw, rh); };
+    glow(0, 0, 0, g, 0, 0, w, g); glow(0, h, 0, h - g, 0, h - g, w, g); glow(0, 0, g, 0, 0, 0, g, h); glow(w, 0, w - g, 0, w - g, 0, g, h);
+    ctx.lineWidth = Math.max(3, f * 0.16); ctx.strokeStyle = c; ctx.strokeRect(ctx.lineWidth / 2, ctx.lineWidth / 2, w - ctx.lineWidth, h - ctx.lineWidth);
+    const msg = ov.frame !== 'ok'
+      ? (lms ? ['Tüm vücudun kadraja girsin (ayakların dahil). Sayım durdu.', 'Get your whole body in frame, feet included. Counting is paused.']
+             : ['Kimse görünmüyor. Sayım durdu.', 'No person detected. Counting is paused.'])
+      : jit ? ['Takip titriyor: çevrendeki eşyaları kaldır.', 'Tracking is unstable: clear the space around you.']
+            : ['Kadraj tamam, sayım açık.', 'Body in frame, counting on.'];
+    const x0 = pad + f * 3.9, maxW = w - x0 - pad * 2;
+    ctx.font = `600 ${f * 0.62}px ${FONT}`; const l1 = wrapLines(msg[0], maxW - pad * 2);
+    ctx.font = `${f * 0.5}px ${FONT}`; const l2 = wrapLines(msg[1], maxW - pad * 2);
+    const bh = pad * 1.4 + l1.length * f * 0.78 + l2.length * f * 0.64;
+    box(x0, pad, maxW, bh, f * 0.3, COL.ink); ctx.fillStyle = c; ctx.fillRect(x0, pad, f * 0.18, bh);
+    let y = pad * 1.7; ctx.fillStyle = '#fff'; ctx.font = `600 ${f * 0.62}px ${FONT}`;
+    for (const l of l1){ ctx.fillText(l, x0 + pad, y); y += f * 0.78; }
+    ctx.fillStyle = '#d4d4d0'; ctx.font = `${f * 0.5}px ${FONT}`;
+    for (const l of l2){ ctx.fillText(l, x0 + pad, y); y += f * 0.64; }
+    topY = pad + bh + pad;
+  }
+  // rep count
+  box(pad, pad, f * 3.5, f * 3.1, f * 0.3, COL.ink);
+  ctx.fillStyle = '#d4d4d0'; ctx.font = `600 ${f * 0.46}px ${FONT}`; ctx.fillText('TEKRAR / REPS', pad * 1.6, pad * 1.7);
+  ctx.fillStyle = '#fff'; ctx.font = `700 ${f * 2}px ${FONT}`; ctx.fillText(String(state.count), pad * 1.6, pad * 1.5 + f * 0.6);
+  // live value of what the rule measures, next to its joint
+  const mj = lms && s ? liveMeasure(curEx(), s, lms, curSide()) : null;
+  if (mj && lms[mj.at].x >= 0 && lms[mj.at].x <= 1 && lms[mj.at].y >= 0 && lms[mj.at].y <= 1){   // hidden while its joint is outside the image
+    const m = mj, p = lms[m.at], sure = confident(p); if (!sure){ m.over = false; m.sub = 'eklem net görünmüyor / joint not clearly visible'; }
+    const jx = mirror ? (1 - p.x) * w : p.x * w, jy = p.y * h, c = m.over ? COL.bad : sure ? '#fff' : COL.unsure;
+    ctx.lineWidth = f * 0.14; ctx.strokeStyle = c; ctx.beginPath(); ctx.arc(jx, jy, f * 0.75, 0, 7); ctx.stroke();
+    ctx.font = `700 ${f * 0.95}px ${FONT}`; const wv = ctx.measureText(m.val).width;
+    ctx.font = `600 ${f * 0.52}px ${FONT}`; const wn = ctx.measureText(`${m.tr} / ${m.en}`).width;
+    ctx.font = `${f * 0.44}px ${FONT}`; const ws = ctx.measureText(m.sub).width;
+    const bw = Math.max(wv, wn, ws) + pad * 2, bh = f * 2.35;
+    let bx = jx + f * 1.3; if (bx + bw > w - pad) bx = jx - f * 1.3 - bw; bx = Math.max(pad, Math.min(w - pad - bw, bx));
+    const by = Math.max(topY, Math.min(h - pad - bh, jy - bh / 2));
+    ctx.lineWidth = f * 0.1; ctx.beginPath(); ctx.moveTo(jx + (bx > jx ? 1 : -1) * f * 0.75, jy); ctx.lineTo(bx > jx ? bx : bx + bw, by + bh / 2); ctx.stroke();
+    box(bx, by, bw, bh, f * 0.3, COL.ink);
+    if (m.over){ ctx.lineWidth = f * 0.12; ctx.strokeStyle = COL.bad; ctx.strokeRect(bx, by, bw, bh); }
+    ctx.fillStyle = '#d4d4d0'; ctx.font = `600 ${f * 0.52}px ${FONT}`; ctx.fillText(`${m.tr} / ${m.en}`, bx + pad, by + f * 0.22);
+    ctx.fillStyle = c; ctx.font = `700 ${f * 0.95}px ${FONT}`; ctx.fillText(m.val, bx + pad, by + f * 0.78);
+    ctx.fillStyle = '#d4d4d0'; ctx.font = `${f * 0.44}px ${FONT}`; ctx.fillText(m.sub, bx + pad, by + f * 1.8);
+  }
+  // legend
+  { const ly = h - pad - f * 0.55; ctx.font = `${f * 0.44}px ${FONT}`;
+    const t1 = 'emin / confident', t2 = 'emin değil / uncertain', lw = ctx.measureText(t1).width + ctx.measureText(t2).width + f * 2.6;
+    if (!(ov.flash && now < ov.flash.until)){
+      box(pad, ly - pad * 0.4, lw, f * 0.55 + pad * 0.8, f * 0.2, COL.ink);
+      let x = pad * 1.6; ctx.fillStyle = COL.ok; ctx.beginPath(); ctx.arc(x + f * 0.2, ly + f * 0.26, f * 0.2, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.fillText(t1, x + f * 0.6, ly); x += f * 0.6 + ctx.measureText(t1).width + f * 0.6;
+      ctx.fillStyle = COL.unsure; ctx.beginPath(); ctx.arc(x + f * 0.2, ly + f * 0.26, f * 0.2, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.fillText(t2, x + f * 0.6, ly); } }
+  // a rep just ended: show what the rule said
+  if (ov.flash && now < ov.flash.until){
+    const fl = ov.flash, c = fl.cls === 'bad' ? COL.bad : fl.cls === 'ok' ? COL.ok : COL.unsure, maxW = w - pad * 2;
+    ctx.font = `700 ${f * 0.72}px ${FONT}`; const l1 = wrapLines(`Tekrar ${fl.n}: ${fl.tr}`, maxW - pad * 3);
+    ctx.font = `${f * 0.52}px ${FONT}`; const l2 = wrapLines(`Rep ${fl.n}: ${fl.en}`, maxW - pad * 3);
+    const bh = pad * 1.6 + l1.length * f * 0.9 + l2.length * f * 0.66, by = h - pad - bh;
+    box(pad, by, maxW, bh, f * 0.3, COL.ink); ctx.fillStyle = c; ctx.fillRect(pad, by, f * 0.3, bh);
+    if (fl.cls === 'bad'){ ctx.lineWidth = f * 0.14; ctx.strokeStyle = c; ctx.strokeRect(pad, by, maxW, bh); }
+    let y = by + pad * 0.8; ctx.fillStyle = fl.cls === 'bad' ? '#fecaca' : '#fff'; ctx.font = `700 ${f * 0.72}px ${FONT}`;
+    for (const l of l1){ ctx.fillText(l, pad * 2.4, y); y += f * 0.9; }
+    ctx.fillStyle = '#d4d4d0'; ctx.font = `${f * 0.52}px ${FONT}`;
+    for (const l of l2){ ctx.fillText(l, pad * 2.4, y); y += f * 0.66; }
+  }
 }
 
 // one video frame: detect (tDet = monotonic detector timestamp), draw, count (tCount = counter timestamp, ms)
@@ -267,17 +437,23 @@ function processFrame(tDet, tCount, frameNo){
   if (canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; }
   const r = landmarker.detectForVideo(video, tDet); lastTs = tDet;
   const lms = r.landmarks && r.landmarks[0];
-  if (mode === 'camera'){ ctx.save(); ctx.translate(w, 0); ctx.scale(-1, 1); draw(lms, w, h); ctx.restore(); } else draw(lms, w, h);
+  const cam = mode === 'camera'; let s = null; ov.t = tCount;
+  if (cam){ updateFrameState(lms, tCount); updateJitter(lms, w, h, tCount); }
   if (lms){
     const J = {}; for (const [k,i] of Object.entries(MPI)) J[k] = [lms[i].x*w, lms[i].y*h];
-    const s = frameSignals(J);
+    s = frameSignals(J);
     const ex = curEx(); const e = CFG.exercises[ex];
     const visMean = nanmean(visJoints(e).map(k => lms[MPI[k]].visibility));
-    const res = step(ex, s, visMean, tCount);
-    if (res) logRep(res, frameNo);
+    // live camera: no counting until the whole body is in frame (red outline); the sample clip is never gated
+    if (cam && ov.frame !== 'ok') pauseCounting();
+    else { const res = step(ex, s, visMean, tCount); if (res) logRep(res, frameNo); }
     const c = countSignal(ex, s, curSide());
     $('angles').textContent = `diz/knee L ${s.l_knee.toFixed(0)}° R ${s.r_knee.toFixed(0)}° · gövde/trunk ${s.trunk_lean.toFixed(0)}° · sayım sinyali ${Number.isFinite(c) ? c.toFixed(0) : '—'}`;
-  }
+  } else if (cam) pauseCounting();
+  ctx.save(); if (cam){ ctx.translate(w, 0); ctx.scale(-1, 1); }
+  ctx.drawImage(video, 0, 0, w, h); if (lms) drawSkeleton(lms, w, h);
+  ctx.restore();
+  drawHud(lms, s, w, h, cam);
 }
 
 // camera: real time, timestamps = performance.now() (shifted so detector timestamps stay increasing after a sample run)
@@ -332,9 +508,8 @@ async function startCam(){
   await video.play(); $('msg').style.display = 'none'; running = true; requestAnimationFrame(loop);
 }
 function camInfoHTML(){
-  const e = CFG.exercises[curEx()];
-  return 'Canlı kamera: görüntü cihazından çıkmaz. / Live camera: video never leaves your device.' +
-    `<span class="guide" style="display:block;margin-top:6px">${camGuideHTML(e)}</span>`;
+  return 'Canlı kamera: görüntü cihazından çıkmaz. / Live camera: video never leaves your device. ' +
+    'Çerçeve yeşil olunca sayım başlar; kamera yerleşimi aşağıda. / Counting starts when the outline is green; camera placement is below.';
 }
 function stopCam(){ running = false; ++runToken; $('proc').hidden = true; if (stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }
 
