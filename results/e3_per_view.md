@@ -1,4 +1,4 @@
-# E3 per view (exploratory, post hoc, Amendment 4; no confidence intervals)
+# E3 per view (exploratory, post hoc, Amendment 5; no confidence intervals)
 
 | Exercise, camera | View | Reps | Incorrect / correct | Within-person AUROC | Sensitivity | Specificity | Median score correct / incorrect |
 |---|---|---|---|---|---|---|---|

@@ -59,7 +59,7 @@ correct/incorrect label shown next to FormCheck's verdict for every repetition.
   (camera 17 for arm abduction, arm VW, leg abduction and push-up; camera 18 for lunge and squat), chosen from the
   camera geometry measured at the first rep of each video. We made this change after seeing the results (before, all
   thresholds came from camera 18, which films the standing exercises mostly from the side while the demo asked for a
-  front view). Correction (Amendment 4): a camera films the recommended view in only about half of the reps (462 of
+  front view). Correction (Amendment 5): a camera films the recommended view in only about half of the reps (462 of
   1,057 reps are half-profile; push-up is the exception), and the sample clip is entirely half-profile.
 
 ## Evaluation

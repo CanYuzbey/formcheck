@@ -1,4 +1,4 @@
-"""Exploratory, post hoc (Amendment 4): E3 split by body orientation ('view' = dataset label cam17_orientation).
+"""Exploratory, post hoc (Amendment 5): E3 split by body orientation ('view' = dataset label cam17_orientation).
 Deployed thresholds from results/e3_mp_c*.json, test persons only, no confidence intervals (61-69 reps per row).
 Needs pandas >= 3 to read results/cache/*.pkl. Usage: python eval/e3_per_view.py  -> results/e3_per_view.md"""
 import os, sys, json
@@ -13,7 +13,7 @@ CASES = [(6, 18, {'front': 'side view (camera 17 label "front")', 'half-profile'
 
 
 def main():
-    lines = ['# E3 per view (exploratory, post hoc, Amendment 4; no confidence intervals)', '',
+    lines = ['# E3 per view (exploratory, post hoc, Amendment 5; no confidence intervals)', '',
              '| Exercise, camera | View | Reps | Incorrect / correct | Within-person AUROC | Sensitivity | Specificity | Median score correct / incorrect |',
              '|---|---|---|---|---|---|---|---|']
     for ex, cam, names in CASES:

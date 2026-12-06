@@ -58,7 +58,7 @@ CAMERA_EN = {
 # view ~0.8, profile ~0.15; this measurement has no script or results file in the repo): camera 17 sees arm abduction,
 # arm VW, leg abduction, lunge and squat from the front (0.68-0.82) and push-up from the side (0.29); camera 18 sees the
 # standing exercises from the side (0.13-0.21) and push-up head-on (0.95). BUT this describes the first rep only (see
-# Amendment 4 correction): 35 of 64 videos contain two body orientations and 462 of 1,057 reps are labelled half-profile,
+# Amendment 5 correction): 35 of 64 videos contain two body orientations and 462 of 1,057 reps are labelled half-profile,
 # so a camera films the exercise from the recommended view in only about half of the reps (push-up: all of them).
 # So: front-view exercises (1, 2, 4) -> camera 17; push-up (3, side view recommended) -> camera 17;
 # lunge (5) and squat (6) (side view recommended) -> camera 18.

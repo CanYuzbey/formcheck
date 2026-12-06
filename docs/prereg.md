@@ -133,7 +133,7 @@ file in this repository. The sample clip (PM_105, squat, camera 18) consists of 
 side view the demo asks users to film. The comment in `eval/export_demo_config.py` and the user-facing texts were corrected.
 The choice of source camera itself is unchanged and, as Amendment 3 says, was made knowing the results.
 
-### Amendment 4 (2026-12-06, exploratory and post hoc: made after all test-person results were seen)
+### Amendment 5 (2026-12-06, exploratory and post hoc: made after all test-person results were seen)
 Numbering note: the `demo-live` and `accuracy-exploration` work may add its own amendment; renumber when merging.
 - **E3 split by view (`eval/e3_per_view.py`, `results/e3_per_view.md`).** Squat on MediaPipe camera 18 and leg abduction
   on camera 17 (the two standing-exercise rules the demo gives feedback for), test

@@ -81,7 +81,7 @@ What this shows:
   "validated" flag now requires both the CI lower bound > 0.5 and the pre-registered Fisher verdict (it required only the
   CI until 2026-12-06; the protocol says feedback text is supported only if the Fisher test passes). Before, every
   threshold came from camera 18, which sees the standing exercises mostly from the side while the demo asked for a front view.
-  **Correction (2026-12-06, [Amendment 4](docs/prereg.md)):** "films it from the recommended view" holds for only about half
+  **Correction (2026-12-06, [Amendment 5](docs/prereg.md)):** "films it from the recommended view" holds for only about half
   of the reps. 35 of the 64 videos contain two body orientations and 462 of the 1,057 reps are labelled half-profile
   (push-up is the exception: all 96 reps are profile). The camera view was measured at the first rep of each video only.
   The per-view table below shows that this matters.
@@ -105,7 +105,7 @@ What this shows:
   (correct reps only, all 9 persons including dev persons 1-3: lower in 8 of 9, by 0.03 to 0.21, and higher by 0.05 in person 8). Within the side view alone the
   median score of correct reps still ranges from 0.31 to 0.54 across the 9 persons. So one threshold for everybody
   fits some people, and some views, much better than others.
-- **Per-view split (Amendment 4: exploratory, post hoc, no confidence intervals; 61 reps and 6 test persons per row).**
+- **Per-view split (Amendment 5: exploratory, post hoc, no confidence intervals; 61 reps and 6 test persons per row).**
   Test persons 4-10, deployed thresholds. "Side view" = reps the dataset labels `front` on camera 17 (camera 18 sees
   them from the side); "half-profile" = reps labelled half-profile.
 
@@ -285,7 +285,7 @@ Thresholds come from `demo/config.json`, produced by `eval/export_demo_config.py
 - **Per-exercise source camera:** each exercise's threshold, validation flag and counter parameter come from the lab
   camera that mostly films it from near the recommended view (camera 17: arm abduction, arm VW, leg abduction, push-up; camera 18:
   lunge, squat), decided from measured camera geometry (taken at the first rep of each video) but after the results were
-  known (Amendment 3). That camera films the recommended view in only about half of the reps (Amendment 4). Feedback is
+  known (Amendment 3). That camera films the recommended view in only about half of the reps (Amendment 5). Feedback is
   given for leg abduction and squat; push-up, arm abduction, arm VW and lunge show "rule not validated, no feedback".
 - **Rule panel:** shows the rule, its source with a "source verified" or "unverified source" badge (arm abduction, arm
   VW and squat), the source camera, the threshold, test AUROC with CI, and sensitivity/specificity at that threshold. (right/left) can be chosen for arm abduction, leg abduction and lunge; default right, as in the dataset.

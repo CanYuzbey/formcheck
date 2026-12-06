@@ -84,7 +84,7 @@ Kurallar ve E1-E3 sayıları değişmedi. Ayrıntı: `docs/prereg.md` Amendment 
 - README, Devpost, PLAN (eski plan notu, [not done]/[changed] işaretleri), spec, rules, related-products güncellendi. `eval/run_all.py` SUMMARY'ye demo yapılandırma tablosu ekliyor.
 
 ## Düzeltmeler (7 Aralık 2026, üçüncü denetim sonrası)
-Eski bölümler tarihçe olarak bırakıldı; geçerli olan şudur. Ayrıntı: `docs/prereg.md` (Amendment 3 düzeltmesi ve Amendment 4).
+Eski bölümler tarihçe olarak bırakıldı; geçerli olan şudur. Ayrıntı: `docs/prereg.md` (Amendment 3 düzeltmesi ve Amendment 5).
 - **Kamera görüşü:** bir kamera egzersizi önerilen açıdan yalnızca tekrarların yaklaşık yarısında görüyor (462/1057 tekrar yarı profil; şınav hariç). Örnek klibin 11 tekrarının hepsi yarı profil.
 - **Kaynaklar:** squat "dizi parmak ucunun önüne taşıma" ipucu S1'de yok (S2 lunge için söylüyor); şınav 160° eşiği projenin kendi seçimi; omuz broşürü (S4) kol kurallarını içermiyor; lunge kaynağı iki dizi de ~90° diyor. `docs/rules.md`.
 - **Demo "validated" bayrağı** artık hem CI alt sınırı > 0,5 hem de önceden kayıtlı Fisher kararını istiyor: şınav (kamera 17) geri bildirimini kaybetti.
