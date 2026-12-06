@@ -45,3 +45,19 @@ specification written before the run.
 Reading: the new rule ranks correctly on every input and nearly perfectly on mocap. On MediaPipe 2D from the demo
 camera the dev-fitted threshold flags almost every rep (specificity 0.15), so the rule cannot be deployed as it is.
 Full tables, the supervised calibration arm and the baseline arm of the new rule: `calib_test.md`, `lunge_test.md`.
+
+## Candidate C: lunge `front_knee_over_ankle`, swap-proof bottom-phase statistic (MediaPipe only)
+
+Score = median front-shin lean over the bottom of the rep, ignoring left/right per frame (docs/prereg.md 4.4). Chosen
+on dev persons after candidate B's test result was known; one test-person run. Same 133 test reps for all three rules.
+
+| input | within-person AUROC frozen `rear_knee_90` | candidate B (per-rep max) | candidate C | C - frozen [95% CI] | C - B [95% CI] | sens / spec frozen | sens C | spec C | Fisher p, supported |
+|---|---|---|---|---|---|---|---|---|---|
+| MediaPipe 2D cam17 | 0.40 [0.25, 0.53] | 0.67 [0.62, 0.72] | 0.69 [0.62, 0.74] | +0.29 [0.15, 0.45] | +0.02 [-0.02, 0.07] | 0.45 / 0.40 | 0.29 [0.13, 0.41] | 1.00 [1.00, 1.00] | <0.001, yes |
+| MediaPipe 2D cam18 (demo camera) | 0.42 [0.23, 0.56] | 0.68 [0.55, 0.82] | 0.92 [0.90, 0.96] | +0.50 [0.34, 0.70] | +0.24 [0.12, 0.37] | 0.32 / 0.57 | 0.91 [0.85, 0.97] | 0.65 [0.35, 0.90] | <0.001, yes |
+| MediaPipe 3D world cam17 | 0.35 [0.21, 0.47] | 0.64 [0.48, 0.79] | 0.78 [0.64, 0.91] | +0.43 [0.23, 0.64] | +0.14 [0.05, 0.23] | 0.54 / 0.29 | 0.45 [0.27, 0.60] | 0.93 [0.82, 1.00] | <0.001, yes |
+| MediaPipe 3D world cam18 | 0.38 [0.21, 0.52] | 0.72 [0.58, 0.84] | 0.95 [0.91, 0.97] | +0.56 [0.45, 0.71] | +0.23 [0.12, 0.37] | 0.32 / 0.53 | 0.77 [0.64, 0.88] | 0.93 [0.79, 1.00] | <0.001, yes |
+
+Reading: from the side view the lunge rule works on MediaPipe (0.42 -> 0.92 on the demo camera). From the front view
+it does not improve on candidate B. Exploratory: the test persons had been used once before for this rule idea, the
+threshold rests on one dev person, and the rule is not deployed.

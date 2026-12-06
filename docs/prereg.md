@@ -272,3 +272,19 @@ so this run is less independent than B's.
   input MediaPipe 2D camera 18. One arm, fixed dev-fitted threshold (no per-video baseline: it did not help candidate
   B). Metrics on the same reps: within-person AUROC with CI for the frozen rule, candidate B and candidate C; paired
   differences C - frozen and C - B; sensitivity and specificity of C with CI; the pre-registered Fisher test and CMH.
+
+#### 4.5 Result of candidate C's test-person run (2026-12-06, one run, after commit `3edee58`)
+Full table: `results/amendment4/lunge_c_test.md`. Nothing was changed after seeing these numbers.
+- **Side view: the lunge rule now works on MediaPipe.** MediaPipe 2D camera 18 (primary), within-person AUROC on the
+  same 133 test reps: frozen `rear_knee_90` 0.42 [0.23, 0.56], candidate B 0.68 [0.55, 0.82], candidate C
+  0.92 [0.90, 0.96]; C - frozen +0.50 [0.34, 0.70], C - B +0.24 [0.12, 0.37]. At the dev-fitted threshold (10.2 deg)
+  sensitivity 0.91 [0.85, 0.97], specificity 0.65 [0.35, 0.90]; Fisher p < 0.001, supported; CMH odds ratio 49.
+  MediaPipe 3D world camera 18: AUROC 0.95 [0.91, 0.97], sensitivity 0.77, specificity 0.93.
+- **Front view: no gain over candidate B.** MediaPipe 2D camera 17: 0.69 [0.62, 0.74] (B: 0.67), sensitivity 0.29,
+  specificity 1.00. A knee travelling forward is hard to see from the front. 3D world camera 17: 0.78 [0.64, 0.91].
+- **Limits.** Exploratory; the test persons had already been used once for candidate B, and the statistic was chosen
+  after B's result. The threshold comes from one dev person with both classes, and specificity 0.65 has a wide
+  interval. With 6 test persons who have lunge data the bootstrap intervals may be too narrow. Some incorrect lunges
+  are a different error (shallow depth, seen in dev person 3) that this rule does not target. Not compared with mocap
+  (raw joints not available). No physiotherapist has reviewed the rule, and the "knee over toes" cue is contested (4.2).
+- **Not changed.** `src/formcheck/rules.py`, `demo/config.json`, the demo and `results/SUMMARY.md` are as before.
