@@ -104,4 +104,4 @@ Serve locally: `python -m http.server -d demo 8000` → http://localhost:8000. A
   Zhang F., Grundmann M., "BlazePose: On-device Real-time Body Pose tracking", arXiv:2006.10204 (2020).
 - Libraries: NumPy, SciPy, pandas, scikit-learn, OpenCV, MediaPipe Tasks Vision (JS).
 - Rule sources: see [docs/rules.md](docs/rules.md).
-- Code licence: LICENCE_TBD
+- Code: MIT licence ([LICENSE](LICENSE)). The licence covers the code only; REHAB24-6 data and the demo clip stay under CC BY-NC 4.0.
