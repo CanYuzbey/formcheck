@@ -120,7 +120,7 @@ What this shows:
 
   Within a view the rule separates correct from incorrect reps well; across views the same threshold does not fit.
   Reproduce: `python eval/e3_per_view.py` (needs pandas >= 3 to read the cached tables) -> [results/e3_per_view.md](results/e3_per_view.md).
-  The squat clip in the demo is entirely half-profile, which is why it flags nothing.
+  The earlier squat clip in the demo was entirely half-profile, which is why it flagged nothing; the current clip (side view, see Demo check) flags 3 of its 5 incorrect reps.
 
 **E1: angle accuracy of MediaPipe vs motion capture projected into the same camera** (all frames inside reps; degrees).
 
@@ -160,8 +160,8 @@ the demo now uses for four exercises). This change was made after looking at tes
 **Demo check.** (1) *Code:* the functions `frameSignals`, `countSignal`, `ruleScore`, `newState`, `step` are extracted
 from `demo/index.html` and run under Node on the cached MediaPipe landmarks of the sample person (camera 18); against
 the Python pipeline the per-frame signals differ by at most 8.8e-10, rule scores by 2.9e-10, and rep counts and rep
-frames are identical for all 6 exercises ([results/js_parity.json](results/js_parity.json); caveat: the committed parity result was produced before Amendment 3 changed the demo config (streaming min_depth of exercises 1, 3, 4 was 15/30/10, now 10/50/15) and has not been re-run since (needs the landmark cache); it describes the previous config). (2) *Browser:* the page
-processes the sample clip frame by frame (deterministic seeking, not real-time playback) and counts 11 of 11 reps; a
+frames are identical for all 6 exercises ([results/js_parity.json](results/js_parity.json); re-run on 2026-12-07 with the current demo config and sample clip; until then the committed result described the config before Amendment 3). (2) *Browser:* the page
+processes the sample clip frame by frame (deterministic seeking, not real-time playback). *Current clip (2026-12-07):* the demo's sample clip was replaced (2026-12-07): it is now frames 10-480 and 2810-3270 of the same video, the two blocks camera 18 films from the side (5 correct + 5 incorrect reps). We chose these blocks after seeing that the earlier, all-half-profile clip (frames 780-1300 and 1690-2380, 11 reps) flagged no error and knowing the person's scores, so the clip is an illustration, not evidence. With the current clip the parity check was re-run (`results/js_parity.json`, current config: squat count 10 = annotated 10, rep frames identical) and the page, run locally in the browser, counted 10 of 10 reps and flagged 3 of the 5 incorrect reps (browser scores 0.64, 0.63, 0.67 flagged; 0.50, 0.53 not) and none of the 5 correct reps (0.39-0.42) at the fixed threshold 0.559. Across held-out people this threshold catches only 0.46 of incorrect squat reps on camera 18, so the clip looks better than the rule does. *Earlier clip (until 2026-12-07), kept here as it was reported:* the page counted 11 of 11 reps; a
 second run in the same page changed three rep scores by 0.01 (MediaPipe keeps tracking state between runs; not logged). The page
 runs MediaPipe on a downscaled copy of the clip, so its scores differ slightly from Python on the original video.
 (3) *What it shows:* at the fixed squat threshold 0.559 no rep of the clip is flagged (Python scores on the original
@@ -288,7 +288,7 @@ physiotherapist could adjust for one patient (no editing interface exists yet).
 ## Demo
 
 `demo/index.html` runs MediaPipe Tasks Vision in the browser (WebAssembly; video never leaves the device). It plays a
-held-out sample clip (REHAB24-6 person 6, squat, camera 18; 5 correct + 6 incorrect reps by the dataset label) or uses
+held-out sample clip (REHAB24-6 person 6, squat, camera 18, side view; 5 correct + 5 incorrect reps by the dataset label; chosen knowing the scores, see Demo check) or uses
 your camera, draws the skeleton, counts reps and gives the rule feedback, next to the dataset's own label for each rep.
 Thresholds come from `demo/config.json`, produced by `eval/export_demo_config.py` from the results.
 

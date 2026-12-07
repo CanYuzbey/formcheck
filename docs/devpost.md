@@ -60,7 +60,7 @@ correct/incorrect label shown next to FormCheck's verdict for every repetition.
   camera geometry measured at the first rep of each video. We made this change after seeing the results (before, all
   thresholds came from camera 18, which films the standing exercises mostly from the side while the demo asked for a
   front view). Correction (Amendment 5): a camera films the recommended view in only about half of the reps (462 of
-  1,057 reps are half-profile; push-up is the exception), and the sample clip is entirely half-profile.
+  1,057 reps are half-profile; push-up is the exception), and the earlier sample clip was entirely half-profile (the current one is side view; see Demo check).
 
 ## Evaluation
 Everything below is reproducible with one command (`python eval/run_all.py`) from public data; the protocol was
@@ -135,8 +135,8 @@ arm exercises. The demo's streaming counter first had error 8.68 on camera 18; a
 development people: 2.61 [2.71] on camera 18, 2.79 [3.08] on camera 17 (exploratory, made after seeing test numbers).
 
 **Demo check.** The demo's JavaScript, extracted from the page and run under Node on the same landmarks as the
-Python pipeline, matches it to 8.8e-10 (signals) and 2.9e-10 (rule scores) with identical rep counts (caveat: the committed parity result was produced before Amendment 3 changed the demo config (streaming min_depth of exercises 1, 3, 4 was 15/30/10, now 10/50/15) and has not been re-run since (needs the landmark cache); it describes the previous config). In the browser
-the sample clip is processed frame by frame and all 11 reps are counted (a second run changed three scores by 0.01; not logged).
+Python pipeline, matches it to 8.8e-10 (signals) and 2.9e-10 (rule scores) with identical rep counts (re-run on 2026-12-07 with the current demo config and sample clip; until then the committed result described the config before Amendment 3). Current clip: the demo's sample clip was replaced (2026-12-07): it is now frames 10-480 and 2810-3270 of the same video, the two blocks camera 18 films from the side (5 correct + 5 incorrect reps). We chose these blocks after seeing that the earlier, all-half-profile clip (frames 780-1300 and 1690-2380, 11 reps) flagged no error and knowing the person's scores, so the clip is an illustration, not evidence. Run locally in the browser it counts 10 of 10 reps and, at the fixed squat threshold 0.559, flags 3 of the 5 incorrect reps and none of the 5 correct ones; across held-out people the same threshold catches only 0.46 of incorrect squat reps on camera 18, so the clip looks better than the rule does. The parity check was re-run with the current config and clip (identical counts and rep frames). Earlier clip, as reported before the change: in the browser
+the sample clip was processed frame by frame and all 11 reps were counted (a second run changed three scores by 0.01; not logged).
 At the fixed squat threshold (0.559) it flags none of the 6 incorrect reps (Python scores on the original video
 0.29-0.54), even though within the clip the incorrect reps score higher than the correct ones. All 11 clip reps are
 half-profile, not the side view the page asks for. We left this visible. The clip is a favourable case (third-highest

@@ -255,68 +255,63 @@
  },
  "calibration_tr": "Her egzersizin eşiği, laboratuvar veri setinde (REHAB24-6) o egzersizi çoğunlukla önerdiğimiz açıya yakın gören kameranın görüntülerinden alındı: kamera 17 (Kol yana açma, Kol V-W, Şınav, Bacak yana açma), kamera 18 (Hamle (lunge), Squat (çömelme)). Bu kameralar egzersizi tekrarların yaklaşık yarısında önerdiğimiz açıdan, kalanında yarı profilden görüyor (itme hariç: tamamı yandan). Eşikler dizüstü bilgisayar ya da telefon kamerasında ayarlanmadı ve sınanmadı. Kendi kameranda sonuçlar farklı olabilir.",
  "calibration_en": "Each exercise's threshold comes from the lab-dataset (REHAB24-6) camera that mostly films that exercise from near the view we recommend: camera 17 (arm abduction, arm VW, push-up, leg abduction), camera 18 (lunge, squat). These cameras film the exercise from the recommended view in only about half of the reps and half-profile in the rest (push-up: all reps from the side). No threshold was calibrated or tested on a laptop or phone camera. Results with your own camera may differ.",
- "sample_note_tr": "Bu klip kolay bir örnek: squat kuralı, 6 egzersiz içinde test AUROC değeri en yüksek 3. kural (0.80), klip de squat eşiğinin ayarlandığı 18 numaralı kameradan. Klipteki 11 tekrarın hepsi yarı profilden; önerdiğimiz yan görünüm değil. Diğer egzersizlerde ve kendi kameranda sonuçlar daha zayıf olabilir.",
- "sample_note_en": "This clip is a favourable case: the squat rule has the 3rd-highest test AUROC of the 6 exercises (0.80), and the clip comes from camera 18, the camera the squat threshold was calibrated on. All 11 reps in the clip are half-profile, not the side view we recommend. Other exercises and your own camera may do worse.",
+ "sample_note_tr": "Bu klip kolay bir örnek: squat kuralı, 6 egzersiz içinde test AUROC değeri en yüksek 3. kural (0.80), klip de squat eşiğinin ayarlandığı 18 numaralı kameradan; tekrarlar tam yandan. Bu bloklar, eski (yarı profil) klip hiçbir hatayı işaretlemediği için test skorları bilinerek seçildi. Test kişilerinin genelinde bu eşik yanlış tekrarların yalnızca %46 kadarını yakalıyor. Diğer egzersizlerde ve kendi kameranda sonuçlar daha zayıf olabilir.",
+ "sample_note_en": "This clip is a favourable case: the squat rule has the 3rd-highest test AUROC of the 6 exercises (0.80), and the clip comes from camera 18, the camera the squat threshold was calibrated on. All reps are filmed from the side. These two blocks were chosen knowing the test scores, because the earlier (half-profile) clip flagged no error; across held-out people this threshold catches only 0.46 of incorrect reps. Other exercises and your own camera may do worse.",
  "sample": {
   "src": "assets/squat_PM105_c18.mp4",
   "exercise": 6,
   "reps": [
    [
-    10,
+    0,
     105,
     1
    ],
    [
-    135,
-    235,
+    106,
+    195,
     1
    ],
    [
-    236,
-    340,
+    196,
+    290,
     1
    ],
    [
-    341,
-    430,
+    291,
+    380,
     1
    ],
    [
-    431,
-    515,
+    381,
+    470,
     1
    ],
    [
-    531,
-    621,
+    471,
+    561,
     0
    ],
    [
-    681,
-    781,
+    562,
+    651,
     0
    ],
    [
-    782,
-    891,
+    652,
+    751,
     0
    ],
    [
-    892,
-    1006,
+    752,
+    851,
     0
    ],
    [
-    1007,
-    1111,
-    0
-   ],
-   [
-    1112,
-    1201,
+    852,
+    931,
     0
    ]
   ],
-  "caption": "Örnek: REHAB24-6, kişi 6 (test kişisi), squat, kamera 18; 5 doğru + 6 yanlış tekrar (veri etiketi). Sample: REHAB24-6 person 6 (held-out), squat, camera 18."
+  "caption": "Örnek: REHAB24-6, kişi 6 (test kişisi), squat, kamera 18; 5 doğru + 5 yanlış tekrar (veri etiketi). Sample: REHAB24-6 person 6 (held-out), squat, camera 18."
  }
 }

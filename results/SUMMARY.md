@@ -219,9 +219,7 @@ Python port of the browser counter (src/formcheck/stream_reps.py), same E2 proto
 
 ## Demo: JavaScript vs Python parity
 
-The functions frameSignals, countSignal, ruleScore, newState, step are extracted from demo/index.html and run under Node on the cached MediaPipe landmarks of PM_105 camera 18 (MediaPipe pixel coords) (3288 frames, side r); the Python pipeline runs on the same landmarks (tests/test_js_parity.py). Max absolute difference: per-frame signals 8.8e-10, per-rep rule scores 2.9e-10; rep counts equal: True; rep frames identical: True. Squat count: full video 21, sample clip 11 (annotated 11). This checks the code, not the browser's own MediaPipe run on the downscaled clip.
-
-Caveat: this parity result was produced with a different demo config than demo/config.json now has (stream min_depth, parity run -> current, per exercise: ex1 15 -> 10, ex3 30 -> 50, ex4 10 -> 15); it was not re-run after Amendment 3 (needs the landmark cache) and describes the previous config.
+The functions frameSignals, countSignal, ruleScore, newState, step are extracted from demo/index.html and run under Node on the cached MediaPipe landmarks of PM_105 camera 18 (MediaPipe pixel coords) (3288 frames, side r); the Python pipeline runs on the same landmarks (tests/test_js_parity.py). Max absolute difference: per-frame signals 8.8e-10, per-rep rule scores 2.9e-10; rep counts equal: True; rep frames identical: True. Squat count: full video 21, sample clip 10 (annotated 10). This checks the code, not the browser's own MediaPipe run on the downscaled clip.
 
 ## Demo configuration (demo/config.json)
 

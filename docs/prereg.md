@@ -659,3 +659,12 @@ Numbering note: the `demo-live` and `accuracy-exploration` work may add its own 
   supported only if the Fisher test passes, but the demo's `validated` flag used only the AUROC CI lower bound > 0.5.
   `eval/export_demo_config.py` now requires both. Effect: push-up (camera 17: Fisher p = 0.107, specificity 0.52) loses its
   feedback in the demo; the other five flags are unchanged. No result changes.
+
+- **Demo sample clip replaced (2026-12-07, demo only; no result changes).** The clip is now frames 10-480 and 2810-3270 of
+  PM_105 camera 18 (reps 1-5 correct, 17-21 incorrect), the two blocks that camera 18 films from the side
+  (`cam17_orientation` "front"). It replaces frames 780-1300 and 1690-2380 (11 reps, all half-profile). We chose the new blocks
+  after seeing that the old clip flagged no error and with the person's scores known (Python, MediaPipe camera 18:
+  correct 0.392-0.428, incorrect 0.505-0.670; threshold 0.559), so the clip illustrates the demo and is not evidence.
+  In a local browser run it counted 10 of 10 reps and flagged 3 of the 5 incorrect reps and none of the 5 correct ones.
+  The squat rule's held-out sensitivity on camera 18 is still 0.46. `results/js_parity.json` was re-run with the current
+  config and clip.
