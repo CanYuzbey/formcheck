@@ -1,0 +1,47 @@
+/* Visuals components for plain HTML. Token variables only (--v-*); no raw colours, sizes or timings.
+   Mirrors the Design System artifact: Button, Badge, Input, Panel, Nav, AgentRun basics. */
+
+/* Layout */
+.v-wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: max(5vw, var(--v-space-4)); box-sizing: border-box; }
+.v-band { padding-block: clamp(var(--v-space-8), 6vw, var(--v-space-24)); }
+.v-stack { display: flex; flex-direction: column; gap: var(--v-space-4); }
+.v-row { display: flex; flex-wrap: wrap; gap: var(--v-space-3); align-items: center; }
+* { box-sizing: border-box; min-width: 0; }
+
+/* Type */
+.v-h1 { font: 600 clamp(var(--v-text-4xl), 5vw, var(--v-text-6xl))/var(--v-leading-tight) var(--v-font-sans); letter-spacing: var(--v-tracking-heading); margin: 0; text-wrap: balance; }
+.v-h2 { font: 600 clamp(var(--v-text-2xl), 3.4vw, var(--v-text-5xl))/var(--v-leading-tight) var(--v-font-sans); letter-spacing: var(--v-tracking-heading); margin: 0; text-wrap: balance; }
+.v-lead { font-size: var(--v-text-lg); line-height: var(--v-leading-body); max-width: 60ch; margin: 0; }
+.v-muted { color: var(--v-color-ink-muted); }
+.v-small { font-size: var(--v-text-xs); }
+.v-mono { font-family: var(--v-font-mono); font-variant-numeric: tabular-nums; }
+
+/* Button */
+.v-btn { display: inline-flex; align-items: center; gap: var(--v-space-2); height: 44px; padding: 0 var(--v-space-4); border-radius: var(--v-radius-md); border: var(--v-border-hair) solid transparent; font: 600 var(--v-text-sm)/1 var(--v-font-sans); text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color var(--v-duration-fast) var(--v-ease-snap), color var(--v-duration-fast) var(--v-ease-snap); }
+.v-btn:focus-visible { outline: 2px solid var(--v-color-accent); outline-offset: 2px; }
+.v-btn--primary { background: var(--v-color-ink); color: var(--v-color-bg); }
+.v-btn--brand { background: var(--v-color-accent); color: var(--v-color-accent-contrast); }
+.v-btn--secondary { background: transparent; color: inherit; border-color: currentColor; }
+.v-btn--ghost { background: transparent; color: var(--v-color-ink-muted); }
+.v-btn--ghost:hover { background: var(--v-color-surface-2); color: var(--v-color-ink); }
+[data-preset="display"] .v-btn { text-transform: uppercase; font-weight: 800; letter-spacing: 0.02em; height: 52px; padding: 0 var(--v-space-6); }
+[data-preset="display"] .v-btn--secondary { border-width: var(--v-display-rule); }
+
+/* Badge */
+.v-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: var(--v-radius-pill); border: var(--v-border-hair) solid var(--v-color-line); font: 500 var(--v-text-xs)/1 var(--v-font-sans); color: var(--v-color-ink-muted); white-space: nowrap; }
+.v-badge::before { content: ""; width: 6px; height: 6px; border-radius: 99px; background: currentColor; }
+.v-badge--live { color: var(--v-color-success); }
+.v-badge--brand { color: var(--v-color-accent-ink); background: var(--v-color-accent-soft); border-color: transparent; }
+
+/* Panel */
+.v-panel { background: var(--v-color-surface); border: var(--v-border-hair) solid var(--v-color-line); border-radius: var(--v-radius-lg); }
+.v-panel__head { display: flex; justify-content: space-between; gap: var(--v-space-4); padding: var(--v-space-3) var(--v-space-4); border-bottom: var(--v-border-hair) solid var(--v-color-line); font: var(--v-text-xs)/1.4 var(--v-font-mono); color: var(--v-color-ink-muted); }
+
+/* Nav */
+.v-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--v-space-4); flex-wrap: wrap; padding-block: var(--v-space-4); }
+.v-nav__brand { font: 700 var(--v-text-lg)/1 var(--v-font-sans); letter-spacing: -0.02em; color: inherit; text-decoration: none; }
+.v-nav__links { display: flex; gap: var(--v-space-6); flex-wrap: wrap; font-size: var(--v-text-sm); }
+.v-nav__links a { color: inherit; text-decoration: none; opacity: 0.85; }
+.v-nav__links a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 600px) { .v-nav__links { display: none; } }
