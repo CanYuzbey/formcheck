@@ -67,7 +67,7 @@ The protocol is in `docs/prereg.md`, with five dated amendments listing everythi
 - **Baseline comparison:** a logistic regression trained on the same three development people scores 0.778 on camera
   17 and 0.658 on camera 18; with leave-one-subject-out training, 0.820 and 0.777. The rules do not beat machine
   learning. We keep them for explainability, not accuracy.
-- **At the deployed threshold:** squat on camera 18 has sensitivity 0.46 and specificity 0.87.
+- **At the deployed threshold:** squat on camera 18 has sensitivity 0.45 (20 of 44) and specificity 0.87.
 - **Repetition counting:** mean absolute error 2.6–3.0 repetitions per set of about 20 with MediaPipe; squat on camera
   18 is 0.33.
 - **Demo code check:** the browser's JavaScript, run under Node on the same landmarks as the Python pipeline, matches
