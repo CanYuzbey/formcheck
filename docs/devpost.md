@@ -244,3 +244,5 @@ Python, NumPy, SciPy, pandas, scikit-learn, OpenCV, MediaPipe (Python and Tasks 
 - MediaPipe Pose Landmarker (Apache-2.0); Bazarevsky et al., "BlazePose: On-device Real-time Body Pose tracking",
   arXiv:2006.10204, 2020.
 - Rule sources and other references: docs/rules.md and docs/PLAN.md in the repository.
+- AI assistance: the code and documentation were written largely with AI coding assistants (Anthropic's Claude Code),
+  directed and checked by the team; the pre-submission audit was also run with an AI model.

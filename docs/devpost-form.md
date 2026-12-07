@@ -20,6 +20,7 @@ After submitting, the project can still be edited until the deadline.
 
 Still to do before the deadline:
 1. Video link.
-2. If `sample-clip-profile` is merged into main, update the sample-clip paragraph of the Devpost text from that branch's `docs/devpost.md`.
-3. If the demo front end changes, check that "What it does" still matches the live page.
-4. Final page: tick the Official Rules / Terms box (on behalf of the whole team) and press "Submit project".
+2. **Paste the story again from `docs/devpost.md` on `main`.** `sample-clip-profile` and this branch are both merged into main (2026-12-07); the text saved on the draft (commit d190b58) still describes the old half-profile clip and lacks the AI-assistance line in Attribution.
+3. Image gallery: add the logo and one or two screenshots (the first image becomes the thumbnail).
+4. If the demo front end changes, check that "What it does" still matches the live page.
+5. Final page: tick the Official Rules / Terms box (on behalf of the whole team) and press "Submit project".
