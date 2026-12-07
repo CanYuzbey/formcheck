@@ -164,7 +164,7 @@ frames are identical for all 6 exercises ([results/js_parity.json](results/js_pa
 processes the sample clip frame by frame (deterministic seeking, not real-time playback). *Current clip (2026-12-07):* the demo's sample clip was replaced (2026-12-07): it is now frames 10-480 and 2810-3270 of the same video, the two blocks camera 18 films from the side (5 correct + 5 incorrect reps). We chose these blocks after seeing that the earlier, all-half-profile clip (frames 780-1300 and 1690-2380, 11 reps) flagged no error and knowing the person's scores, so the clip is an illustration, not evidence. With the current clip the parity check was re-run (`results/js_parity.json`, current config: squat count 10 = annotated 10, rep frames identical) and the page, run locally in the browser, counted 10 of 10 reps and flagged 3 of the 5 incorrect reps (browser scores 0.64, 0.63, 0.67 flagged; 0.50, 0.53 not) and none of the 5 correct reps (0.39-0.42) at the fixed threshold 0.559. Across held-out people this threshold catches only 0.46 of incorrect squat reps on camera 18, so the clip looks better than the rule does. *Earlier clip (until 2026-12-07), kept here as it was reported:* the page counted 11 of 11 reps; a
 second run in the same page changed three rep scores by 0.01 (MediaPipe keeps tracking state between runs; not logged). The page
 runs MediaPipe on a downscaled copy of the clip, so its scores differ slightly from Python on the original video.
-(3) *What it shows:* at the fixed squat threshold 0.559 no rep of the clip is flagged (Python scores on the original
+(3) *What the earlier clip showed (frames 780–1300 and 1690–2380, replaced on 2026-12-07; kept here as a record):* at the fixed squat threshold 0.559 no rep of the clip is flagged (Python scores on the original
 video 0.29–0.54), although the incorrect reps score higher than the correct ones (within the clip: 5 of the 6 incorrect
 reps above every correct rep; across the whole video the first five correct reps, filmed from the side, score 0.39–0.43
 and are above four of those six incorrect reps). All 11 clip reps are half-profile, not the side view the page asks the
@@ -309,7 +309,7 @@ Thresholds come from `demo/config.json`, produced by `eval/export_demo_config.py
 - **Live overlay (camera and sample clip):** thin green lines with small red dots on the tracked joints when MediaPipe's
   visibility is at least 0.5, amber and dashed below; the live value of what the current rule measures next to its
   joint; the rep count as a number; and the rule's verdict as outlined text when a rep ends. Drawing only: the five
-  parity-checked functions are unchanged and the sample clip still counts 11 of 11. A fullscreen button enlarges the video.
+  parity-checked functions are unchanged and the sample clip is still counted in full (10 of 10 on the current clip). A fullscreen button enlarges the video.
 - **Frame outline and movement check (live camera only, not evaluated):** the outline is green when shoulders, hips,
   knees and ankles are inside the image (1% margin) and at least one side of each pair is visible (visibility at least
   0.5). After 0.7 s outside it turns red ("BODY OUTSIDE FRAME"). It turns amber ("TOO MUCH MOVEMENT") for 1 s whenever
