@@ -8,113 +8,143 @@
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/components.css">
+<script>
+/* Language before first paint: ?lang=tr|en wins (and is saved), then the saved choice, then the browser language. */
+(function () {
+  var d = document.documentElement, q = null, s = null;
+  try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  try { s = localStorage.getItem('formcheck.lang'); } catch (e) {}
+  var l = (q === 'en' || q === 'tr') ? q : (s === 'en' || s === 'tr') ? s : (/^tr\b/i.test(navigator.language || '') ? 'tr' : 'en');
+  d.setAttribute('data-lang', l); d.lang = l;
+  if (q === l) { try { localStorage.setItem('formcheck.lang', l); } catch (e) {} }
+})();
+</script>
 <style>
-  /* Visuals tokens, theme "formcheck" (design-tokens/tokens/themes/formcheck.tokens.json).
+  /* Visuals tokens, theme "formcheck" (design-tokens/tokens/themes/formcheck.tokens.json; dist/formcheck).
      Accent = ultramarine. Green / amber / red are reserved for verdicts: ok, not sure, flag.
-     Layout: ≥1100 px three columns (source + exercise | video | reps + rule + notes), fits 1280x720 without page scroll. */
-  body { background: var(--v-color-bg); color: var(--v-color-ink); }
-  :root { --head-h: 56px; }
-  .en { display: block; font-size: var(--v-text-xs); line-height: 1.45; color: var(--v-color-ink-muted); margin-top: 2px; }
-  h2 { margin: 0 0 var(--v-space-3); font: 600 var(--v-text-sm)/1.2 var(--v-font-sans); color: var(--v-color-ink); }
-  h2 span { font-weight: 400; color: var(--v-color-ink-muted); margin-left: var(--v-space-1); }
+     Type floor: nothing under 16 CSS px (--v-text-md), so the UI stays readable in a 1080p video watched on a phone.
+     Language: one at a time. Every bilingual text is a .tr + .en pair; :root[data-lang] hides the other one.
+     Layout: >=1100 px three columns (source + exercise | video | reps + rule + notes) with no page scroll;
+     >=1700 px the right side splits into reps | rule + notes, so video, count, verdict and the 10-rep table fit at 1920x1080. */
+  :root { --head-h: 64px; --fc-min: var(--v-text-md); }
+  :root[data-lang="en"] .tr, :root[data-lang="tr"] .en { display: none !important; }
+  body { background: var(--v-color-bg); color: var(--v-color-ink); font-size: var(--fc-min); }
+  .sub { display: block; margin-top: 4px; font-size: var(--fc-min); line-height: 1.45; color: var(--v-color-ink-muted); font-weight: 400; }
+  h2 { margin: 0 0 var(--v-space-3); font: 600 var(--fc-min)/1.2 var(--v-font-sans); color: var(--v-color-ink-muted); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   /* header */
   .app-head { display: flex; align-items: center; gap: var(--v-space-6); height: var(--head-h); padding: 0 var(--v-space-4); border-bottom: var(--v-border-hair) solid var(--v-color-line); box-sizing: border-box; }
-  .brand { display: inline-flex; align-items: center; gap: var(--v-space-2); color: var(--v-color-ink); text-decoration: none; }
-  .brand__mark { width: 32px; height: 32px; flex: none; display: block; }
-  .brand__word { font: 700 var(--v-text-xl)/1 var(--v-font-sans); letter-spacing: -0.03em; }
-  .app-head__tag { margin: 0; font-size: var(--v-text-xs); color: var(--v-color-ink-muted); max-width: 96ch; line-height: 1.35; }
+  .brand { display: inline-flex; align-items: center; gap: var(--v-space-2); color: var(--v-color-ink); text-decoration: none; flex: none; }
+  .brand__mark { width: 36px; height: 36px; flex: none; display: block; }
+  .brand__word { font: 700 var(--v-text-2xl)/1 var(--v-font-sans); letter-spacing: -0.03em; }
+  .app-head__tag { flex: 1 1 auto; min-width: 0; margin: 0; font-size: var(--fc-min); color: var(--v-color-ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @media (max-width: 1599px) { .app-head__tag { display: none; } }
-  .app-head__tag .en { margin: 0; }
-  .facts { display: flex; gap: var(--v-space-2); margin: 0 0 0 auto; padding: 0; list-style: none; }
-  .facts li { font: 500 var(--v-text-xs)/1.2 var(--v-font-sans); padding: 6px 10px; border-radius: var(--v-radius-pill); background: var(--v-color-surface-2); white-space: nowrap; }
+  .head-right { display: flex; align-items: center; gap: var(--v-space-3); margin-left: auto; }
+  .facts { display: flex; gap: var(--v-space-2); margin: 0; padding: 0; list-style: none; }
+  .facts li { font: 500 var(--fc-min)/1.2 var(--v-font-sans); padding: 8px 12px; border-radius: var(--v-radius-pill); background: var(--v-color-surface-2); white-space: nowrap; }
+  .lang { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--v-radius-pill); background: var(--v-color-surface-2); flex: none; }
+  .lang button { font: 600 var(--fc-min)/1 var(--v-font-sans); min-width: 48px; height: 38px; padding: 0 12px; border: 0; border-radius: var(--v-radius-pill); background: transparent; color: var(--v-color-ink-muted); cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--v-color-bg); color: var(--v-color-ink); box-shadow: 0 0 0 1px var(--v-color-line-strong); }
+  .lang button:focus-visible { outline: 2px solid var(--v-color-accent); outline-offset: 2px; }
 
   /* layout */
-  .app { height: calc(100dvh - var(--head-h)); box-sizing: border-box; display: grid; gap: var(--v-space-4); padding: var(--v-space-4); grid-template-columns: 300px auto minmax(0, 1fr); }
+  .app { height: calc(100dvh - var(--head-h)); box-sizing: border-box; display: grid; gap: var(--v-space-4); padding: var(--v-space-4); grid-template-columns: 320px auto minmax(0, 1fr); }
   .col { display: flex; flex-direction: column; gap: var(--v-space-3); min-height: 0; overflow: auto; }
   .col--stage { overflow: visible; }
   .panel { background: var(--v-color-surface); border: var(--v-border-hair) solid var(--v-color-line); border-radius: var(--v-radius-lg); padding: var(--v-space-4); }
-  @media (min-width: 1700px) { .app { grid-template-columns: 340px auto minmax(0, 1fr); gap: var(--v-space-6); padding: var(--v-space-6); } .p-right-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "reps rule" "notes rule"; grid-template-rows: auto 1fr; } .p-reps { grid-area: reps; } .p-rule { grid-area: rule; } .p-notes { grid-area: notes; } }
   .p-right-grid { display: grid; gap: var(--v-space-3); align-items: start; }
 
   /* source */
   .btns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--v-space-2); }
-  .btns #btnSample { grid-column: 1 / -1; justify-content: center; height: 48px; font-size: var(--v-text-md); }
-  .btns .v-btn { justify-content: center; }
+  .btns .v-btn { justify-content: center; font-size: var(--fc-min); min-height: 44px; }
+  .btns #btnSample { grid-column: 1 / -1; height: 52px; font-size: var(--v-text-lg); }
   .v-btn[disabled] { opacity: 0.45; cursor: progress; }
   .v-btn--secondary { color: var(--v-color-ink); border-color: var(--v-color-line-strong); background: var(--v-color-bg); }
-  .hint { margin: var(--v-space-3) 0 0; font-size: var(--v-text-xs); color: var(--v-color-ink-muted); }
+  .hint { margin: var(--v-space-3) 0 0; font-size: var(--fc-min); line-height: 1.4; color: var(--v-color-ink-muted); }
 
   /* exercise picker */
   .picker { display: flex; flex-direction: column; gap: 2px; }
-  .pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--v-space-2); align-items: baseline; width: 100%; min-height: 44px; padding: 4px var(--v-space-3); border: var(--v-border-hair) solid transparent; border-radius: var(--v-radius-md); background: transparent; color: var(--v-color-ink); font: 500 var(--v-text-sm)/1.25 var(--v-font-sans); text-align: left; cursor: pointer; transition: background-color var(--v-duration-fast) var(--v-ease-snap); }
+  .pick { display: flex; justify-content: space-between; align-items: center; gap: var(--v-space-2); width: 100%; min-height: 44px; padding: 6px var(--v-space-3); border: var(--v-border-hair) solid transparent; border-radius: var(--v-radius-md); background: transparent; color: var(--v-color-ink); font: 500 var(--fc-min)/1.25 var(--v-font-sans); text-align: left; cursor: pointer; transition: background-color var(--v-duration-fast) var(--v-ease-snap); }
   .pick:hover { background: var(--v-color-surface-2); }
-  .pick[aria-checked="true"] { background: var(--v-color-bg); border-color: var(--v-color-accent); box-shadow: inset 3px 0 0 var(--v-color-accent); }
+  .pick[aria-checked="true"] { background: var(--v-color-bg); border-color: var(--v-color-accent); box-shadow: inset 4px 0 0 var(--v-color-accent); }
   .pick:focus-visible { outline: 2px solid var(--v-color-accent); outline-offset: 1px; }
-  .pick .en { margin: 0; }
-  .pick__st { font: 500 var(--v-text-xs)/1.25 var(--v-font-sans); text-align: right; white-space: nowrap; color: var(--v-color-ink-muted); }
+  .pick__st { display: inline-flex; align-items: center; gap: 6px; flex: none; font: 500 var(--fc-min)/1.25 var(--v-font-sans); white-space: nowrap; color: var(--v-color-ink-muted); }
+  .pick__st i { width: 10px; height: 10px; box-sizing: border-box; border-radius: 99px; border: 2px dashed var(--v-color-ink-subtle); }
   .pick__st.is-valid { color: var(--v-color-ink); }
-  .pick__st i { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 99px; vertical-align: 0; border: 1.5px dashed var(--v-color-ink-subtle); }
-  .pick__st.is-valid i { background: var(--v-color-ink); border: 1.5px solid var(--v-color-ink); }
-  .tag { display: inline-flex; align-items: center; gap: 5px; flex: none; padding: 3px 8px; border-radius: var(--v-radius-pill); font: 500 11px/1.2 var(--v-font-sans); white-space: nowrap; }
+  .pick__st.is-valid i { background: var(--v-color-ink); border: 2px solid var(--v-color-ink); }
+  .tag { display: inline-flex; align-items: center; margin-left: 6px; padding: 2px 10px; border-radius: var(--v-radius-pill); font: 500 var(--fc-min)/1.3 var(--v-font-sans); white-space: nowrap; vertical-align: 1px; }
   .tag--yes { background: var(--v-color-ink); color: var(--v-color-bg); }
   .tag--no { border: var(--v-border-hair) dashed var(--v-color-line-strong); color: var(--v-color-ink-muted); }
-  .side { margin-top: var(--v-space-3); display: flex; gap: var(--v-space-2); align-items: center; flex-wrap: wrap; }
-  select { font: 500 var(--v-text-sm) var(--v-font-sans); height: 36px; padding: 0 var(--v-space-2); border: var(--v-border-hair) solid var(--v-color-line-strong); border-radius: var(--v-radius-md); background: var(--v-color-bg); color: var(--v-color-ink); }
-  .guide p { margin: 0; font-size: var(--v-text-sm); }
+  .side { margin-top: var(--v-space-3); display: flex; gap: var(--v-space-2); align-items: center; flex-wrap: wrap; font-size: var(--fc-min); }
+  .side .sub { margin: 0; }
+  select { font: 500 var(--fc-min) var(--v-font-sans); height: 40px; padding: 0 var(--v-space-2); border: var(--v-border-hair) solid var(--v-color-line-strong); border-radius: var(--v-radius-md); background: var(--v-color-bg); color: var(--v-color-ink); }
+  .guide p { margin: 0; font-size: var(--fc-min); line-height: 1.45; }
 
   /* stage */
   .stage { position: relative; height: 100%; aspect-ratio: var(--ar, 480 / 854); max-width: 46vw; display: flex; justify-content: center; align-items: center; background: var(--v-color-surface); border: var(--v-border-hair) solid var(--v-color-line); border-radius: var(--v-radius-lg); overflow: hidden; }
   .stage video { display: none; }
   .stage canvas { width: 100%; height: 100%; object-fit: contain; display: block; }
   .stage:fullscreen { border-radius: 0; }
-  .overlay-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: var(--v-space-6); color: var(--v-color-ink); font: 500 var(--v-text-md)/1.5 var(--v-font-sans); }
-  .proc { position: absolute; right: var(--v-space-3); top: var(--v-space-3); padding: 4px 10px; border-radius: var(--v-radius-pill); background: var(--v-color-surface-2); color: var(--v-color-ink); font: 500 var(--v-text-xs)/1.4 var(--v-font-mono); }
+  .overlay-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: var(--v-space-6); color: var(--v-color-ink); font: 500 var(--v-text-lg)/1.45 var(--v-font-sans); }
+  .proc { position: absolute; right: var(--v-space-3); top: var(--v-space-3); padding: 6px 12px; border-radius: var(--v-radius-pill); background: var(--v-color-surface-2); color: var(--v-color-ink); font: 500 var(--fc-min)/1.3 var(--v-font-mono); }
 
-  /* reps + verdict */
+  /* reps + verdict + truth table */
+  .p-reps { container-type: inline-size; }
   .reps-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--v-space-4); align-items: stretch; }
+  @container (max-width: 380px) { .reps-top { grid-template-columns: minmax(0, 1fr); gap: var(--v-space-2); } }
   .count { display: flex; flex-direction: column; justify-content: center; }
   .count #count { font-family: var(--v-font-display); font-stretch: 62%; font-weight: 900; font-size: var(--v-display-text-md); line-height: 0.9; font-variant-numeric: tabular-nums; }
-  .count small { font-size: var(--v-text-sm); color: var(--v-color-ink-muted); }
-  .feedback { margin: 0; padding: var(--v-space-3); border-radius: var(--v-radius-md); background: var(--v-color-surface-2); font: 600 var(--v-text-md)/1.35 var(--v-font-sans); min-height: 64px; border-left: 4px solid var(--v-color-line-strong); }
-  .feedback .en { font-weight: 400; }
-  .feedback.ok { color: var(--v-color-success); background: color-mix(in srgb, var(--v-color-success) 10%, var(--v-color-bg)); border-left-color: var(--v-color-success); }
-  .feedback.bad { color: var(--v-color-danger); background: color-mix(in srgb, var(--v-color-danger) 10%, var(--v-color-bg)); border-left-color: var(--v-color-danger); }
-  .feedback.warn { color: var(--v-color-warning); background: color-mix(in srgb, var(--v-color-warning) 12%, var(--v-color-bg)); border-left-color: var(--v-color-warning); }
-  .feedback.ok .en, .feedback.bad .en, .feedback.warn .en { color: var(--v-color-ink); }
+  .count small { font-size: var(--fc-min); color: var(--v-color-ink-muted); }
+  .feedback { margin: 0; display: flex; align-items: center; padding: var(--v-space-3) var(--v-space-4); border-radius: var(--v-radius-md); background: var(--v-color-surface-2); color: var(--v-color-ink); font: 600 var(--v-text-lg)/1.3 var(--v-font-sans); min-height: 72px; box-sizing: border-box; border-left: 6px solid var(--v-color-line-strong); }
+  .feedback.ok { background: color-mix(in srgb, var(--v-color-success) 12%, var(--v-color-bg)); border-left-color: var(--v-color-success); }
+  .feedback.bad { background: color-mix(in srgb, var(--v-color-danger) 12%, var(--v-color-bg)); border-left-color: var(--v-color-danger); }
+  .feedback.warn { background: color-mix(in srgb, var(--v-color-warning) 14%, var(--v-color-bg)); border-left-color: var(--v-color-warning); }
   .logwrap { margin-top: var(--v-space-3); overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: var(--v-text-sm); }
-  th { font: 500 var(--v-text-xs)/1.25 var(--v-font-sans); color: var(--v-color-ink-muted); text-align: left; padding: 6px; border-bottom: var(--v-border-hair) solid var(--v-color-line-strong); vertical-align: bottom; }
-  td { padding: 6px; border-bottom: var(--v-border-hair) solid var(--v-color-line); }
+  table { width: 100%; border-collapse: collapse; font-size: var(--fc-min); }
+  th { font: 500 var(--fc-min)/1.25 var(--v-font-sans); color: var(--v-color-ink-muted); text-align: left; padding: 6px 8px; border-bottom: var(--v-border-hair) solid var(--v-color-line-strong); vertical-align: bottom; }
+  td { padding: 5px 8px; line-height: 1.3; border-bottom: var(--v-border-hair) solid var(--v-color-line); }
   td:nth-child(1), td:nth-child(2) { font-family: var(--v-font-mono); font-variant-numeric: tabular-nums; }
-  td.v-bad { color: var(--v-color-danger); font-weight: 600; }
-  td.v-ok { color: var(--v-color-success); font-weight: 600; }
-  td.v-warn { color: var(--v-color-warning); font-weight: 600; }
-  .angles { margin: var(--v-space-2) 0 0; font: var(--v-text-xs)/1.6 var(--v-font-mono); color: var(--v-color-ink-muted); }
+  td.v-bad, td.v-ok, td.v-warn { font-weight: 600; white-space: nowrap; }
+  td.v-bad::before, td.v-ok::before, td.v-warn::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 99px; vertical-align: 1px; }
+  td.v-bad::before { background: var(--v-color-danger); }
+  td.v-ok::before { background: var(--v-color-success); }
+  td.v-warn::before { background: var(--v-color-warning); }
+  .angles { margin: var(--v-space-2) 0 0; font: var(--fc-min)/1.5 var(--v-font-mono); color: var(--v-color-ink-muted); }
+  .angles:empty { display: none; }
 
   /* rule */
+  .p-rule { container-type: inline-size; }
+  .notval { margin: 0 0 var(--v-space-4); padding: var(--v-space-3) var(--v-space-4); border-left: 6px solid var(--v-color-warning); border-radius: var(--v-radius-md); background: color-mix(in srgb, var(--v-color-warning) 14%, var(--v-color-bg)); font: 700 var(--v-text-lg)/1.3 var(--v-font-sans); }
+  .notval .sub { color: var(--v-color-ink); }
   .rule { margin: 0; display: grid; gap: var(--v-space-2); }
-  .rule__row { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: var(--v-space-3); padding-bottom: var(--v-space-2); border-bottom: var(--v-border-hair) solid var(--v-color-line); }
+  .rule__row { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: var(--v-space-3); padding-bottom: var(--v-space-2); border-bottom: var(--v-border-hair) solid var(--v-color-line); }
   .rule__row:last-child { border-bottom: 0; padding-bottom: 0; }
-  .rule dt { font: 500 var(--v-text-xs)/1.35 var(--v-font-sans); color: var(--v-color-ink-muted); }
-  .rule dt span { display: block; }
-  .rule dd { margin: 0; font-size: var(--v-text-sm); }
+  @container (max-width: 460px) { .rule__row { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+  .rule dt { font: 500 var(--fc-min)/1.35 var(--v-font-sans); color: var(--v-color-ink-muted); }
+  .rule dd { margin: 0; font-size: var(--fc-min); line-height: 1.45; }
   .mono { font-family: var(--v-font-mono); font-variant-numeric: tabular-nums; }
 
   /* notes */
-  .note { margin: 0 0 var(--v-space-3); padding: var(--v-space-2) var(--v-space-3); border-left: 3px solid var(--v-color-accent); background: var(--v-color-bg); font-size: var(--v-text-xs); line-height: 1.5; border-radius: 0 var(--v-radius-sm) var(--v-radius-sm) 0; }
+  .note { margin: 0 0 var(--v-space-3); padding: var(--v-space-2) var(--v-space-3); border-left: 3px solid var(--v-color-accent); background: var(--v-color-bg); font-size: var(--fc-min); line-height: 1.5; border-radius: 0 var(--v-radius-sm) var(--v-radius-sm) 0; }
   .note:last-child { margin-bottom: 0; }
-  .note .en { color: var(--v-color-ink-muted); }
-  #srcinfo { font-size: var(--v-text-xs); line-height: 1.5; margin: 0 0 var(--v-space-3); }
+  #srcinfo { font-size: var(--fc-min); line-height: 1.5; margin: 0 0 var(--v-space-3); }
   #srcinfo:empty { display: none; }
-  #srcinfo .note { margin-top: var(--v-space-2); }
+  #srcinfo .note { display: block; margin-top: var(--v-space-2); }
 
-  footer { padding: var(--v-space-3) var(--v-space-4) var(--v-space-4); font-size: var(--v-text-xs); color: var(--v-color-ink-muted); border-top: var(--v-border-hair) solid var(--v-color-line); line-height: 1.5; }
+  footer { padding: var(--v-space-3) var(--v-space-4) var(--v-space-4); font-size: var(--fc-min); color: var(--v-color-ink-muted); border-top: var(--v-border-hair) solid var(--v-color-line); line-height: 1.5; }
   footer b { color: var(--v-color-ink); }
-  footer p { margin: 0 0 var(--v-space-1); max-width: 160ch; }
+  footer p { margin: 0 0 var(--v-space-1); max-width: 140ch; }
 
-  /* below 1100 px: one column, the video first after the source buttons */
+  /* >=1700 px (1920x1080 recordings): reps + truth table on the left half, rule + notes on the right half */
+  @media (min-width: 1700px) {
+    .app { grid-template-columns: 380px auto minmax(0, 1fr); gap: var(--v-space-6); padding: var(--v-space-6); }
+    .p-right-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "reps rule" "reps notes"; grid-template-rows: auto 1fr; }
+    .p-reps { grid-area: reps; } .p-rule { grid-area: rule; } .p-notes { grid-area: notes; }
+    .count #count { font-size: var(--v-display-text-lg); }
+    .feedback { font-size: var(--v-text-xl); min-height: 96px; }
+  }
+  /* below 1100 px: one column, the video right after the source buttons */
   @media (max-width: 1099px) {
     .app { height: auto; grid-template-columns: minmax(0, 1fr); padding: var(--v-space-3); gap: var(--v-space-3); }
     .p-right-grid { display: contents; }
@@ -123,9 +153,8 @@
     .col { display: contents; }
     .p-source { order: 1; } .stage { order: 2; } .p-reps { order: 3; } .p-picker { order: 4; } .p-guide { order: 5; } .p-rule { order: 6; } .p-notes { order: 7; }
     .stage { height: auto; width: 100%; max-width: none; max-height: 78vh; margin: 0 auto; }
-    .app-head__tag { display: none; }
   }
-  @media (max-width: 480px) { .rule__row { grid-template-columns: minmax(0, 1fr); gap: 2px; } .count #count { font-size: var(--v-display-text-sm); } }
+  @media (max-width: 480px) { .brand__word { font-size: var(--v-text-xl); } .count #count { font-size: var(--v-display-text-sm); } }
 </style>
 </head>
 <body>
@@ -138,34 +167,39 @@
     </svg>
     <span class="brand__word">FormCheck</span>
   </a>
-  <p class="app-head__tag">Ev egzersizi form kontrolü: telefon kamerası → MediaPipe Pose → eklem açıları → kaynaklı kurallar.
-  <span class="en">Home-exercise form feedback from a phone camera. Runs entirely in your browser.</span></p>
-  <ul class="facts" data-demo="facts">
-    <li>Tıbbi cihaz değildir · Not a medical device</li>
-    <li>Görüntü cihazdan çıkmaz · No video leaves the device</li>
-  </ul>
+  <p class="app-head__tag"><span class="tr">Ev egzersizi form kontrolü: telefon kamerası → MediaPipe Pose → eklem açıları → kaynaklı kurallar.</span><span class="en">Home-exercise form feedback from a phone camera. Runs entirely in your browser.</span></p>
+  <div class="head-right">
+    <ul class="facts" data-demo="facts">
+      <li><span class="tr">Tıbbi cihaz değildir</span><span class="en">Not a medical device</span></li>
+      <li><span class="tr">Görüntü cihazdan çıkmaz</span><span class="en">No video leaves the device</span></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Dil / Language" data-demo="lang">
+      <button type="button" data-lang="tr" lang="tr" aria-pressed="false">TR</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
 </header>
 <main class="app">
   <div class="col col--left">
     <section class="panel p-source" data-demo="source">
-      <h2>Kaynak <span>Source</span></h2>
+      <h2><span class="tr">Kaynak</span><span class="en">Source</span></h2>
       <div class="btns">
-        <button class="v-btn v-btn--brand" id="btnSample" data-demo="sample" disabled>Örnek klip / Sample clip</button>
-        <button class="v-btn v-btn--secondary" id="btnCam" data-demo="camera" disabled>Kamera / Camera</button>
-        <button class="v-btn v-btn--secondary" id="btnFull" data-demo="fullscreen">Tam ekran / Fullscreen</button>
+        <button class="v-btn v-btn--brand" id="btnSample" data-demo="sample-start" disabled><span class="tr">Örnek klip</span><span class="en">Sample clip</span></button>
+        <button class="v-btn v-btn--secondary" id="btnCam" data-demo="camera-start" disabled><span class="tr">Kamera</span><span class="en">Camera</span></button>
+        <button class="v-btn v-btn--secondary" id="btnFull" data-demo="fullscreen"><span class="tr">Tam ekran</span><span class="en">Fullscreen</span></button>
       </div>
-      <p class="hint">Kurulum yok · kamera isteğe bağlı<span class="en">No install, runs in the browser · camera optional</span></p>
+      <p class="hint"><span class="tr">Kurulum yok, tarayıcıda çalışır · kamera isteğe bağlı</span><span class="en">No install, runs in the browser · camera optional</span></p>
     </section>
-    <section class="panel p-picker" data-demo="picker">
-      <h2>Egzersiz <span>Exercise</span></h2>
+    <section class="panel p-picker" data-demo="exercise-picker">
+      <h2><span class="tr">Egzersiz</span><span class="en">Exercise</span></h2>
       <select id="exercise" class="sr-only" aria-hidden="true" tabindex="-1"></select>
       <div class="picker" id="picker" role="radiogroup" aria-label="Egzersiz / Exercise"></div>
-      <p class="hint">Yalnızca doğrulanmış kurallar geri bildirim verir.<span class="en">Only validated rules give feedback; the others show "rule not validated, no feedback".</span></p>
+      <p class="hint"><span class="tr">Yalnızca doğrulanmış kurallar geri bildirim verir; diğerleri "kural doğrulanmadı, geri bildirim yok" gösterir.</span><span class="en">Only validated rules give feedback; the others show "rule not validated, no feedback".</span></p>
       <div id="sidebox" hidden>
         <div class="side" data-demo="side">
-          <label for="side" class="en" style="margin:0">Çalışan taraf / Working side</label>
+          <label for="side"><span class="tr">Çalışan taraf</span><span class="en">Working side</span></label>
           <select id="side"><option value="r">Sağ / Right</option><option value="l">Sol / Left</option></select>
-          <span class="en" id="sidehint" style="margin:0"></span>
+          <span class="sub" id="sidehint"></span>
         </div>
       </div>
     </section>
@@ -176,40 +210,44 @@
       <video id="video" playsinline muted></video>
       <canvas id="canvas" width="480" height="854"></canvas>
       <div class="proc" id="proc" hidden></div>
-      <div class="overlay-msg" id="msg">Model yükleniyor… / Loading pose model…</div>
+      <div class="overlay-msg" id="msg"><span class="tr">Model yükleniyor…</span><span class="en">Loading pose model…</span></div>
     </div>
   </section>
   <div class="col col--right"><div class="p-right-grid">
     <section class="panel p-reps" data-demo="reps">
-      <h2>Tekrar <span>Reps</span></h2>
-      <div class="reps-top"><div class="count" data-demo="count"><span id="count">0</span> <small>tekrar / reps</small></div>
-      <div class="feedback" id="feedback" data-demo="verdict" aria-live="polite">Başlamak için bir kaynak seç.<span class="en">Pick a source to start.</span></div></div>
-      <div class="logwrap"><table id="log" data-demo="log"><thead><tr><th>#</th><th>Skor<br>Score</th><th>FormCheck</th><th id="gtHead">Veri etiketi<br>Dataset label</th></tr></thead><tbody></tbody></table></div>
+      <h2><span class="tr">Tekrar ve sonuç</span><span class="en">Reps and verdict</span></h2>
+      <div class="reps-top"><div class="count" data-demo="count"><span id="count">0</span> <small><span class="tr">tekrar</span><span class="en">reps</span></small></div>
+      <div class="feedback" id="feedback" data-demo="verdict" aria-live="polite"><span class="tr">Başlamak için bir kaynak seç.</span><span class="en">Pick a source to start.</span></div></div>
+      <div class="logwrap"><table id="log" data-demo="truth-table"><thead><tr><th>#</th><th><span class="tr">Skor</span><span class="en">Score</span></th><th>FormCheck</th><th id="gtHead"><span class="tr">Veri etiketi</span><span class="en">Dataset label</span></th></tr></thead><tbody></tbody></table></div>
       <p class="angles" id="angles" data-demo="angles"></p>
     </section>
-    <section class="panel p-rule" data-demo="rule">
-      <h2>Kural <span>Rule for this exercise</span></h2>
+    <section class="panel p-rule" data-demo="rule-panel">
+      <h2><span class="tr">Bu egzersizin kuralı</span><span class="en">Rule for this exercise</span></h2>
       <div id="ruleinfo"></div>
     </section>
     <section class="panel p-notes" data-demo="notes">
-      <h2>Notlar <span>Notes</span></h2>
+      <h2><span class="tr">Notlar</span><span class="en">Notes</span></h2>
       <div class="meta" id="srcinfo" data-demo="srcinfo"></div>
       <p class="note" id="calnote" data-demo="calnote"></p>
-      <p class="note" id="framenote">Kadraj çerçevesi ve hareket kontrolü (yalnızca canlı kamera) değerlendirilmedi; tek bir kişinin tek bir telefon kaydına bakılarak ayarlandı. Çerçeve kırmızıyken (vücut kadraj dışında) ya da turuncuyken (çok fazla hareket: iki ayak birden yer değiştiriyor) tekrar sayılmaz. Çerçevenin yeşil olması ölçümün doğru olduğu anlamına gelmez.<span class="en">The frame outline and the movement check (live camera only) are not evaluated; they were set by looking at one phone recording of one person. No reps are counted while the outline is red (body outside the frame) or amber (too much movement: both feet changing place). A green outline does not mean the measurement is correct.</span></p>
+      <p class="note" id="framenote"><span class="tr">Kadraj çerçevesi ve hareket kontrolü (yalnızca canlı kamera) değerlendirilmedi; tek bir kişinin tek bir telefon kaydına bakılarak ayarlandı. Çerçeve kırmızıyken (vücut kadraj dışında) ya da turuncuyken (çok fazla hareket: iki ayak birden yer değiştiriyor) tekrar sayılmaz. Çerçevenin yeşil olması ölçümün doğru olduğu anlamına gelmez.</span><span class="en">The frame outline and the movement check (live camera only) are not evaluated; they were set by looking at one phone recording of one person. No reps are counted while the outline is red (body outside the frame) or amber (too much movement: both feet changing place). A green outline does not mean the measurement is correct.</span></p>
     </section>
   </div></div>
 </main>
 <footer id="footer" data-demo="footer">
-  <p><b>Tıbbi cihaz değildir · Not a medical device.</b> <b>Görüntü cihazınızdan çıkmaz · Video never leaves your device</b>: everything runs in your browser.</p>
+  <p><span class="tr"><b>Tıbbi cihaz değildir.</b> <b>Görüntü cihazınızdan çıkmaz</b>: her şey tarayıcınızda çalışır.</span><span class="en"><b>Not a medical device.</b> <b>Video never leaves your device</b>: everything runs in your browser.</span></p>
   <p>Sample clip: REHAB24-6 dataset (Černek, Sedmidubsky, Budikova, Jánošová, Katzer, Procházka; Zenodo 2024, doi:10.5281/zenodo.13305826), person 6, squat, camera 18, trimmed and downscaled; licensed CC BY-NC 4.0, used here non-commercially with attribution.
-  Pose model: Google MediaPipe Pose Landmarker (full), Apache-2.0. Thresholds are loaded from <code>config.json</code>, generated by <code>eval/export_demo_config.py</code> from the evaluation results.
-  FormCheck gives exercise-form hints only. It does not diagnose, and it does not replace your physiotherapist.</p>
+  Pose model: Google MediaPipe Pose Landmarker (full), Apache-2.0. Thresholds are loaded from <code>config.json</code>, generated by <code>eval/export_demo_config.py</code> from the evaluation results.</p>
+  <p><span class="tr">FormCheck yalnızca egzersiz formu ipuçları verir. Tanı koymaz ve fizyoterapistinizin yerini tutmaz.</span><span class="en">FormCheck gives exercise-form hints only. It does not diagnose, and it does not replace your physiotherapist.</span></p>
 </footer>
 
 <script type="module">
 import { PoseLandmarker, FilesetResolver } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
 
 const $ = id => document.getElementById(id);
+// language (UI only): one language at a time; .tr/.en pairs are switched by CSS, canvas text and plain-text nodes use L()
+const LANG = () => document.documentElement.dataset.lang === 'en' ? 'en' : 'tr';
+const L = (tr, en) => LANG() === 'en' ? en : tr;
+const B = (tr, en) => `<span class="tr" lang="tr">${tr}</span><span class="en" lang="en">${en}</span>`;
 const video = $('video'), canvas = $('canvas'), ctx = canvas.getContext('2d');
 const MPI = { nose:0, l_shoulder:11, r_shoulder:12, l_elbow:13, r_elbow:14, l_wrist:15, r_wrist:16,
               l_hip:23, r_hip:24, l_knee:25, r_knee:26, l_ankle:27, r_ankle:28 };
@@ -331,34 +369,37 @@ const curSide = () => CFG.exercises[curEx()].side_select ? $('side').value : (CF
 const visJoints = e => (e.side_select && +curEx() === 1 && curSide() === 'l') ? e.vis_joints.map(k => k.replace(/^r_/, 'l_')) : e.vis_joints;
 function ruleInfoHTML(e){
   const ci = e.auroc_ci ? ` [95% CI ${e.auroc_ci[0].toFixed(2)}–${e.auroc_ci[1].toFixed(2)}]` : '';
-  const srcBadge = e.source_verified === false ? ' <span class="tag tag--no">kaynak doğrulanmadı / unverified source</span>'
-    : e.source_verified === true ? ' <span class="tag tag--yes">kaynak doğrulandı / source verified</span>' : '';
-  const valBadge = e.validated ? '<span class="tag tag--yes">validated</span>' : '<span class="tag tag--no">not validated</span>';
+  const srcBadge = e.source_verified === false ? ` <span class="tag tag--no">${B('kaynak doğrulanmadı', 'unverified source')}</span>`
+    : e.source_verified === true ? ` <span class="tag tag--yes">${B('kaynak doğrulandı', 'source verified')}</span>` : '';
+  const valBadge = e.validated ? `<span class="tag tag--yes">${B('doğrulandı', 'validated')}</span>` : `<span class="tag tag--no">${B('doğrulanmadı', 'not validated')}</span>`;
   const row = (dt, dd) => `<div class="rule__row"><dt>${dt}</dt><dd>${dd}</dd></div>`;
-  return '<dl class="rule">' +
-    row('Kural <span>Rule</span>', `<b class="mono">${e.rule}</b>`) +
-    row('Kaynak <span>Source</span>', `${e.source}${srcBadge}<span class="en">${e.source_note_tr} / ${e.source_note_en}</span>`) +
-    row('Kaynak kamera <span>Source camera</span>', `laboratuvar kamerası ${e.source_camera} / lab camera ${e.source_camera}<span class="en">${e.camera_note_tr} / ${e.camera_note_en}</span>`) +
-    row('Eşik <span>Threshold</span>', `<b class="mono">${e.threshold.toFixed(2)}</b> (${e.threshold_kind})`) +
-    row('Test AUROC', `<b class="mono">${e.auroc.toFixed(2)}</b><span class="mono">${ci}</span> ${valBadge}<span class="en">MediaPipe, ${e.auroc_source}</span>`) +
-    row('Duyarlılık · özgüllük <span>Sensitivity · specificity</span>', `<b class="mono">${e.sens.toFixed(2)} · ${e.spec.toFixed(2)}</b>` +
-      `<span class="en">Bu eşikte, test kişilerinde yakalanan yanlış tekrar: %${Math.round(e.sens*100)} · doğru olarak bırakılan doğru tekrar: %${Math.round(e.spec*100)}. "İyi" demesi formun kesin doğru olduğu anlamına gelmez.</span>` +
-      `<span class="en">At this threshold on held-out people (camera ${e.source_camera}): sensitivity ${e.sens.toFixed(2)}, specificity ${e.spec.toFixed(2)}. "Fine" does not mean the form is certainly correct.</span>`) +
+  // unvalidated exercise: the "no feedback" notice heads the rule panel (data-demo="not-validated", present only then)
+  const notval = e.validated ? '' : `<div class="notval" data-demo="not-validated">${B('Kural doğrulanmadı, geri bildirim yok.', 'Rule not validated, no feedback.')}` +
+    `<span class="sub">${B('Bu egzersiz için kural doğrulanmadı; geri bildirim verilmiyor.', 'Rule not validated for this exercise (test AUROC near chance); no feedback given.')}</span></div>`;
+  return notval + '<dl class="rule">' +
+    row(B('Kural', 'Rule'), `<b class="mono">${e.rule}</b>`) +
+    row(B('Kaynak', 'Source'), `${e.source}${srcBadge}<span class="sub">${B(e.source_note_tr, e.source_note_en)}</span>`) +
+    row(B('Kaynak kamera', 'Source camera'), `${B('laboratuvar kamerası ' + e.source_camera, 'lab camera ' + e.source_camera)}<span class="sub">${B(e.camera_note_tr, e.camera_note_en)}</span>`) +
+    row(B('Eşik', 'Threshold'), `<b class="mono">${e.threshold.toFixed(2)}</b> (${e.threshold_kind})`) +
+    row('Test AUROC', `<b class="mono">${e.auroc.toFixed(2)}</b><span class="mono">${ci}</span> ${valBadge}<span class="sub">MediaPipe, ${e.auroc_source}</span>`) +
+    row(B('Duyarlılık · özgüllük', 'Sensitivity · specificity'), `<b class="mono">${e.sens.toFixed(2)} · ${e.spec.toFixed(2)}</b><span class="sub">` +
+      B(`Bu eşikte, test kişilerinde yakalanan yanlış tekrar: %${Math.round(e.sens*100)} · doğru olarak bırakılan doğru tekrar: %${Math.round(e.spec*100)}. "İyi" demesi formun kesin doğru olduğu anlamına gelmez.`,
+        `At this threshold on held-out people (camera ${e.source_camera}): sensitivity ${e.sens.toFixed(2)}, specificity ${e.spec.toFixed(2)}. "Fine" does not mean the form is certainly correct.`) + '</span>') +
     '</dl>';
 }
-function camGuideHTML(e){ return `<h2>Kamera yerleşimi <span>Camera placement</span></h2><p>${e.camera_tr}<span class="en">${e.camera_en}</span></p>`; }
-function showFeedback(v){ const f = $('feedback'); f.className = 'feedback ' + v.cls; f.innerHTML = v.tr + `<span class="en">${v.en}</span>`; }
+function camGuideHTML(e){ return `<h2>${B('Kamera yerleşimi', 'Camera placement')}</h2><p>${B(e.camera_tr, e.camera_en)}</p>`; }
+function showFeedback(v){ const f = $('feedback'); f.className = 'feedback ' + v.cls; f.innerHTML = B(v.tr, v.en); }
 function gtLabelAt(frame){
   if (mode !== 'sample' || curEx() !== CFG.sample.exercise) return '';
   const r = CFG.sample.reps.find(r => frame >= r[0] && frame <= r[1] + 15);
-  return r ? (r[2] ? 'doğru / correct' : 'yanlış / incorrect') : '';
+  return r ? (r[2] ? B('doğru', 'correct') : B('yanlış', 'incorrect')) : '';
 }
 function logRep(res, frame){
   $('count').textContent = res.n; showFeedback(res.verdict);
   ov.flash = { n: res.n, cls: res.verdict.cls, tr: res.verdict.tr, en: res.verdict.en, until: performance.now() + FLASH_MS };
   const tr = document.createElement('tr');
-  const lab = res.verdict.flag === true ? 'uyarı / flag' : res.verdict.flag === false ? 'sorun görülmedi / no problem found'
-    : CFG.exercises[curEx()].validated ? 'emin değilim / not sure' : 'geri bildirim yok / no feedback';
+  const lab = res.verdict.flag === true ? B('uyarı', 'flag') : res.verdict.flag === false ? B('sorun görülmedi', 'no problem found')
+    : CFG.exercises[curEx()].validated ? B('emin değilim', 'not sure') : B('geri bildirim yok', 'no feedback');
   tr.dataset.demo = 'rep-' + res.n;
   tr.innerHTML = `<td>${res.n}</td><td>${Number.isFinite(res.score) ? res.score.toFixed(2) : '—'}</td><td class="v-${res.verdict.cls}">${lab}</td><td>${gtLabelAt(frame)}</td>`;
   $('log').querySelector('tbody').prepend(tr);
@@ -367,9 +408,8 @@ function syncPicker(){ for (const b of document.querySelectorAll('.pick')) b.set
 function buildPicker(){
   const p = $('picker'); p.innerHTML = '';
   for (const [k, e] of Object.entries(CFG.exercises)){
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'pick'; b.dataset.ex = k; b.dataset.demo = 'exercise-' + k; b.setAttribute('role', 'radio');
-    b.innerHTML = `<span>${e.name_tr}</span><span class="pick__st ${e.validated ? 'is-valid' : ''}"><i></i>${e.validated ? 'doğrulandı' : 'doğrulanmadı'}</span>` +
-      `<span class="en">${e.name_en}</span><span class="en" style="text-align:right">${e.validated ? 'validated' : 'not validated'}</span>`;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pick'; b.dataset.ex = k; b.dataset.exercise = e.name_en; b.setAttribute('role', 'radio');
+    b.innerHTML = `<span>${B(e.name_tr, e.name_en)}</span><span class="pick__st ${e.validated ? 'is-valid' : ''}"><i></i>${e.validated ? B('doğrulandı', 'validated') : B('doğrulanmadı', 'not validated')}</span>`;
     b.onclick = () => { $('exercise').value = k; reset(); };
     p.append(b);
   }
@@ -377,11 +417,11 @@ function buildPicker(){
 function reset(){ state = newState(); ov = newOverlay(); syncPicker(); $('count').textContent = '0'; $('log').querySelector('tbody').innerHTML = '';
   const e = CFG.exercises[curEx()];
   $('sidebox').hidden = !e.side_select;
-  if (e.side_select) $('sidehint').textContent = `${e.side_hint_tr} / ${e.side_hint_en}`;
+  if (e.side_select) $('sidehint').innerHTML = B(e.side_hint_tr, e.side_hint_en);
   $('camguide').innerHTML = camGuideHTML(e);
   if (mode === 'camera') $('srcinfo').innerHTML = camInfoHTML();
   $('ruleinfo').innerHTML = ruleInfoHTML(e);
-  if (!e.validated) showFeedback({ cls:'warn', tr:'Bu egzersiz için kural doğrulanmadı; geri bildirim verilmiyor.', en:'Rule not validated for this exercise (test AUROC near chance); no feedback given.' });
+  if (!e.validated) showFeedback({ cls:'warn', tr:'Kural doğrulanmadı, geri bildirim yok.', en:'Rule not validated, no feedback.' });   // the longer reason is in the rule panel
   else showFeedback({cls:'', tr:'Hazır. Egzersize başla.', en:'Ready. Start exercising.'}); }
 
 // ---------- overlay (display only; nothing here feeds the rule score or the evaluated counter) ----------
@@ -492,9 +532,8 @@ function drawHud(lms, s, w, h, mirror){
     glow(0, 0, 0, g, 0, 0, w, g); glow(0, h, 0, h - g, 0, h - g, w, g); glow(0, 0, g, 0, 0, 0, g, h); glow(w, 0, w - g, 0, w - g, 0, g, h);
     ctx.lineWidth = Math.max(3, f * 0.16); ctx.strokeStyle = c; ctx.strokeRect(ctx.lineWidth / 2, ctx.lineWidth / 2, w - ctx.lineWidth, h - ctx.lineWidth);
     if (st !== 'ok'){
-      const msg = st === 'move' ? ['TOO MUCH MOVEMENT', 'ÇOK FAZLA HAREKET'] : lms ? ['BODY OUTSIDE FRAME', 'VÜCUT KADRAJ DIŞINDA'] : ['NO PERSON', 'KİMSE GÖRÜNMÜYOR'];
-      const y = w > h ? pad : pad + f * 3.6, sz = txt(msg[0], w / 2, y, f * 1.35, c, 'center', w - pad * 4);
-      txt(msg[1], w / 2, y + sz * 1.15, f * 0.75, '#fff', 'center', w - pad * 4);
+      const msg = st === 'move' ? L('ÇOK FAZLA HAREKET', 'TOO MUCH MOVEMENT') : lms ? L('VÜCUT KADRAJ DIŞINDA', 'BODY OUTSIDE FRAME') : L('KİMSE GÖRÜNMÜYOR', 'NO PERSON');
+      txt(msg, w / 2, w > h ? pad : pad + f * 3.6, f * 1.35, c, 'center', w - pad * 4);
     }
   }
   // rep count: just the number
@@ -509,16 +548,14 @@ function drawHud(lms, s, w, h, mirror){
     ctx.font = `800 ${f * 1.2}px ${FONT}`; const bw = Math.max(ctx.measureText(mj.val).width, f * 3.2);
     const right = jx + f * 1.1 + bw <= w - pad, x = right ? jx + f * 1.1 : jx - f * 1.1, al = right ? 'left' : 'right';
     const y = Math.max(pad, Math.min(h - pad - f * 1.9, jy - f * 0.95));
-    txt(mj.en, x, y, f * 0.55, '#fff', al); txt(mj.val, x, y + f * 0.62, f * 1.2, c, al);
+    txt(L(mj.tr, mj.en), x, y, f * 0.55, '#fff', al); txt(mj.val, x, y + f * 0.62, f * 1.2, c, al);
   }
   // a rep just ended: what the rule said
   if (ov.flash && now < ov.flash.until){
     const fl = ov.flash, c = fl.cls === 'bad' ? COL.bad : fl.cls === 'ok' ? COL.ok : COL.unsure, maxW = w - pad * 4;
-    ctx.font = `800 ${f * 0.9}px ${FONT}`; const l1 = wrapLines(fl.tr, maxW);
-    ctx.font = `800 ${f * 0.58}px ${FONT}`; const l2 = wrapLines(fl.en, maxW);
-    let y = h - pad * 1.6 - l1.length * f * 1.08 - l2.length * f * 0.72;
+    ctx.font = `800 ${f * 0.9}px ${FONT}`; const l1 = wrapLines(L(fl.tr, fl.en), maxW);
+    let y = h - pad * 1.6 - l1.length * f * 1.08;
     for (const l of l1){ txt(l, w / 2, y, f * 0.9, c, 'center'); y += f * 1.08; }
-    for (const l of l2){ txt(l, w / 2, y, f * 0.58, '#fff', 'center'); y += f * 0.72; }
   }
 }
 
@@ -539,7 +576,7 @@ function processFrame(tDet, tCount, frameNo){
     if (cam && (ov.frame !== 'ok' || tCount < ov.moveUntil)) pauseCounting();
     else { const res = step(ex, s, visMean, tCount); if (res) logRep(res, frameNo); }
     const c = countSignal(ex, s, curSide());
-    $('angles').textContent = `diz/knee L ${s.l_knee.toFixed(0)}° R ${s.r_knee.toFixed(0)}° · gövde/trunk ${s.trunk_lean.toFixed(0)}° · sayım sinyali ${Number.isFinite(c) ? c.toFixed(0) : '—'}`;
+    $('angles').textContent = `${L('diz', 'knee')} L ${s.l_knee.toFixed(0)}° R ${s.r_knee.toFixed(0)}° · ${L('gövde', 'trunk')} ${s.trunk_lean.toFixed(0)}° · ${L('sayım sinyali', 'counting signal')} ${Number.isFinite(c) ? c.toFixed(0) : '—'}`;
   } else if (cam) pauseCounting();
   ctx.save(); if (cam){ ctx.translate(w, 0); ctx.scale(-1, 1); }
   ctx.drawImage(video, 0, 0, w, h); if (lms) drawSkeleton(lms, w, h);
@@ -570,7 +607,7 @@ async function processSample(token){
     if (!running || token !== runToken) return;
     const t = k * 1000 / fps;
     processFrame(base + t, t, k);
-    if (k % 10 === 0) $('proc').textContent = `işleniyor / processing… ${Math.round(100 * (k + 1) / n)}%`;
+    if (k % 10 === 0) $('proc').innerHTML = `${B('işleniyor…', 'processing…')} ${Math.round(100 * (k + 1) / n)}%`;
   }
   running = false; $('proc').hidden = true;
   showFeedback({cls:'', tr:`Klip bitti: ${state.count} tekrar sayıldı (veride ${CFG.sample.reps.length}).`, en:`Clip finished: ${state.count} reps counted (${CFG.sample.reps.length} annotated).`});
@@ -585,13 +622,14 @@ async function startSample(){
   if (token !== runToken) return;
   video.src = sampleURL; await loaded;
   if (token !== runToken) return;
-  $('srcinfo').innerHTML = CFG.sample.caption + `<span class="note" style="display:block">${CFG.sample_note_tr}<span class="en">${CFG.sample_note_en}</span></span>`;
+  const cap = CFG.sample.caption, ci = cap.indexOf(' Sample: ');   // config caption is "Örnek: … Sample: …"
+  $('srcinfo').innerHTML = (ci > 0 ? B(cap.slice(0, ci), cap.slice(ci + 1)) : cap) + `<span class="note">${B(CFG.sample_note_tr, CFG.sample_note_en)}</span>`;
   $('msg').style.display = 'none'; running = true; processSample(token);
 }
 async function startCam(){
   try {
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 1280, height: 720 }, audio: false });
-  } catch (e) { $('msg').style.display = 'flex'; $('msg').textContent = 'Kameraya erişilemedi / Camera unavailable: ' + e.message; return; }
+  } catch (e) { $('msg').style.display = 'flex'; $('msg').innerHTML = B('Kameraya erişilemedi: ', 'Camera unavailable: '); $('msg').append(e.message); return; }
   running = false; ++runToken; $('proc').hidden = true;
   mode = 'camera'; reset(); video.removeAttribute('src'); video.srcObject = stream;
   $('srcinfo').innerHTML = camInfoHTML();
@@ -599,8 +637,8 @@ async function startCam(){
   await video.play(); $('msg').style.display = 'none'; running = true; requestAnimationFrame(loop);
 }
 function camInfoHTML(){
-  return 'Canlı kamera: görüntü cihazından çıkmaz. / Live camera: video never leaves your device. ' +
-    'Çerçeve yeşilken sayım açık; kamera yerleşimi aşağıda. / Counting is on while the outline is green; camera placement is below.';
+  return B('Canlı kamera: görüntü cihazından çıkmaz. Çerçeve yeşilken sayım açık; kamera yerleşimi soldaki panelde.',
+    'Live camera: video never leaves your device. Counting is on while the outline is green; camera placement is in the panel on the left.');
 }
 function stopCam(){ running = false; ++runToken; $('proc').hidden = true; if (stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }
 
@@ -614,19 +652,30 @@ async function init(){
   buildPicker(); syncPicker();
   document.fonts.load('700 20px "Host Grotesk"');
   $('side').onchange = reset;
-  $('calnote').innerHTML = `${CFG.calibration_tr}<span class="en">${CFG.calibration_en}</span>`;
+  $('calnote').innerHTML = B(CFG.calibration_tr, CFG.calibration_en);
+  reset();   // picker, rule panel and the not-validated notice work before (and without) the pose model
   const fs = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
   landmarker = await PoseLandmarker.createFromOptions(fs, {
     baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task', delegate: 'GPU' },
     runningMode: 'VIDEO', numPoses: 1 });
-  $('msg').textContent = 'Hazır. Örnek klibi ya da kamerayı başlat. / Ready: start the sample clip or the camera.';
+  $('msg').innerHTML = B('Hazır. Örnek klibi ya da kamerayı başlat.', 'Ready: start the sample clip or the camera.');
   $('btnSample').disabled = false; $('btnCam').disabled = false;
   $('btnSample').onclick = startSample; $('btnCam').onclick = startCam;
   $('btnFull').onclick = () => { const st = document.querySelector('.stage'); if (document.fullscreenElement) document.exitFullscreen(); else if (st.requestFullscreen) st.requestFullscreen(); };
   reset();
   if (new URLSearchParams(location.search).has('autoplay')) startSample();
 }
-init().catch(e => { $('msg').textContent = 'Hata / Error: ' + e.message; console.error(e); });
+// language switch: persists (localStorage) and is mirrored in the URL (?lang=tr|en); the page itself is not reloaded
+function setLang(l, save){
+  const d = document.documentElement; d.dataset.lang = l; d.lang = l;
+  for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', String(b.dataset.lang === l));
+  const sd = $('side'); sd.options[0].textContent = L('Sağ', 'Right'); sd.options[1].textContent = L('Sol', 'Left');
+  if (save){ try { localStorage.setItem('formcheck.lang', l); } catch (e) {}
+    try { const u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u); } catch (e) {} }
+}
+for (const b of document.querySelectorAll('.lang button')) b.onclick = () => setLang(b.dataset.lang, true);
+setLang(LANG(), false);
+init().catch(e => { $('msg').innerHTML = B('Hata: ', 'Error: '); $('msg').append(e.message); console.error(e); });
 </script>
 </body>
 </html>
