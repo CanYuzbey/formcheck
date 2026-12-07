@@ -1,7 +1,7 @@
 # Devpost submission: paste-ready text
 
-Short version for the Devpost form. The long record with every number is `docs/devpost.md`; the generated tables are
-`results/SUMMARY.md`. Fields marked TODO are for Emir to fill in.
+Short version of the project story. The long record with every number is `docs/devpost.md`, which is what the saved
+Devpost draft currently holds; the state of the form itself is in `docs/devpost-form.md`. Use one of the two texts, not both.
 
 ## Form fields
 
@@ -10,7 +10,7 @@ Short version for the Devpost form. The long record with every number is `docs/d
 - **Try it out:** https://canyuzbey.github.io/formcheck/ (demo, no install) · https://github.com/CanYuzbey/formcheck (code and evaluation)
 - **Video:** TODO link
 - **Built with:** python, numpy, scipy, pandas, scikit-learn, opencv, mediapipe, javascript, html, webassembly, github-pages
-- **Team:** TODO add Can as teammate
+- **Team:** already set on the draft (see `docs/devpost-form.md`)
 
 ## Project story (paste below this line)
 
@@ -124,7 +124,9 @@ instructions and a lock file are in the README.
 
 1. **A physiotherapist view.** The clinician sees each patient's scores and clips, sends feedback right after or
    between sets, suggests a different exercise, flags dangerous movement, and sets per-patient thresholds. This cuts
-   the feedback delay from the next appointment to minutes, and lets clinics offer supervised home programmes.
+   the feedback delay from the next appointment to minutes, and lets clinics offer supervised home programmes. None of
+   this exists yet: today nothing is stored or uploaded, and sharing video would need explicit consent, secure storage
+   and a check against health-data law (KVKK in Turkey).
 2. **Our own data.** Record home videos on phones with a partner clinic, with consent and physiotherapist labels per
    repetition. REHAB24-6 is licensed for non-commercial research, so any paid service needs thresholds from our own data.
 3. **Clinical review** of every rule, threshold and feedback sentence, and replacement of the two failed rules.
