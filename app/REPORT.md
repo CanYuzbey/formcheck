@@ -99,6 +99,9 @@ The UI marks each of these where it appears. A yellow "Simulation … mock data"
   exercise until we talk" and can be resolved. While a stop flag is open, every way to record is blocked: the
   Record button is gone from Today and the exercise page, and the `#/me/<patient>/record/<id>` route shows the stop
   notice instead of the recorder. I checked all three in the browser.
+- **Known side effect:** the assignment is not paused while a stop flag is open, so those days count as **missed**
+  (`occurrences()` in `app/js/store.js`). Adherence drops and the patient moves up the triage list for following the
+  instruction. I left it as is; see question 4.
 - **Exercise names, validated status, thresholds, feedback text and camera text come from `../demo/config.json`.**
   Nothing about validation is hard-coded, so if the config changes, the app follows.
 - **Scores:** a session shows "n of m reps flagged by the rule". The progress chart plots the flagged share per session
@@ -127,7 +130,7 @@ The UI marks each of these where it appears. A yellow "Simulation … mock data"
     The JS relies only on class names, `.tr`/`.en` and `[hidden]`.
   - Copying `tokens.css` brought its dark-mode rules along, so the app follows the system theme. I took screenshots
     in dark mode.
-- I added a `care-app` entry to `C:\dev\hackathons\med-ai-devops\.claude\launch.json` (outside the repo) so the browser
+- I added a `care-app` entry to `C:\dev\hackathons\med-ai-devops\.claude\launch.json` (that folder is not a git repository, so neither main nor this branch sees it) so the browser
   pane could serve this worktree on port 8765. There is also `.claude/launch.json` in the branch for the same purpose.
 
 ## Added beyond the brief
@@ -159,8 +162,9 @@ The UI marks each of these where it appears. A yellow "Simulation … mock data"
 
 - **Real devices:** I tested in the desktop app's browser pane at 375 × 812 and at desktop width, not on a real
   phone or in Safari.
-- **Light mode:** checked only briefly (one review page at phone width, readable). The danger chip and button use
-  token colours, not hard-coded white. A full pass in light mode was not done.
+- **Light mode:** spot-checked at phone width (patient list with the danger chip, review page with the flag form,
+  patient Today), and the same screens in dark mode after the colour change. All were readable. Not every screen was
+  checked in light mode.
 - **Accessibility:** the accessibility tree shows some buttons whose only content is a hidden `.tr`/`.en` pair as
   unnamed. This may be a limit of the tool, but it is worth an `aria-label` check during the redesign. I did not run a
   screen reader or a contrast checker.
@@ -177,8 +181,8 @@ The UI marks each of these where it appears. A yellow "Simulation … mock data"
    sessions on unscheduled days count towards adherence?
 3. **The covering colleague:** do they get the full patient page, or only messages? Who decides cover, and when does it
    end?
-4. **Danger flags:** should "stop this exercise" also pause the assignment automatically (it does not now), and should
-   the patient get a push notification?
+4. **Danger flags:** should "stop this exercise" also pause the assignment automatically? It does not now, so the
+   stopped days count as missed. Should the patient get a push notification?
 5. **Response time:** what same-day promise (if any) do we show the patient? There is a placeholder line saying "aims
    to look the same day (simulation)".
 6. **Exercise pages:** per physiotherapist (my assumption), per clinic, or one shared library? Do physiotherapists
