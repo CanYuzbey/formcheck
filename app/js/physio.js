@@ -383,8 +383,11 @@ function assign(pid, mode, aid) {
   const old = aid ? assignment(aid) : null;
   if (mode !== 'new' && !old) mode = 'new';
   const today = todayKey();
-  const d = old && mode === 'change' ? { ex: old.ex, side: old.side, days: old.days, sets: old.sets, reps: old.reps, start: old.start > today ? old.start : today, end: old.end }
-    : old && mode === 'replace' ? { ex: exIds().find(k => k !== old.ex), side: 'r', days: old.days, sets: 2, reps: 10, start: today, end: old.end }
+  // a change starts today, unless the patient already did the old exercise today: then tomorrow, so today's session stays on the old one
+  const doneToday = old && state().sessions.some(s => s.assignmentId === old.id && s.at.slice(0, 10) === today);
+  const from = old && old.start > today ? old.start : doneToday ? addDays(today, 1) : today;
+  const d = old && mode === 'change' ? { ex: old.ex, side: old.side, days: old.days, sets: old.sets, reps: old.reps, start: from, end: old.end }
+    : old && mode === 'replace' ? { ex: exIds().find(k => k !== old.ex), side: 'r', days: old.days, sets: 2, reps: 10, start: from, end: old.end }
     : { ex: '6', side: 'r', days: [1, 3, 5], sets: 2, reps: 10, start: today, end: addDays(today, 42) };
   const title = mode === 'change' ? B('Egzersizi değiştir', 'Change exercise') : mode === 'replace' ? B('Başka egzersizle değiştir', 'Replace exercise') : B('Yeni egzersiz ata', 'Assign new exercise');
   const exOpts = exIds().map(k => `<label class="exopt"><input type="radio" name="ex" value="${k}" ${k === String(d.ex) ? 'checked' : ''} ${mode === 'change' && k !== old.ex ? 'disabled' : ''}>

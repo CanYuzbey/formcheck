@@ -44,6 +44,7 @@ function render(source = 'local') {
   const out = route.role === 'me' ? patientView.render(route.parts.slice(1)) : physio.render(route.parts.slice(1));
   view.innerHTML = out.html;
   out.bind?.(view);
+  for (const t of $$('.tabs', view)) { const a = $('.is-active', t); if (a) t.scrollLeft = a.offsetLeft - t.offsetLeft - 16; }
   for (const [id, v] of Object.entries(keep)) { const el = document.getElementById(id); if (el && view.contains(el)) { if (el.type === 'checkbox') el.checked = v; else if (el.type !== 'file') el.value = v; } }
   if (sameRoute) window.scrollTo(0, y); else { window.scrollTo(0, 0); }
   lastHash = location.hash;

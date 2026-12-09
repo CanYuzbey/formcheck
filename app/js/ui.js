@@ -92,7 +92,7 @@ export function dangerBox(s, forPatient = false) {
                           : B('Tehlikeli hareket olarak işaretlendi', 'Flagged as dangerous movement');
   const stop = d.stopExercise ? `<p><b>${B('Konuşana kadar bu egzersizi yapma.', 'Do not do this exercise until you have talked.')}</b></p>` : '';
   const res = d.resolved ? `<p class="muted">${B('Kapatıldı', 'Resolved')} ${fmtStamp(d.resolvedAt)}</p>` : '';
-  return `<div class="notice notice--danger ${d.resolved ? 'is-resolved' : ''}"><b>${head}</b><p>${T(d.reason)}</p>${stop}<p class="muted">${fmtStamp(d.at)}</p>${res}</div>`;
+  return `<div class="notice notice--danger ${d.resolved ? 'is-resolved' : ''}"><b>${head}</b><p>${exName(s.ex)}, ${B('seans', 'session of')} ${fmtStamp(s.at)}</p><p>${T(d.reason)}</p>${stop}<p class="muted">${B('İşaretlendi', 'Flagged')} ${fmtStamp(d.at)}</p>${res}</div>`;
 }
 
 // ---------- tiny SVG charts (no library) ----------

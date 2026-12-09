@@ -16,8 +16,8 @@ function tabbar(pid, active) {
   const newFb = sessionsOf(pid).reduce((n, s) => n + s.feedback.filter(f => !f.seenByPatient).length + (s.danger && !s.danger.seenByPatient ? 1 : 0), 0);
   const item = (k, tr, en, n) => `<a href="${M(pid)}/${k}" class="${active === k ? 'is-active' : ''}">${B(tr, en)}${n ? ` <span class="pill pill--accent">${n}</span>` : ''}</a>`;
   return `<nav class="tabbar" aria-label="${L('Hasta menüsü', 'Patient menu')}">
-    ${item('today', 'Bugün', 'Today', 0)}${item('programme', 'Programım', 'Programme', 0)}${item('feedback', 'Geri bildirim', 'Feedback', newFb)}
-    ${item('messages', 'Mesajlar', 'Messages', unreadMsg)}${item('exercises', 'Egzersizler', 'Exercises', 0)}</nav>`;
+    ${item('today', 'Bugün', 'Today', 0)}${item('programme', 'Program', 'Plan', 0)}${item('feedback', 'Geri bildirim', 'Feedback', newFb)}
+    ${item('messages', 'Mesaj', 'Chat', unreadMsg)}${item('exercises', 'Egzersiz', 'Exercises', 0)}</nav>`;
 }
 const wrap = (pid, active, inner) => ({ html: `<div class="phone">${inner.html}</div>${tabbar(pid, active)}`, bind: inner.bind });
 
@@ -180,15 +180,15 @@ function exercises(pid) {
 }
 
 function exercisePage(pid, k) {
-  const i = exInfo(k), a = assignmentsOf(pid).find(x => x.ex === k && (isCurrent(x) || isFuture(x)));
+  const i = exInfo(k), mine = assignmentsOf(pid).filter(x => x.ex === k && (isCurrent(x) || isFuture(x))).sort((x, y) => x.start.localeCompare(y.start));
   const auto = isValidated(k)
     ? B('FormCheck bu egzersizde tekrarlarını sayar ve bir kuralı kontrol eder: ', 'FormCheck counts your reps and checks one rule for this exercise: ') + `<b>${B(esc(ex(k).feedback_tr), esc(ex(k).feedback_en))}</b> ${B('Diğer hataları görmez.', 'It does not see other mistakes.')}`
     : B('FormCheck bu egzersizde yalnızca tekrarlarını sayar; formu değerlendiremez (kural doğrulanmadı). Fizyoterapistin videona bakar.', 'For this exercise FormCheck only counts your reps; it cannot judge your form (rule not validated). Your physiotherapist watches your video.');
   const sec = ([f, tr, en]) => i[f] && (i[f].tr || i[f].en) ? `<section><h2>${B(tr, en)}</h2><p>${Tmulti(i[f])}</p></section>` : '';
   return { html: `<a class="back" href="${M(pid)}/exercises">← ${B('Egzersizlerim', 'My exercises')}</a>
     <h1>${exName(k)}</h1>
-    ${a ? `<div class="notice"><b>${B('Senin programın', 'Your programme')}</b>: ${daysText(a.days)} · ${doseText(a)}${a.note ? `<p class="note">${B('Fizyoterapistinden not', 'Note from your physiotherapist')}: ${Tmulti(a.note)}</p>` : ''}
-      <a class="v-btn v-btn--brand" href="${M(pid)}/record/${a.id}">${B('Kaydet ve gönder', 'Record and send')}</a></div>` : ''}
+    ${mine.map(a => `<div class="notice"><b>${B('Senin programın', 'Your programme')}</b>: ${daysText(a.days)} · ${doseText(a)}${isFuture(a) ? ` · ${B('başlangıç', 'from')} ${fmtDate(a.start)}` : ''}${a.note ? `<p class="note">${B('Fizyoterapistinden not', 'Note from your physiotherapist')}: ${Tmulti(a.note)}</p>` : ''}
+      ${isFuture(a) ? '' : `<a class="v-btn v-btn--brand" href="${M(pid)}/record/${a.id}">${B('Kaydet ve gönder', 'Record and send')}</a>`}</div>`).join('')}
     ${FIELDS.map(sec).join('')}
     <section><h2>${B('FormCheck ne yapar?', 'What FormCheck does')}</h2><p>${auto}</p></section>
     <p class="muted hint">${B('Bu sayfayı fizyoterapistin yazdı', 'Written by your physiotherapist')} (${esc(i.updatedBy)}, ${fmtStamp(i.updatedAt)}). ${B('Sahte veride ilk metin örnek olarak yazıldı.', 'In the mock data the first text is an example.')}</p>` };

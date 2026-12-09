@@ -34,6 +34,7 @@ export function recordPage(pid, aid) {
       : e.validated ? B('Bu egzersizin skorları uydurma (sahte) sayılardır.', 'Scores for this exercise are made-up (mock) numbers.')
       : B('Bu egzersiz için yalnızca tekrar sayısı gösterilir.', 'For this exercise only a rep count is shown.')}</div>`;
 
+  if (f.step === 'sent') return { html: `${back}<p>${B('Gönderildi.', 'Sent.')}</p>` };
   if (f.step === 'ready') return { html: `${back}<h1>${exName(a.ex)}</h1><p>${doseText(a)}</p>${simNote}
     <section><h2>${B('1. Kamerayı yerleştir', '1. Place the camera')}</h2><p>${Tmulti(info.camera)}</p></section>
     ${a.note ? `<section><h2>${B('Fizyoterapistinden not', 'Note from your physiotherapist')}</h2><p class="note">${Tmulti(a.note)}</p></section>` : ''}
@@ -102,6 +103,7 @@ export function recordPage(pid, aid) {
         ev.preventDefault();
         const pain = $('input[name=pain]:checked', root), diff = $('input[name=diff]:checked', root);
         if (!pain || !diff) { $('#sendErr', root).textContent = L('Ağrı ve zorluğu işaretle.', 'Please rate pain and difficulty.'); return; }
+        f.step = 'sent';
         const s = addSession({ patientId: pid, assignmentId: a.id, ex: a.ex, side: a.side, at: nowStamp(), sets: a.sets, ...r,
           video: $('#sendVideo', root).checked ? 'sample' : null, pain: +pain.value, difficulty: +diff.value, comment: $('#sendComment', root).value.trim() || null });
         delete flows[aid];
