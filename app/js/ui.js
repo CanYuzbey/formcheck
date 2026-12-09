@@ -78,7 +78,7 @@ export function videoBox(s) {
 }
 const DIFF = [null, B('çok kolay', 'very easy'), B('kolay', 'easy'), B('uygun', 'about right'), B('zor', 'hard'), B('çok zor', 'too hard')];
 export const diffText = d => d ? DIFF[d] : '—';
-export const painText = p => p == null ? '—' : `<span class="pain ${p >= 6 ? 'pain--high' : ''}">${p}/10</span>`;
+export const painText = p => p == null ? '—' : `<span class="pain ${p >= 6 ? 'pain--high' : ''}">${p}/10${p >= 6 ? ` <small>${B('yüksek', 'high')}</small>` : ''}</span>`;
 export function patientReport(s) {
   return `<dl class="kv">
     <div><dt>${B('Ağrı (seans sonrası)', 'Pain (after session)')}</dt><dd>${painText(s.pain)}</dd></div>
@@ -86,15 +86,41 @@ export function patientReport(s) {
     <div><dt>${B('Hastanın notu', 'Patient\'s note')}</dt><dd>${s.comment ? T(s.comment) : '—'}</dd></div>
   </dl>`;
 }
-export function dangerBox(s, forPatient = false) {
+// The physiotherapist's dangerous-movement flag. Orange is used for this flag and nowhere else in the app.
+export function dangerBox(s, forPatient = false, extra = '') {
   if (!s.danger) return '';
   const d = s.danger;
-  const head = forPatient ? B('Fizyoterapistin bu hareketi riskli olarak işaretledi', 'Your physiotherapist marked this movement as unsafe')
-                          : B('Tehlikeli hareket olarak işaretlendi', 'Flagged as dangerous movement');
+  const head = forPatient
+    ? (d.stopExercise && !d.resolved ? B('Dur: bu egzersizi şimdilik yapma', 'Stop: do not do this exercise for now') : B('Fizyoterapistin bu hareketi riskli buldu', 'Your physiotherapist found this movement unsafe'))
+    : B('Tehlikeli hareket olarak işaretlendi', 'Flagged as dangerous movement');
   const stop = d.stopExercise ? `<p><b>${B('Konuşana kadar bu egzersizi yapma.', 'Do not do this exercise until you have talked.')}</b></p>` : '';
   const res = d.resolved ? `<p class="muted">${B('Kapatıldı', 'Resolved')} ${fmtStamp(d.resolvedAt)}</p>` : '';
-  return `<div class="notice notice--danger ${d.resolved ? 'is-resolved' : ''}"><b>${head}</b><p>${exName(s.ex)}, ${B('seans', 'session of')} ${fmtStamp(s.at)}</p><p>${T(d.reason)}</p>${stop}<p class="muted">${B('İşaretlendi', 'Flagged')} ${fmtStamp(d.at)}</p>${res}</div>`;
+  return `<section class="flagbox ${d.resolved ? 'is-resolved' : ''}"><p class="flagbox__head">${icon('flag')}<b>${head}</b></p>
+    <p class="flagbox__ex">${exName(s.ex)} · ${fmtStamp(s.at)}</p><blockquote class="quote">${T(d.reason)}</blockquote>${forPatient ? '' : stop}
+    <p class="muted">${B('İşaretlendi', 'Flagged')} ${fmtStamp(d.at)}</p>${res}${extra}</section>`;
 }
+
+// "not validated, no automatic feedback": an honesty requirement, always shown in full on the four exercises without a validated rule
+export const noValLine = () => `<p class="noval">${icon('info')}<span>${B('Doğrulanmadı, otomatik geri bildirim yok', 'Not validated, no automatic feedback')}</span></p>`;
+
+// line icons (24 px grid, stroke = currentColor)
+const IC = {
+  today: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  results: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M7.5 12.5l3 3 6-6.5"/>',
+  chat: '<path d="M4 6.5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6l-4.5 4v-4H7a3 3 0 0 1-3-3z"/>',
+  list: '<circle cx="12" cy="4.8" r="2"/><path d="M12 7.5v6.5M12 14l-3.5 6.5M12 14l3.5 6.5M6.5 10.5h11"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  next: '<path d="M9 5l7 7-7 7"/>',
+  play: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  cross: '<path d="M7 7l10 10M17 7L7 17"/>',
+  flag: '<path d="M5.5 21V4M5.5 4.5h11l-2 4 2 4h-11"/>',
+  info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/>',
+  send: '<path d="M4 12l16-8-6 16-2.5-6.5z"/>',
+  camera: '<rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/>',
+};
+export const icon = n => `<svg class="ic ic--${n}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n] || ''}</svg>`;
 
 // ---------- tiny SVG charts (no library) ----------
 export function barChart(items, { max, label }) {

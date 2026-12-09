@@ -2,7 +2,7 @@
 import { $, $$, B, L, T, Tplain, Tmulti, esc, fmtDate, fmtDateYear, fmtStamp, inDays, todayKey, addDays, daysBetween, nowStamp, uid, MON_FIRST, dowShort, parseKey } from './util.js';
 import { state, update, cfg, ex, exIds, isValidated, patient, assignment, session, sessionsOf, assignmentsOf, messagesOf, exInfo,
   isCurrent, isFuture, occurrences, adherence, weeklyAdherence, repSummary, patientSummary, addAssignment, replaceAssignment, stopAssignment, addMessage } from './store.js';
-import { go, toast, exName, valBadge, daysText, doseText, assignmentLine, sessionSummary, repTable, sourceNote, videoBox, painText, diffText, patientReport, dangerBox, barChart, lineChart } from './ui.js';
+import { icon, go, toast, exName, valBadge, daysText, doseText, assignmentLine, sessionSummary, repTable, sourceNote, videoBox, painText, diffText, patientReport, dangerBox, barChart, lineChart } from './ui.js';
 
 const age = p => new Date().getFullYear() - p.birthYear;
 const P = pid => '#/pt/patient/' + pid;
@@ -10,10 +10,10 @@ const P = pid => '#/pt/patient/' + pid;
 function nav(active) {
   const S = state();
   const unread = S.messages.filter(m => m.from === 'patient' && !m.readByPhysio).length;
-  return `<nav class="subnav">
-    <a href="#/pt" class="${active === 'list' ? 'is-active' : ''}">${B('Hastalarım', 'My patients')}</a>
-    <a href="#/pt/library" class="${active === 'library' ? 'is-active' : ''}">${B('Egzersiz sayfaları', 'Exercise pages')}</a>
-    <span class="subnav__me">${esc(S.physio.name)} ${unread ? `<span class="pill pill--accent">${unread} ${B('okunmamış mesaj', 'unread')}</span>` : ''}</span>
+  return `<nav class="rail" aria-label="${L('Fizyoterapist menüsü', 'Physiotherapist menu')}">
+    <a href="#/pt" class="rail__link ${active === 'list' ? 'is-active' : ''}">${icon('list')}<span>${B('Hastalarım', 'My patients')}</span>${unread ? `<span class="tab__badge" title="${L('okunmamış mesaj', 'unread messages')}">${unread}</span>` : ''}</a>
+    <a href="#/pt/library" class="rail__link ${active === 'library' ? 'is-active' : ''}">${icon('results')}<span>${B('Egzersiz sayfaları', 'Exercise pages')}</span></a>
+    <span class="rail__me"><span class="avatar">${esc(S.physio.name.replace(/^Fzt\.\s*/, '').split(' ').map(w => w[0]).join(''))}</span><span>${esc(S.physio.name)}<br><span class="muted">${T(S.physio.clinic)}</span></span></span>
   </nav>`;
 }
 
@@ -37,38 +37,46 @@ function list() {
   if (listSort === 'attention') rows.sort((a, b) => b.attention - a.attention);
   else if (listSort === 'appt') rows.sort((a, b) => a.p.nextAppt.localeCompare(b.p.nextAppt));
   else rows.sort((a, b) => a.p.name.localeCompare(b.p.name, 'tr'));
-  const chip = (n, cls, tr, en) => n ? `<span class="chip ${cls}">${n} ${B(tr, en)}</span>` : '';
-  const cards = rows.map(r => {
+  const why = (n, cls, tr, en) => n ? `<span class="why ${cls}">${cls === 'why--flag' ? icon('flag') : ''}${n} ${B(tr, en)}</span>` : '';
+  const row = r => {
     const p = r.p;
-    const adh = r.adh.pct == null ? '—' : `${r.adh.done}/${r.adh.due}`;
+    const adh = r.adh.pct == null ? '—' : `${r.adh.pct}% <span class="muted">(${r.adh.done}/${r.adh.due})</span>`;
     const lastS = r.lastSession ? `${fmtStamp(r.lastSession.at)} · ${exName(r.lastSession.ex)}` : B('henüz yok', 'none yet');
-    return `<a class="pcard" href="${P(p.id)}">
-      <div class="pcard__head"><b class="pcard__name">${esc(p.name)}</b><span class="muted">${age(p)} · ${T(p.sex)}</span></div>
-      <div class="pcard__cond">${T(p.condition)}</div>
-      <div class="chips">
-        ${chip(r.openFlags, 'chip--danger', 'açık tehlike işareti', 'open danger flag' + (r.openFlags > 1 ? 's' : ''))}
-        ${chip(r.unread, 'chip--accent', 'okunmamış mesaj', 'unread message' + (r.unread > 1 ? 's' : ''))}
-        ${chip(r.highPain, 'chip--warn', 'seansta ağrı ≥ 6 (7 gün)', 'session' + (r.highPain > 1 ? 's' : '') + ' with pain ≥ 6 (7 days)')}
-        ${chip(r.unreviewed, 'chip--plain', 'incelenmemiş seans', 'unreviewed session' + (r.unreviewed > 1 ? 's' : ''))}
-        ${chip(r.ruleFlagsUnreviewed, 'chip--plain', 'kural uyarısı (incelenmemiş)', 'rule-flagged rep' + (r.ruleFlagsUnreviewed > 1 ? 's' : '') + ' unreviewed')}
-        ${chip(r.missed7, 'chip--plain', 'kaçırılan seans (7 gün)', 'missed (7 days)')}
-      </div>
-      <dl class="pcard__facts">
-        <div><dt>${B('Uyum, 14 gün', 'Adherence, 14 days')}</dt><dd>${adh}${r.adh.pct != null ? ` <span class="muted">(${r.adh.pct}%)</span>` : ''}</dd></div>
+    const reasons = [
+      why(r.openFlags, 'why--flag', 'açık tehlike işareti', 'open danger flag' + (r.openFlags > 1 ? 's' : '')),
+      why(r.highPain, 'why--strong', 'seansta ağrı ≥ 6 (7 gün)', 'session' + (r.highPain > 1 ? 's' : '') + ' with pain ≥ 6 (7 days)'),
+      why(r.unread, 'why--strong', 'okunmamış mesaj', 'unread message' + (r.unread > 1 ? 's' : '')),
+      why(r.unreviewed, '', 'incelenmemiş seans', 'unreviewed session' + (r.unreviewed > 1 ? 's' : '')),
+      why(r.ruleFlagsUnreviewed, '', 'kural uyarısı (incelenmemiş)', 'rule-flagged rep' + (r.ruleFlagsUnreviewed > 1 ? 's' : '') + ' unreviewed'),
+      why(r.missed7, '', 'kaçırılan seans (7 gün)', 'missed (7 days)')].join('');
+    return `<li><a class="prow ${r.openFlags ? 'has-flag' : ''}" href="${P(p.id)}">
+      <span class="prow__who"><b class="prow__name">${esc(p.name)}</b><span class="muted">${age(p)} · ${T(p.sex)} · ${T(p.condition)}</span></span>
+      <span class="prow__why">${reasons || `<span class="why why--clear">${icon('check')}${B('bekleyen bir şey yok', 'nothing waiting')}</span>`}</span>
+      <dl class="prow__facts">
+        <div><dt>${B('Uyum, 14 gün', 'Adherence, 14 days')}</dt><dd>${adh}</dd></div>
         <div><dt>${B('Son ağrı', 'Last pain')}</dt><dd>${r.lastPain ? painText(r.lastPain.pain) : '—'}</dd></div>
         <div><dt>${B('Sonraki randevu', 'Next appointment')}</dt><dd>${fmtDate(p.nextAppt, true)} ${p.nextAppt.slice(11, 16)} <span class="muted">(${inDays(p.nextAppt.slice(0, 10))})</span></dd></div>
         <div><dt>${B('Son seans', 'Last session')}</dt><dd>${lastS}</dd></div>
-      </dl>
-    </a>`;
-  }).join('');
+      </dl>${icon('next')}</a></li>`;
+  };
+  let body;
+  if (listSort === 'attention') {
+    const first = rows.filter(r => r.openFlags || r.highPain || r.unread);
+    const waiting = rows.filter(r => !first.includes(r) && (r.unreviewed || r.missed7 || r.ruleFlagsUnreviewed));
+    const clear = rows.filter(r => !first.includes(r) && !waiting.includes(r));
+    const group = (items, tr, en, sub) => items.length ? `<section class="pgroup"><h2 class="pgroup__h">${B(tr, en)} <span class="count">${items.length}</span></h2>${sub ? `<p class="muted small">${sub}</p>` : ''}<ul class="prows">${items.map(row).join('')}</ul></section>` : '';
+    body = group(first, 'Önce bunlar', 'Look at these first', B('Açık tehlike işareti, yüksek ağrı ya da okunmamış mesaj.', 'Open danger flag, high pain or an unread message.'))
+      + group(waiting, 'İnceleme bekleyen', 'Waiting for review', B('İncelenmemiş seans ya da kaçırılan seans.', 'Unreviewed or missed sessions.'))
+      + group(clear, 'Bekleyen bir şey yok', 'Nothing waiting', '');
+  } else body = `<ul class="prows">${rows.map(row).join('')}</ul>`;
   return { html: `${nav('list')}
     <div class="pagehead"><h1>${B('Hastalarım', 'My patients')}</h1>
-      <label class="inline">${B('Sırala', 'Sort')}: <select id="listSort">
+      <label class="inline sortsel">${B('Sırala', 'Sort')} <select id="listSort">
         <option value="attention">${L('Önce ilgilenilmesi gereken', 'Needs attention first')}</option>
         <option value="appt">${L('Sonraki randevu', 'Next appointment')}</option>
         <option value="name">${L('Ad', 'Name')}</option></select></label></div>
-    <p class="muted hint">${B('"Önce ilgilenilmesi gereken" sırası: açık tehlike işaretleri, okunmamış mesajlar, yüksek ağrı, incelenmemiş seanslar, kaçırılan seanslar.', '"Needs attention first" orders by open danger flags, unread messages, high pain, unreviewed sessions, then missed sessions.')}</p>
-    <div class="pgrid">${cards}</div>`,
+    ${body}
+    <p class="muted small">${B('"Önce ilgilenilmesi gereken" sırası: açık tehlike işaretleri, okunmamış mesajlar, yüksek ağrı, incelenmemiş seanslar, kaçırılan seanslar (ağırlıklar tahmin, bkz. rapor).', '"Needs attention first" orders by open danger flags, unread messages, high pain, unreviewed sessions, then missed sessions (weights are a guess, see the report).')}</p>`,
     bind(root) { const s = $('#listSort', root); s.value = listSort; s.onchange = () => { listSort = s.value; go('#/pt'); }; } };
 }
 
@@ -85,12 +93,12 @@ function patientPage(pid, tab) {
   const body = { overview, programme, progress, sessions: sessionsTab, messages: messagesTab, notes }[tab] || overview;
   const inner = body(pid);
   return { html: `${nav('list')}
-    <a class="back" href="#/pt">← ${B('Hastalarım', 'My patients')}</a>
+    <a class="backlink" href="#/pt">${icon('back')}${B('Hastalarım', 'My patients')}</a>
     <header class="phead">
       <div><h1>${esc(p.name)}</h1><p class="muted">${age(p)} · ${T(p.sex)} · ${T(p.condition)}</p></div>
       <div class="phead__actions">
-        <a class="v-btn v-btn--brand" href="${P(pid)}/assign">${B('Egzersiz ata', 'Assign exercise')}</a>
-        <a class="v-btn v-btn--secondary" href="${P(pid)}/messages">${B('Mesaj yaz', 'Message')}</a>
+        <a class="btn btn--primary" href="${P(pid)}/assign">${B('Egzersiz ata', 'Assign exercise')}</a>
+        <a class="btn btn--secondary" href="${P(pid)}/messages">${B('Mesaj yaz', 'Message')}</a>
       </div>
     </header>
     <nav class="tabs" aria-label="${L('Hasta sayfası', 'Patient page')}">${tabs}</nav>
@@ -177,16 +185,16 @@ function programme(pid) {
       ${by ? `<p class="muted">${by.changeKind === 'replace' ? B('Yerine geçen', 'Replaced by') : B('Değiştirildi', 'Changed to')}: ${exName(by.ex)} ${fmtDate(by.start)}</p>` : ''}
       ${a.endNote ? `<p class="note">${B('Durdurma notu', 'Stop note')}: ${Tmulti(a.endNote)}</p>` : ''}
       ${active ? `<div class="row">
-        <a class="v-btn v-btn--secondary" href="${P(pid)}/assign/change/${a.id}">${B('Değiştir', 'Change')}</a>
-        <a class="v-btn v-btn--secondary" href="${P(pid)}/assign/replace/${a.id}">${B('Başka egzersizle değiştir', 'Replace')}</a>
-        <details class="stop"><summary class="v-btn v-btn--ghost">${B('Durdur', 'Stop')}</summary>
+        <a class="btn btn--secondary" href="${P(pid)}/assign/change/${a.id}">${B('Değiştir', 'Change')}</a>
+        <a class="btn btn--secondary" href="${P(pid)}/assign/replace/${a.id}">${B('Başka egzersizle değiştir', 'Replace')}</a>
+        <details class="stop"><summary class="btn btn--ghost">${B('Durdur', 'Stop')}</summary>
           <div class="stop__form"><label>${B('Hastaya not (neden)', 'Note to patient (why)')}<textarea id="stopnote-${a.id}" rows="2"></textarea></label>
-          <button type="button" class="v-btn v-btn--secondary" data-stop="${a.id}">${B('Bugünden itibaren durdur', 'Stop from today')}</button></div></details>
+          <button type="button" class="btn btn--secondary" data-stop="${a.id}">${B('Bugünden itibaren durdur', 'Stop from today')}</button></div></details>
       </div>` : ''}
     </li>`;
   };
   return { html: `
-    <section class="panel"><div class="panelhead"><h2>${B('Güncel ve planlanan', 'Current and planned')}</h2><a class="v-btn v-btn--brand" href="${P(pid)}/assign">${B('Yeni egzersiz ata', 'Assign new exercise')}</a></div>
+    <section class="panel"><div class="panelhead"><h2>${B('Güncel ve planlanan', 'Current and planned')}</h2><a class="btn btn--primary" href="${P(pid)}/assign">${B('Yeni egzersiz ata', 'Assign new exercise')}</a></div>
       ${cur.length ? `<ul class="alist">${cur.map(a => card(a, true)).join('')}</ul>` : `<p class="muted">${B('Atanmış egzersiz yok.', 'No exercise assigned.')}</p>`}
       <p class="muted hint">${B('"Değiştir" aynı egzersizin gün, set, tekrar veya tarihlerini değiştirir; "Başka egzersizle değiştir" yerine farklı bir egzersiz koyar. İkisinde de eski atama yeni başlangıçtan bir gün önce kapanır ve geçmiş seanslar korunur. Hasta notu görür.', '"Change" edits days, sets, reps or dates of the same exercise; "Replace" swaps in a different exercise. In both, the old assignment closes the day before the new one starts and past sessions are kept. The patient sees your note.')}</p>
     </section>
@@ -293,7 +301,7 @@ function messagesTab(pid) {
       ${thread(pid, 'physio')}
       <form class="composer" id="ptMsgForm"><label class="sr-only" for="ptMsg">${L('Mesaj', 'Message')}</label>
         <textarea id="ptMsg" rows="3" placeholder="${L('Hastaya mesaj yazın…', 'Write to the patient…')}"></textarea>
-        <button class="v-btn v-btn--brand" type="submit">${B('Gönder', 'Send')}</button></form>
+        <button class="btn btn--primary" type="submit">${B('Gönder', 'Send')}</button></form>
       <div class="placeholder-box"><b>${B('Yer tutucu', 'Placeholder')}</b>: ${B('"İzindeyim, mesajlarıma bir meslektaşım bakacak" ayarı burada olacak. Henüz çalışmıyor.', '"I\'m away, a colleague will answer my messages" setting goes here. Not built yet.')}
         <label class="inline"><input type="checkbox" disabled> ${B('İzindeyim → yanıtlayan:', 'Away → covered by:')} ${esc(state().colleague.name)}</label></div>
     </section>`,
@@ -307,7 +315,7 @@ function notes(pid) {
   const p = patient(pid);
   return { html: `<section class="panel"><h2>${B('Klinik notlar (yalnızca siz görürsünüz)', 'Clinical notes (only you see these)')}</h2>
       <textarea id="ptNotes" rows="8">${esc(Tplain(p.privateNotes))}</textarea>
-      <div class="row"><button class="v-btn v-btn--brand" type="button" id="saveNotes">${B('Kaydet', 'Save')}</button>
+      <div class="row"><button class="btn btn--primary" type="button" id="saveNotes">${B('Kaydet', 'Save')}</button>
       ${p.notesUpdatedAt ? `<span class="muted">${B('Son kayıt', 'Last saved')} ${fmtStamp(p.notesUpdatedAt)}</span>` : ''}</div>
       <p class="muted hint">${B('Hasta bu notları görmez. Sahte verideki ilk not iki dillidir; kaydettiğinizde yazdığınız dilde tek metin olur.', 'The patient never sees these notes. The seeded note is bilingual; once you save, it becomes one text in the language you typed.')}</p></section>`,
     bind(root) { $('#saveNotes', root).onclick = () => { const v = $('#ptNotes', root).value; update(S => { const x = S.patients.find(q => q.id === pid); x.privateNotes = v; x.notesUpdatedAt = nowStamp(); }); toast(L('Not kaydedildi.', 'Notes saved.')); }; } };
@@ -322,17 +330,17 @@ function review(pid, sid) {
   const fbList = s.feedback.length ? `<ol class="fblist">${s.feedback.map(f => `<li><div class="msg__who">${esc(state().physio.name)} · ${fmtStamp(f.at)}</div>${Tmulti(f.text)}
       <div class="muted">${f.seenByPatient ? B('hasta gördü', 'seen by patient') : B('hasta henüz görmedi', 'not yet seen by patient')}</div></li>`).join('')}</ol>` : `<p class="muted">${B('Henüz geri bildirim yok.', 'No feedback yet.')}</p>`;
   const dangerForm = s.danger && !s.danger.resolved
-    ? `<button type="button" class="v-btn v-btn--secondary" id="resolveFlag">${B('İşareti kapat', 'Resolve flag')}</button>`
-    : `<details class="flagform"><summary class="v-btn v-btn--danger">${B('Tehlikeli hareket olarak işaretle', 'Flag as dangerous movement')}</summary>
+    ? `<button type="button" class="btn btn--secondary" id="resolveFlag">${B('İşareti kapat', 'Resolve flag')}</button>`
+    : `<details class="flagform"><summary class="btn btn--flag">${B('Tehlikeli hareket olarak işaretle', 'Flag as dangerous movement')}</summary>
         <label>${B('Ne riskli? (hasta görür)', 'What is unsafe? (the patient sees this)')}<textarea id="flagReason" rows="3"></textarea></label>
         <label class="inline"><input type="checkbox" id="flagStop"> ${B('Hastaya, konuşana kadar bu egzersizi yapmamasını söyle', 'Tell the patient not to do this exercise until you have talked')}</label>
-        <button type="button" class="v-btn v-btn--danger" id="flagBtn">${B('İşaretle', 'Flag')}</button></details>`;
+        <button type="button" class="btn btn--flag" id="flagBtn">${B('İşaretle', 'Flag')}</button></details>`;
   return { html: `${nav('list')}
-    <a class="back" href="${P(pid)}/sessions">← ${esc(patient(pid).name)}: ${B('seanslar', 'sessions')}</a>
+    <a class="backlink" href="${P(pid)}/sessions">${icon('back')}${esc(patient(pid).name)}: ${B('seanslar', 'sessions')}</a>
     <header class="phead"><div><h1>${exName(s.ex)}${s.side ? ` <span class="muted">(${s.side === 'l' ? B('sol', 'left') : B('sağ', 'right')})</span>` : ''}</h1>
       <p class="muted">${esc(patient(pid).name)} · ${fmtStamp(s.at)} · ${a ? `${B('atama', 'assigned')}: ${doseText(a)}` : ''}</p></div>
       <div class="phead__actions">${s.reviewed ? `<span class="chip chip--ok">${B('incelendi', 'reviewed')} ${fmtStamp(s.reviewedAt)}</span>` : `<span class="chip chip--accent">${B('incelenmedi', 'not reviewed')}</span>`}
-        ${unrev.length ? `<a class="v-btn v-btn--ghost" href="${P(pid)}/session/${unrev[0].id}">${B('Sonraki incelenmemiş →', 'Next unreviewed →')}</a>` : ''}</div></header>
+        ${unrev.length ? `<a class="btn btn--ghost" href="${P(pid)}/session/${unrev[0].id}">${B('Sonraki incelenmemiş →', 'Next unreviewed →')}</a>` : ''}</div></header>
     ${dangerBox(s)}
     <div class="review">
       <div class="review__video">${videoBox(s)}</div>
@@ -346,11 +354,11 @@ function review(pid, sid) {
       <form id="fbForm" class="composer"><label class="sr-only" for="fbText">${L('Geri bildirim', 'Feedback')}</label>
         <textarea id="fbText" rows="3" placeholder="${L('Hastaya geri bildirim yazın…', 'Write feedback to the patient…')}"></textarea>
         <label class="inline"><input type="checkbox" id="fbMark" checked> ${B('İncelendi olarak işaretle', 'Mark as reviewed')}</label>
-        <button class="v-btn v-btn--brand" type="submit">${B('Geri bildirimi gönder', 'Send feedback')}</button></form>
+        <button class="btn btn--primary" type="submit">${B('Geri bildirimi gönder', 'Send feedback')}</button></form>
       <div class="row">
-        <button type="button" class="v-btn v-btn--secondary" id="toggleReviewed">${s.reviewed ? B('İncelenmedi yap', 'Mark as not reviewed') : B('Geri bildirimsiz incelendi işaretle', 'Mark reviewed without feedback')}</button>
-        ${a && (isCurrent(a) || isFuture(a)) ? `<a class="v-btn v-btn--secondary" href="${P(pid)}/assign/change/${a.id}">${B('Bu egzersizi değiştir', 'Change this exercise')}</a>
-          <a class="v-btn v-btn--secondary" href="${P(pid)}/assign/replace/${a.id}">${B('Başka egzersizle değiştir', 'Replace this exercise')}</a>` : ''}
+        <button type="button" class="btn btn--secondary" id="toggleReviewed">${s.reviewed ? B('İncelenmedi yap', 'Mark as not reviewed') : B('Geri bildirimsiz incelendi işaretle', 'Mark reviewed without feedback')}</button>
+        ${a && (isCurrent(a) || isFuture(a)) ? `<a class="btn btn--secondary" href="${P(pid)}/assign/change/${a.id}">${B('Bu egzersizi değiştir', 'Change this exercise')}</a>
+          <a class="btn btn--secondary" href="${P(pid)}/assign/replace/${a.id}">${B('Başka egzersizle değiştir', 'Replace this exercise')}</a>` : ''}
       </div>
     </section>
     <section class="panel"><h2>${B('Tehlikeli hareket', 'Dangerous movement')}</h2>
@@ -396,7 +404,7 @@ function assign(pid, mode, aid) {
       <span><b>${exName(k)}</b> ${valBadge(k)}</span></label>`).join('');
   const days = MON_FIRST.map(w => `<label class="day"><input type="checkbox" name="day" value="${w}" ${d.days.includes(w) ? 'checked' : ''}><span>${dowShort(w)}</span></label>`).join('');
   return { html: `${nav('list')}
-    <a class="back" href="${P(pid)}/programme">← ${esc(patient(pid).name)}: ${B('program', 'programme')}</a>
+    <a class="backlink" href="${P(pid)}/programme">${icon('back')}${esc(patient(pid).name)}: ${B('program', 'programme')}</a>
     <h1>${title}</h1><p class="muted">${esc(patient(pid).name)}</p>
     ${old ? `<div class="notice"><b>${B('Şu anki atama', 'Current assignment')}</b>: ${exName(old.ex)} · ${assignmentLine(old)}<br>
       <span class="muted">${B('Kaydedince bu atama yeni başlangıç tarihinden bir gün önce kapanır; geçmiş seanslar korunur.', 'On save this assignment closes the day before the new start date; past sessions are kept.')}</span></div>` : ''}
@@ -406,9 +414,9 @@ function assign(pid, mode, aid) {
       <div class="field" id="sideField"><label for="fSide">${B('Çalışan taraf', 'Working side')}</label>
         <select id="fSide"><option value="r">${L('Sağ', 'Right')}</option><option value="l">${L('Sol', 'Left')}</option></select></div>
       <fieldset><legend>${B('Günler (tekrarlayan)', 'Days (recurring)')}</legend><div class="days">${days}</div>
-        <div class="row"><button type="button" class="v-btn v-btn--ghost" data-preset="1,3,5">${B('Pzt/Çar/Cum', 'Mon/Wed/Fri')}</button>
-          <button type="button" class="v-btn v-btn--ghost" data-preset="2,4,6">${B('Sal/Per/Cmt', 'Tue/Thu/Sat')}</button>
-          <button type="button" class="v-btn v-btn--ghost" data-preset="0,1,2,3,4,5,6">${B('Her gün', 'Every day')}</button></div></fieldset>
+        <div class="row"><button type="button" class="btn btn--ghost" data-preset="1,3,5">${B('Pzt/Çar/Cum', 'Mon/Wed/Fri')}</button>
+          <button type="button" class="btn btn--ghost" data-preset="2,4,6">${B('Sal/Per/Cmt', 'Tue/Thu/Sat')}</button>
+          <button type="button" class="btn btn--ghost" data-preset="0,1,2,3,4,5,6">${B('Her gün', 'Every day')}</button></div></fieldset>
       <div class="fields">
         <div class="field"><label for="fSets">${B('Set', 'Sets')}</label><input id="fSets" type="number" min="1" max="10" value="${d.sets}"></div>
         <div class="field"><label for="fReps">${B('Tekrar (set başına)', 'Reps per set')}</label><input id="fReps" type="number" min="1" max="50" value="${d.reps}"></div>
@@ -419,8 +427,8 @@ function assign(pid, mode, aid) {
         <textarea id="fNote" rows="3"></textarea></div>
       <p id="fPreview" class="muted"></p>
       <p id="fError" class="error" role="alert"></p>
-      <div class="row"><button class="v-btn v-btn--brand" type="submit">${mode === 'new' ? B('Ata', 'Assign') : B('Kaydet ve hastaya bildir', 'Save and notify patient')}</button>
-        <a class="v-btn v-btn--ghost" href="${P(pid)}/programme">${B('Vazgeç', 'Cancel')}</a></div>
+      <div class="row"><button class="btn btn--primary" type="submit">${mode === 'new' ? B('Ata', 'Assign') : B('Kaydet ve hastaya bildir', 'Save and notify patient')}</button>
+        <a class="btn btn--ghost" href="${P(pid)}/programme">${B('Vazgeç', 'Cancel')}</a></div>
     </form>`,
     bind(root) {
       const f = $('#assignForm', root);
@@ -464,7 +472,7 @@ function library(exk) {
   if (exk && ex(exk)) return editPage(exk);
   const rows = exIds().map(k => { const i = exInfo(k); return `<li class="acard"><div class="acard__head"><b>${exName(k)}</b> ${valBadge(k)}</div>
     <div class="muted">${B('Son düzenleme', 'Last edited')}: ${fmtStamp(i.updatedAt)} · ${esc(i.updatedBy)}</div>
-    <div class="row"><a class="v-btn v-btn--secondary" href="#/pt/library/${k}">${B('Düzenle', 'Edit')}</a></div></li>`; }).join('');
+    <div class="row"><a class="btn btn--secondary" href="#/pt/library/${k}">${B('Düzenle', 'Edit')}</a></div></li>`; }).join('');
   return { html: `${nav('library')}<h1>${B('Egzersiz sayfaları', 'Exercise pages')}</h1>
     <p class="muted">${B('Hastanın her egzersiz için okuduğu sayfa. Burada yazdığınız metin tüm hastalarınıza gösterilir; hastaya özel talimatı atamadaki "Hastaya not" alanına yazın.', 'The page the patient reads for each exercise. What you write here is shown to all your patients; put patient-specific instructions in the assignment\'s "note to the patient".')}</p>
     <ul class="alist">${rows}</ul>` };
@@ -472,11 +480,11 @@ function library(exk) {
 function editPage(k) {
   const i = exInfo(k), lang = L('tr', 'en');
   const fields = FIELDS.map(([f, tr, en]) => `<div class="field"><label for="ef-${f}">${B(tr, en)}</label><textarea id="ef-${f}" rows="${f === 'how' ? 5 : 3}">${esc(i[f]?.[lang] ?? '')}</textarea></div>`).join('');
-  return { html: `${nav('library')}<a class="back" href="#/pt/library">← ${B('Egzersiz sayfaları', 'Exercise pages')}</a>
+  return { html: `${nav('library')}<a class="backlink" href="#/pt/library">${icon('back')}${B('Egzersiz sayfaları', 'Exercise pages')}</a>
     <h1>${exName(k)} ${valBadge(k)}</h1>
     <div class="notice">${B('<b>Türkçe</b> metni düzenliyorsunuz. İngilizceyi düzenlemek için üstten EN\'ye geçin.', 'You are editing the <b>English</b> text. Switch to TR at the top to edit the Turkish text.')} <b>${B('Dili değiştirmeden önce kaydedin; kaydedilmemiş değişiklikler kaybolur.', 'Save before switching language; unsaved changes are lost.')}</b></div>
     <form id="exForm" class="form panel">${fields}
-      <div class="row"><button class="v-btn v-btn--brand" type="submit">${B('Kaydet', 'Save')}</button>
+      <div class="row"><button class="btn btn--primary" type="submit">${B('Kaydet', 'Save')}</button>
       <span class="muted">${B('Son düzenleme', 'Last edited')}: ${fmtStamp(i.updatedAt)} · ${esc(i.updatedBy)}</span></div></form>
     <p class="muted hint">${B('Kamera metni ilk olarak demo/config.json\'daki kamera yerleşiminden alındı. Kural ve eşik burada değiştirilemez.', 'The camera text was first taken from the camera placement in demo/config.json. The rule and threshold cannot be changed here.')}</p>`,
     bind(root) {

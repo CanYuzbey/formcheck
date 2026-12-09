@@ -65,9 +65,15 @@ $('#roleSwitch').addEventListener('click', e => {
   }
 });
 $('#asPatient').addEventListener('change', e => { const r = parse(); go('#/me/' + e.target.value + '/' + (r.parts[2] && !['record', 'session', 'ex'].includes(r.parts[2]) ? r.parts[2] : 'today')); });
+// demo menu: the "Simulation · mock data" tag opens the full notice, the patient picker and reset
+const menu = $('#demoMenu'), tag = $('#simTag');
+function setMenu(open) { menu.hidden = !open; tag.setAttribute('aria-expanded', String(open)); }
+tag.addEventListener('click', e => { e.stopPropagation(); setMenu(menu.hidden); });
+document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && e.target !== tag) setMenu(false); });
+window.addEventListener('hashchange', () => setMenu(false));
 $('#btnReset').addEventListener('click', () => {
   if (!confirm(LANG() === 'en' ? 'Reset all demo data? Everything you added in this browser is replaced by the original mock data.' : 'Tüm demo verisi sıfırlansın mı? Bu tarayıcıda eklediğiniz her şey ilk sahte veriyle değiştirilir.')) return;
-  clearFlows(); resetDemo(); toast(LANG() === 'en' ? 'Demo data reset.' : 'Demo verisi sıfırlandı.');
+  setMenu(false); clearFlows(); resetDemo(); toast(LANG() === 'en' ? 'Demo data reset.' : 'Demo verisi sıfırlandı.');
 });
 
 // language switch (same behaviour as the demo: saved, mirrored in ?lang, no reload)
