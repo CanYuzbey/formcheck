@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FormCheck Care: simulation with mock data</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233B3BEF'/%3E%3Cpath d='M7 16.5 13 22.5 25 9.5' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="css/app.css">
+<script>
+/* Language before first paint, same rule and storage key as demo/index.html: ?lang wins, then the saved choice, then the browser. */
+(function () {
+  var d = document.documentElement, q = null, s = null;
+  try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  try { s = localStorage.getItem('formcheck.lang'); } catch (e) {}
+  var l = (q === 'en' || q === 'tr') ? q : (s === 'en' || s === 'tr') ? s : (/^tr\b/i.test(navigator.language || '') ? 'tr' : 'en');
+  d.setAttribute('data-lang', l); d.lang = l;
+  if (q === l) { try { localStorage.setItem('formcheck.lang', l); } catch (e) {} }
+})();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="FormCheck Care">
+    <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill="var(--v-color-accent)"/>
+      <path d="M7 16.5 13 22.5 25 9.5" fill="none" stroke="var(--v-color-accent-contrast)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="brand__word">FormCheck <span class="brand__care">Care</span></span>
+  </a>
+  <div class="role" role="group" aria-label="Görünüm / View" id="roleSwitch">
+    <button type="button" data-role="me" aria-pressed="false"><span class="tr">Hasta</span><span class="en">Patient</span></button>
+    <button type="button" data-role="pt" aria-pressed="false"><span class="tr">Fizyoterapist</span><span class="en">Physiotherapist</span></button>
+  </div>
+  <div class="topbar__right">
+    <label class="as" id="asWrap" hidden><span class="tr">Hasta:</span><span class="en">As:</span> <select id="asPatient"></select></label>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" data-lang="tr" lang="tr" aria-pressed="false">TR</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button type="button" class="linkbtn" id="btnReset"><span class="tr">Demo verisini sıfırla</span><span class="en">Reset demo data</span></button>
+  </div>
+</header>
+<div class="simbar" role="note">
+  <b><span class="tr">Simülasyon</span><span class="en">Simulation</span></b>
+  <span class="tr">Tüm kişiler ve veriler hayali (sahte veri). Giriş yok, sunucu yok: veriler yalnızca bu tarayıcıda (localStorage) tutulur. Tıbbi cihaz değildir.</span>
+  <span class="en">All people and data are invented (mock data). No sign-in, no server: data stays in this browser (localStorage). Not a medical device.</span>
+</div>
+<main id="view" class="view" tabindex="-1"></main>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
