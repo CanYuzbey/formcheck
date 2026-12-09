@@ -5,7 +5,7 @@ STATUS: DONE
 ## How to open it
 
 - Branch `care-app`, worktree `C:\dev\hackathons\med-ai-devops\formcheck-care-app`, branched from `main` at `3673c69`.
-  Four commits, nothing pushed, nothing merged. `git diff main -- demo/` is empty.
+  Several commits, nothing pushed, nothing merged. `git diff main -- demo/` is empty.
 - The app is in `app/`. It needs a static server started from the **repository root**, because it reads
   `../demo/config.json` and plays `../demo/assets/squat_PM105_c18.mp4`:
 
@@ -29,7 +29,7 @@ STATUS: DONE
 1. **Assigning a recurring exercise.** I opened Zeynep, then Assign exercise: leg abduction, every day, 2 × 10,
    start/end dates and a note. The programme tab showed "not yet seen by patient". One click to Patient showed it
    under "Changes to your programme" with the note and in Today's list. "Got it" marks it seen, and the physiotherapist
-   then sees "seen by patient".
+   then sees "seen by patient" (checked again after the last fixes).
 2. **Recording and sending a session** (Ayla, squat, phone width). Camera placement and the physiotherapist's note,
    then a simulated recording with a live rep counter and verdict, then the result (10 reps, 3 flagged by the rule),
    pain 0–10, difficulty, a note, and "send my video" on or off. On the physiotherapist side it appears as unreviewed in
@@ -40,18 +40,20 @@ STATUS: DONE
    says not to do it, and the feedback tab shows the comment as new.
 4. **Replace before the appointment.** Squat → leg abduction with a required note. The old assignment closes the day
    before the new one starts and past sessions stay. The new one starts tomorrow, because the squat was already done
-   today. The patient sees "squat → leg abduction", the before/after dose and the note. I also tested "Change" (same
-   exercise, 3 × 8 → 3 × 6) and "Stop" (with a note); both show up on the patient's Today screen.
+   today. The patient sees "squat → leg abduction", the before/after dose and the note. "Change" (same exercise,
+   3 × 8 → 3 × 6) and "Stop" (with a note) were driven by script in the page (filling the form and clicking, with the
+   browser's `confirm` dialog stubbed to "yes"), not by hand; both show up on the patient's Today screen.
 5. **Messages both ways**, with unread counts on each side, "read / not read yet" on the physiotherapist's messages,
    and the away placeholder on both sides.
 6. **Exercise pages.** The physiotherapist edits how-to, camera placement, what it works, benefits and when to stop.
    The patient's exercise page showed the edited text with "written by …, today HH:MM".
 7. **Unvalidated exercise** (Ece, arm abduction, Turkish UI, video not sent): rep count only, "Rule not validated,
    no automatic feedback", and on the physiotherapist side "Video not shared: the patient sent the results only".
-8. The **Reset** control works.
+8. The **Reset** control works (also script-driven with `confirm` stubbed).
 9. Turkish and English switching works.
-10. There are no console errors after the last fix. The only error I hit was a detached video firing events after
-    leaving the record page, and it is fixed.
+10. There are no console errors after the last fix. The errors I hit were a detached video firing events after
+    leaving the record page (fixed), and once a stale cached `store.js` after an edit: `python -m http.server` lets
+    the browser cache modules, so after pulling changes do a hard reload (Ctrl+Shift+R).
 11. `PYTHONPATH=src python -m pytest -q` gives **82 passed, 1 skipped**, the same as `main` before I started.
 
 ## What is simulated or a placeholder
@@ -94,7 +96,9 @@ The UI marks each of these where it appears. A yellow "Simulation … mock data"
 - **Stop** ends the assignment yesterday, so today drops off, and requires a note.
 - **Two separate flags, kept apart in the data and the UI:** the rule's automatic per-rep flag, and the
   physiotherapist's per-session "dangerous movement" flag. The second is shown to the patient, can say "stop this
-  exercise until we talk" (the Record button then disappears), and can be resolved.
+  exercise until we talk" and can be resolved. While a stop flag is open, every way to record is blocked: the
+  Record button is gone from Today and the exercise page, and the `#/me/<patient>/record/<id>` route shows the stop
+  notice instead of the recorder. I checked all three in the browser.
 - **Exercise names, validated status, thresholds, feedback text and camera text come from `../demo/config.json`.**
   Nothing about validation is hard-coded, so if the config changes, the app follows.
 - **Scores:** a session shows "n of m reps flagged by the rule". The progress chart plots the flagged share per session
@@ -146,12 +150,17 @@ The UI marks each of these where it appears. A yellow "Simulation … mock data"
   - The option to send results without the video, with a warning for unvalidated exercises.
   - A "call 112 in an emergency, not the app" line under chat.
 - **Two-tab live sync** through the `storage` event.
+- **Draft protection:** marking reviewed, flagging or resolving a flag keeps any unsent feedback text in the box. The
+  exercise-page editor warns that switching language before saving loses the edit.
+- **Attribution footer** on every screen for the sample clip: the REHAB24-6 dataset citation and its CC BY-NC 4.0
+  licence.
 
 ## What I could not verify
 
 - **Real devices:** I tested in the desktop app's browser pane at 375 × 812 and at desktop width, not on a real
   phone or in Safari.
-- **Light mode:** not checked. The pane rendered dark mode, and the light theme should work through the tokens.
+- **Light mode:** checked only briefly (one review page at phone width, readable). The danger chip and button use
+  token colours, not hard-coded white. A full pass in light mode was not done.
 - **Accessibility:** the accessibility tree shows some buttons whose only content is a hidden `.tr`/`.en` pair as
   unnamed. This may be a limit of the tool, but it is worth an `aria-label` check during the redesign. I did not run a
   screen reader or a contrast checker.

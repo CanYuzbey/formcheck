@@ -357,22 +357,24 @@ function review(pid, sid) {
       <p class="muted">${B('Bu, kuralın tekrar başına verdiği otomatik uyarıdan ayrıdır: videoyu izleyip sizin verdiğiniz karardır.', 'This is separate from the rule\'s automatic per-rep flag: it is your judgement after watching the video.')}</p>
       ${dangerForm}</section>`,
     bind(root) {
+      // these writes re-render the page; keep the feedback the physiotherapist typed but has not sent yet
+      const keepDraft = fn => () => { const d = $('#fbText', root)?.value; fn(); const t = document.getElementById('fbText'); if (t && d) t.value = d; };
       $('#fbForm', root).onsubmit = e => {
         e.preventDefault(); const v = $('#fbText', root).value.trim(); if (!v) { toast(L('Bir geri bildirim yazın.', 'Write some feedback.')); return; }
         const mark = $('#fbMark', root).checked;
         update(S => { const x = S.sessions.find(q => q.id === sid); x.feedback.push({ id: uid('f'), at: nowStamp(), text: v, seenByPatient: false }); if (mark && !x.reviewed) { x.reviewed = true; x.reviewedAt = nowStamp(); } });
         toast(L('Geri bildirim gönderildi.', 'Feedback sent.'));
       };
-      $('#toggleReviewed', root).onclick = () => { update(S => { const x = S.sessions.find(q => q.id === sid); x.reviewed = !x.reviewed; x.reviewedAt = x.reviewed ? nowStamp() : null; }); };
+      $('#toggleReviewed', root).onclick = keepDraft(() => { update(S => { const x = S.sessions.find(q => q.id === sid); x.reviewed = !x.reviewed; x.reviewedAt = x.reviewed ? nowStamp() : null; }); });
       const fb = $('#flagBtn', root);
-      if (fb) fb.onclick = () => {
+      if (fb) fb.onclick = keepDraft(() => {
         const r = $('#flagReason', root).value.trim(); if (!r) { toast(L('Neyin riskli olduğunu yazın.', 'Describe what is unsafe.')); return; }
         const stop = $('#flagStop', root).checked;
         update(S => { const x = S.sessions.find(q => q.id === sid); x.danger = { reason: r, at: nowStamp(), stopExercise: stop, resolved: false, seenByPatient: false }; if (!x.reviewed) { x.reviewed = true; x.reviewedAt = nowStamp(); } });
         toast(L('Tehlikeli hareket olarak işaretlendi; hasta görecek.', 'Flagged as dangerous movement; the patient will see it.'));
-      };
+      });
       const rf = $('#resolveFlag', root);
-      if (rf) rf.onclick = () => update(S => { const x = S.sessions.find(q => q.id === sid); x.danger.resolved = true; x.danger.resolvedAt = nowStamp(); });
+      if (rf) rf.onclick = keepDraft(() => update(S => { const x = S.sessions.find(q => q.id === sid); x.danger.resolved = true; x.danger.resolvedAt = nowStamp(); }));
     } };
 }
 
@@ -472,7 +474,7 @@ function editPage(k) {
   const fields = FIELDS.map(([f, tr, en]) => `<div class="field"><label for="ef-${f}">${B(tr, en)}</label><textarea id="ef-${f}" rows="${f === 'how' ? 5 : 3}">${esc(i[f]?.[lang] ?? '')}</textarea></div>`).join('');
   return { html: `${nav('library')}<a class="back" href="#/pt/library">← ${B('Egzersiz sayfaları', 'Exercise pages')}</a>
     <h1>${exName(k)} ${valBadge(k)}</h1>
-    <div class="notice">${B('<b>Türkçe</b> metni düzenliyorsunuz. İngilizceyi düzenlemek için üstten EN\'ye geçin.', 'You are editing the <b>English</b> text. Switch to TR at the top to edit the Turkish text.')}</div>
+    <div class="notice">${B('<b>Türkçe</b> metni düzenliyorsunuz. İngilizceyi düzenlemek için üstten EN\'ye geçin.', 'You are editing the <b>English</b> text. Switch to TR at the top to edit the Turkish text.')} <b>${B('Dili değiştirmeden önce kaydedin; kaydedilmemiş değişiklikler kaybolur.', 'Save before switching language; unsaved changes are lost.')}</b></div>
     <form id="exForm" class="form panel">${fields}
       <div class="row"><button class="v-btn v-btn--brand" type="submit">${B('Kaydet', 'Save')}</button>
       <span class="muted">${B('Son düzenleme', 'Last edited')}: ${fmtStamp(i.updatedAt)} · ${esc(i.updatedBy)}</span></div></form>

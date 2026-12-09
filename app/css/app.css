@@ -17,7 +17,7 @@ textarea, input[type=number], input[type=date], input[type=text], select { font:
 textarea { width: 100%; resize: vertical; }
 .v-btn { font-size: var(--v-text-md); min-height: 44px; height: auto; padding: 8px 16px; }
 .v-btn--secondary { color: var(--v-color-ink); border-color: var(--v-color-line-strong); background: var(--v-color-bg); }
-.v-btn--danger { background: var(--v-color-danger); color: #fff; }
+.v-btn--danger { background: var(--v-color-danger); color: var(--v-color-bg); }
 summary.v-btn { list-style: none; display: inline-flex; }
 summary.v-btn::-webkit-details-marker { display: none; }
 .row { display: flex; flex-wrap: wrap; gap: var(--v-space-2); align-items: center; margin-top: var(--v-space-2); }
@@ -76,7 +76,7 @@ body[data-role="me"] .view { max-width: 560px; padding-bottom: 96px; }
 .pill--accent { background: var(--v-color-accent); color: var(--v-color-accent-contrast); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--v-space-2) 0; }
 .chip { display: inline-block; padding: 2px 10px; border-radius: var(--v-radius-pill); background: var(--v-color-surface-2); white-space: nowrap; }
-.chip--danger { background: var(--v-color-danger); color: #fff; }
+.chip--danger { background: var(--v-color-danger); color: var(--v-color-bg); }
 .chip--accent { background: var(--v-color-accent-soft); color: var(--v-color-accent-ink); }
 .chip--warn { background: color-mix(in srgb, var(--v-color-warning) 18%, var(--v-color-bg)); color: var(--v-color-warning); }
 .chip--ok { background: color-mix(in srgb, var(--v-color-success) 14%, var(--v-color-bg)); color: var(--v-color-success); }
@@ -236,3 +236,7 @@ table.reps th { color: var(--v-color-ink-muted); font-weight: 500; position: sti
   .view { padding: var(--v-space-3); }
   .pcard__facts { grid-template-columns: minmax(0, 1fr); }
 }
+
+.foot { max-width: 1200px; margin: 0 auto; padding: var(--v-space-4); color: var(--v-color-ink-muted); border-top: 1px solid var(--v-color-line); }
+body[data-role="me"] .foot { max-width: 560px; padding-bottom: 96px; }
+body[data-role="me"] .view { padding-bottom: var(--v-space-4); }

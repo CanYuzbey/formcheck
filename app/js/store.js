@@ -99,6 +99,9 @@ export function weeklyAdherence(pid, weeks = 6) {
   return out;
 }
 
+// an open danger flag with "stop this exercise" on any session of this assignment
+export const stoppedByFlag = aid => S.sessions.some(s => s.assignmentId === aid && s.danger && !s.danger.resolved && s.danger.stopExercise);
+
 // ---------- rep verdict summary (only validated exercises have one) ----------
 export function repSummary(s) {
   if (!s.validated) return null;

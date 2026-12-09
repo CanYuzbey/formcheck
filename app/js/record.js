@@ -3,7 +3,7 @@
 // gets made-up scores (labelled mock); the four unvalidated exercises get a rep count only.
 // The real checker (demo/index.html) can be opened in a new tab; its results are not carried back into this app.
 import { $, $$, B, L, T, Tmulti, esc, nowStamp, rng } from './util.js';
-import { cfg, ex, assignment, exInfo, addSession } from './store.js';
+import { cfg, ex, assignment, exInfo, addSession, stoppedByFlag } from './store.js';
 import { go, toast, exName, doseText, repTable, sessionSummary } from './ui.js';
 import { SAMPLE_CLIP, SAMPLE_SQUAT_REPS } from './sample-result.js';
 
@@ -35,6 +35,8 @@ export function recordPage(pid, aid) {
       : e.validated ? B('Bu egzersizin skorları uydurma (sahte) sayılardır.', 'Scores for this exercise are made-up (mock) numbers.')
       : B('Bu egzersiz için yalnızca tekrar sayısı gösterilir.', 'For this exercise only a rep count is shown.')}</div>`;
 
+  if (stoppedByFlag(aid)) return { html: `${back}<h1>${exName(a.ex)}</h1><div class="notice notice--danger"><b>${B('Fizyoterapistin konuşana kadar bu egzersizi yapmamanı istedi.', 'Your physiotherapist asked you not to do this exercise until you have talked.')}</b></div>
+    <p><a href="#/me/${pid}/messages">${B('Fizyoterapistine yaz →', 'Message your physiotherapist →')}</a></p>` };
   if (f.step === 'sent') return { html: `${back}<p>${B('Gönderildi.', 'Sent.')}</p>` };
   if (f.step === 'ready') return { html: `${back}<h1>${exName(a.ex)}</h1><p>${doseText(a)}</p>${simNote}
     <section><h2>${B('1. Kamerayı yerleştir', '1. Place the camera')}</h2><p>${Tmulti(info.camera)}</p></section>

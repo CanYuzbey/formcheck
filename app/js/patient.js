@@ -1,6 +1,6 @@
 // Patient view (phone first): today, programme, my sessions + feedback, messages, exercise pages, record.
 import { $, $$, B, L, T, Tmulti, esc, fmtDate, fmtDateYear, fmtStamp, inDays, todayKey, addDays, mondayOf, rangeKeys, MON_FIRST, dowShort, weekday } from './util.js';
-import { state, update, ex, isValidated, patient, assignment, session, sessionsOf, assignmentsOf, exInfo, isCurrent, isFuture, occurrences, repSummary, addMessage } from './store.js';
+import { state, update, ex, isValidated, patient, assignment, session, sessionsOf, assignmentsOf, exInfo, isCurrent, isFuture, occurrences, repSummary, addMessage, stoppedByFlag } from './store.js';
 import { go, toast, exName, valBadge, daysText, doseText, assignmentLine, sessionSummary, repTable, sourceNote, videoBox, painText, diffText, patientReport, dangerBox } from './ui.js';
 import { thread, FIELDS } from './physio.js';
 import { recordPage } from './record.js';
@@ -58,7 +58,7 @@ function today(pid) {
   const dangers = sess.filter(s => s.danger && !s.danger.resolved);
   const newFb = sess.filter(s => s.feedback.some(f => !f.seenByPatient));
   const changes = changeNotices(pid);
-  const stopNow = new Set(dangers.filter(s => s.danger.stopExercise).map(s => s.assignmentId));
+  const stopNow = new Set(occ.map(o => o.a.id).filter(stoppedByFlag));
   const todayCards = occ.map(o => {
     const e = o.a.ex, stopped = stopNow.has(o.a.id);
     return `<li class="tcard ${o.status === 'done' ? 'is-done' : ''}">
@@ -189,7 +189,8 @@ function exercisePage(pid, k) {
   return { html: `<a class="back" href="${M(pid)}/exercises">← ${B('Egzersizlerim', 'My exercises')}</a>
     <h1>${exName(k)}</h1>
     ${mine.map(a => `<div class="notice"><b>${B('Senin programın', 'Your programme')}</b>: ${daysText(a.days)} · ${doseText(a)}${isFuture(a) ? ` · ${B('başlangıç', 'from')} ${fmtDate(a.start)}` : ''}${a.note ? `<p class="note">${B('Fizyoterapistinden not', 'Note from your physiotherapist')}: ${Tmulti(a.note)}</p>` : ''}
-      ${isFuture(a) ? '' : `<a class="v-btn v-btn--brand" href="${M(pid)}/record/${a.id}">${B('Kaydet ve gönder', 'Record and send')}</a>`}</div>`).join('')}
+      ${isFuture(a) ? '' : stoppedByFlag(a.id) ? `<p class="txt-flag">${B('Fizyoterapistin konuşana kadar bu egzersizi yapmamanı istedi.', 'Your physiotherapist asked you not to do this exercise until you have talked.')}</p>`
+        : `<a class="v-btn v-btn--brand" href="${M(pid)}/record/${a.id}">${B('Kaydet ve gönder', 'Record and send')}</a>`}</div>`).join('')}
     ${FIELDS.map(sec).join('')}
     <section><h2>${B('FormCheck ne yapar?', 'What FormCheck does')}</h2><p>${auto}</p></section>
     <p class="muted hint">${B('Bu sayfayı fizyoterapistin yazdı', 'Written by your physiotherapist')} (${esc(i.updatedBy)}, ${fmtStamp(i.updatedAt)}). ${B('Sahte veride ilk metin örnek olarak yazıldı.', 'In the mock data the first text is an example.')}</p>` };
