@@ -1,62 +1,56 @@
-# Next tasks for Can (after the hackathon submission)
+# Next tasks for Can
 
-Written 2026-12-09 by Emir. Three tasks, in order of value. You are the only one with the REHAB24-6 data and the
-landmark cache, so these can only be done on your machine.
+Written 2026-12-09 by Emir. **This replaces the first version of this file** (validate four exercises, improve
+tracking, source the thresholds). Those tasks are dropped; the reason and the full plan are in
+[DEMO-PLAN.md](DEMO-PLAN.md). Read that first.
 
-Rules that apply to all three (same as before, they are what kept the evaluation honest):
+In short: research on the Turkish market says not to build a product until we know whether physiotherapists would
+pay. So for the next two weeks we build one demo to show in interviews, and nothing else. No new rules, no threshold
+changes, no more evaluation on the dataset. You do not need the REHAB24-6 data for any of this.
 
-- Design on development persons 1-3 only. Test persons 4-10 are run once per candidate, after the candidate is frozen.
-- Write the plan as a new amendment in `docs/prereg.md` and commit it **before** the test run, in a separate commit.
-  Last time the protocol, the rule freeze and the first test result were committed within three minutes, and we could
-  not show the order. Keep a short dated log this time.
-- Do not change `frameSignals`, `countSignal`, `ruleScore`, `newState` or `step` in `demo/index.html` without changing
-  the Python side too and re-running `tests/test_js_parity.py` with the landmark cache.
-- Report results that did not work. A rule that fails stays "not validated" in the demo.
+You take the **patient side on the phone**. Emir takes the clinician side and the link between the devices.
 
-## 1. Validate the four exercises that give no feedback today
+## 1. Phone test (days 1-3, before anything else)
 
-Only squat and leg abduction give feedback. Current test results (within-person AUROC, MediaPipe 2D, camera 17 / 18):
+Open the live demo (https://canyuzbey.github.io/formcheck/) on your own phone, in a normal room.
 
-| Exercise | AUROC c17 / c18 | What is wrong |
-|---|---|---|
-| Push-up | 1.00 / 0.94 | The score separates well, but the feedback text is not supported on camera 17. Find out what the rule really measures there and whether a correct text exists. |
-| Arm abduction | 0.60 / 0.65 | Rule is weak. |
-| Arm VW | 0.49 / 0.56 | Rule is at chance. |
-| Lunge | 0.40 / 0.42 | Not a code bug: the incorrect lunges in the dataset differ in the front leg, and the rule measures something else. Needs a new rule. |
+- For squat (camera from the side) and for leg abduction (camera from the front): film one set of 10 correct reps
+  and one set of 10 reps with the fault done on purpose. Write down, for each set: reps counted, reps flagged, the
+  phone model, the distance and anything that went wrong (body out of frame, tracking lost).
+- Pass, fixed in advance: count within 1 of 10 in every set, at least 7 of 10 faulty reps flagged, at most 2 of 10
+  correct reps flagged. Emir does the same on his phone. An exercise that fails is out of the demo. Do not change a
+  threshold to make it pass.
+- Then check whether the phone can run the checker and record the camera stream (MediaRecorder) at the same time
+  without stuttering. If it cannot, the fallback is record first, analyse the saved video right after the set.
 
-For each one: look at the dataset's own description of the "incorrect" variant, watch development-person reps, and
-write one candidate rule that measures that error. Also say what view the rule needs (side or front) and check the
-per-view split the way Amendment 5 did for the squat.
+Put the numbers in `docs/handoff/PHONE-TEST.md`, whatever they are.
 
-Also: `demo/config.json` shows squat sensitivity 0.46, the README says 0.45 (20/44). It is double rounding in
-`eval/export_demo_config.py`. Please fix and regenerate.
+## 2. The real checker inside the care app (days 4-8)
 
-## 2. Improve the tracking and the skeleton
+Emir will push the `care-app-redesign` branch. Its "record" step plays a placeholder clip with a fake counter. Replace
+it with the real checker from `demo/index.html`:
 
-Today: MediaPipe Pose Landmarker "full", 2D image coordinates. Angle error against mocap (E1): median 4.8 deg,
-mean 8.4 deg, 90th percentile 15.7 deg. Rep count error (E2): 2.59 (c17) and 2.99 (c18).
+- camera, skeleton, rep count and rule verdict on the person in front of the phone;
+- the measured value shown next to the threshold, in degrees. For the squat, show the shin tilt as the arcsine of the
+  score (threshold 0.559 is about 34 degrees). This is display only;
+- the video recorded and handed, with the per-rep scores, to the function Emir provides for sending a session.
 
-Things to try, each measured with the same E1 and E2 scripts so the numbers are comparable:
+Do not change `frameSignals`, `countSignal`, `ruleScore`, `newState` or `step`. Reuse them as they are.
 
-- The "heavy" model instead of "full" (accuracy against speed on a phone; report frames per second too).
-- Dropping or holding frames where landmark visibility is low, instead of using them.
-- World (3D) landmarks instead of 2D for the angles that are measured out of the image plane.
-- Candidate G from Amendment 4 cut count error from 1.95 to 1.34 on its subset but was never deployed. Decide whether
-  to deploy it, with a new amendment.
-- A front-view guard for the squat (audit finding 15, still not built): the rule needs a side view and the demo does
-  not stop a user who stands facing the camera.
+Cut the patient flow to one path: today's exercise, check, result, send.
 
-## 3. Sources for the angle thresholds
+## 3. Camera help (days 9-10)
 
-Most thresholds are calibrated on three people, and the squat cue is not supported by the paper we cited for it
-(Straub and Powers 2024 treat forward tibial inclination as a dosing variable, not an error).
+Whatever went wrong in the phone test (standing too close, wrong view, feet out of frame): make the screen say so in
+one short line before the set starts. Only what the test showed; nothing speculative.
 
-For each of the six exercises, find what the physiotherapy literature gives as the target range or the error to avoid:
-the joint, the angle, the plane it is measured in, the population (healthy, post-operative, older adults), and the
-full reference. Put it in `docs/rules.md` as a table. Where the literature gives no number, write that; do not fill
-the gap with a number from a website or from an AI model without a source you have opened and read.
+## 4. Together (days 11-12)
 
-## Not in this list
+A full run on two phones and a laptop under five minutes, a recorded backup of that run, and one rehearsal of the
+interview script on each other.
 
-Emir is designing the physiotherapist and patient views (mock data, separate folder, not deployed to the live demo).
-Nothing here depends on that.
+## Honesty rules for the demo
+
+- No invented score anywhere. If the checker did not measure it, the screen does not show a number.
+- No recorded analysis presented as live.
+- The mocked parts (history, other patients, the package purchase) keep a visible "sample data" label.
