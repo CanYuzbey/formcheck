@@ -13,7 +13,8 @@ STATUS: DONE
   python -m http.server 8766
   ```
 
-  Open http://localhost:8766/app/ (add `?lang=tr` or `?lang=en`). If you had the old version open on the same
+  Open http://localhost:8766/app/ (add `?lang=tr` or `?lang=en`). Port 8765 is the other chat's server for the
+  unchanged `care-app` worktree; keep them apart, since each port has its own localStorage. If you had the old version open on the same
   port, do a hard reload (Ctrl+Shift+R), because the browser caches the modules.
 - Patient/Physiotherapist switch and TR/EN switch are top right. The **"Simulation · mock data"** tag top left
   opens a small menu with the full simulation notice, the patient picker ("As:") and **Reset demo data**.
@@ -105,21 +106,28 @@ and the progress chart's axis labels (SVG, 10 units).
 
 Screenshots are in `app/screenshots/before/` and `app/screenshots/after/`, same file names. The patient is
 shown in Turkish at 390 px, the physiotherapist in English at 1280 px. Both sets were taken with Chrome
-DevTools device emulation at the true width. Note: an earlier set (in commit `1394ae4`) was taken with plain
-headless Chrome, which cannot go narrower than 500 px. Those shots looked clipped and dark, but that was the
-tool. The old app has no horizontal scroll at a real 390 px. I replaced them.
+DevTools device emulation at the true width, with the light colour scheme forced for both. Two notes on the
+earlier "before" set in commit `1394ae4`. It was taken with plain headless Chrome, which cannot go narrower
+than 500 px, so its phone shots looked clipped; the old app has no horizontal scroll at a real 390 px. And it
+was dark, because the old app follows the system theme. The current "before" set shows the old app in its light
+theme.
 
 ### Patient
 
 **Today** (`p-today-phone`, `p-today-phone-long`, `p-today-flag-phone`)
 - Before: header, patient picker, reset link and a beige simulation block took the top third of the phone. Then a
   small card with "Kaydet ve gönder", a week grid with a colour legend, five tabs.
-- After: "Merhaba, Ayla" and the date, then **one dark-blue card**: "Bugünkü egzersiz", the exercise name in
-  38 px, the dose, the physiotherapist's note and a big cyan **Başla** button. "Nasıl yapılır?" is a text link
-  under it. The order below that card is fixed: danger flag (if any) first, above the hero; then programme
-  changes ("Programın değişti" + "Tamam, gördüm"); new feedback; the hero; a second exercise if there are two
-  today; done/stopped cards; the week strip (ticks for done, a ring for today, no legend needed); the next
-  appointment.
+- After: "Merhaba, Ayla" and the date, then the screen in a fixed order:
+  1. a danger flag, if any (orange box, "Ne oldu? Oku");
+  2. programme changes, if any ("Programın değişti" + "Tamam, gördüm");
+  3. new feedback, if any;
+  4. **the dark-blue hero card**: "Bugünkü egzersiz", the exercise name in 38 px, the dose, the physiotherapist's
+     note, a big cyan **Başla** button and a "Nasıl yapılır?" link;
+  5. a second exercise card if there are two today;
+  6. done / stopped cards;
+  7. the week strip (tick = done, cross = missed, ring = today) with "2 of 6 done, 1 missed";
+  8. the next appointment.
+  On a normal day only the hero and the week are there, so the hero is the first thing on the screen.
 - If the exercise is stopped by a flag, the hero shows the stop line and no Start button.
 
 **Recording** (`p-record-phone`): now **five steps** with "Adım n / 5" and a progress bar:
@@ -183,8 +191,11 @@ Changes in behaviour:
 4. **Patient picker and Reset moved** into the menu behind the "Simulation · mock data" tag. The short tag is
    always visible on every screen. The full simulation notice is one tap away (it was a block on every screen).
 5. **"Needs attention first" sort is now tiered:** open danger flag first, then pain ≥ 6 (7 days), then unread
-   messages; within a tier, the old score decides. Before, only the score was used, and a patient with many
-   unreviewed sessions could rank above one with an open danger flag. The note under the list says this.
+   messages; within a tier, the old score decides. Before, only the weighted score was used. The old note under
+   the list already said "open danger flags, unread messages, high pain, …", but with the seed data Ayla (unread,
+   high pain, 3 unreviewed) ranked above Mert (open danger flag); see `before/t-list-desktop.png`. The tiers make
+   the order match the words. I put high pain before unread messages; the old note had unread first. The new
+   note under the list says the new order.
 6. **The physiotherapist list is grouped** into three groups when sorted by attention (the other sorts give one
    flat list, as before).
 7. **The patient's danger-flag heading** reads "Dur: bu egzersizi şimdilik yapma" when the physiotherapist
@@ -197,11 +208,16 @@ Changes in behaviour:
 11. **Review rep table** scrolls inside its card instead of growing the page.
 12. **"Try the real checker ↗"** on recording step 1 is now a link inside the small simulation note (with "new tab;
     its results are not carried into this app") instead of a second button. Step 1 keeps a single button.
+13. **Pain chip "high/yüksek" label** is new: pain ≥ 6 now shows the word next to the number, in the chip.
 
 Kept on purpose: TR/EN switch, the one-click Patient/Physiotherapist switch (stays on the same patient), the
 "simulation with mock data" label on every screen, the "not validated, no automatic feedback" wording on the four
 unvalidated exercises (patient result, exercise cards, exercise page, physiotherapist badges and session pages),
 the 112 note, the away placeholder, the KVKK placeholder, "Try the real checker ↗", the dataset attribution.
+
+Outside the repository I added one entry, `care-app-redesign` (port 8766), to
+`C:\dev\hackathons\med-ai-devops\.claude\launch.json` so the app's preview pane could serve this worktree.
+That folder is not in git. Remove the entry if you do not want it.
 
 ## What I checked
 
@@ -218,7 +234,10 @@ In the browser pane, at 390 × 844 and at 1280 × 860:
   it on the patient's page; Ece's unvalidated arm abduction recorded with the video off ("Video not shared…" on
   the physiotherapist side); Reset.
 - All 11 items in the other chat's "What works end to end" list.
-- No horizontal scroll on any route at 390 px or 1280 px (script over 19 routes, and the screenshot run).
+- No horizontal page scroll at 390 px (24 routes: every patient screen, all five recording steps, the Sent
+  screen, and every physiotherapist page and tab) or at 1280 px (19 routes, and the screenshot run). The only
+  thing wider than the phone is the physiotherapist's patient tab strip, which scrolls sideways on its own, on
+  purpose. I also looked at the review and replace pages at 390 px.
 - No console errors after a fresh load.
 - `node --check` on every module; pytest 82 passed, 1 skipped; the protected-paths diff is empty.
 
@@ -227,8 +246,13 @@ In the browser pane, at 390 × 844 and at 1280 × 860:
 - Real phones, Safari/iOS and Firefox. Only Chrome (the pane and headless) was used.
 - Accessibility (screen readers, keyboard order, ARIA), as the brief said not to do it yet. Readability
   contrast is checked; nothing else is.
-- Change and Stop, Reset, and part of the unvalidated flow were driven by script in the page (filling forms,
-  clicking, `confirm` stubbed), not by hand. The other flows were clicked through by hand.
+- Driven by script in the page (filling the real forms and clicking the real buttons, `confirm` stubbed), not by
+  hand: Change, Stop, Reset, review feedback, messages both ways, the exercise-page edit and Ece's recording.
+  Clicked through by hand: Ayla's recording and its back/forward and validation, the flag with "stop", assign to
+  Zeynep and her "Got it", Replace, and switching roles and languages.
+- Seen, not chased: after Change (Kemal, leg abduction 2 × 10 → 2 × 8, starting tomorrow) and then Stop on the new
+  assignment, the patient's card says "Before: … 2 × 10". The stored data is right; the wording comes from
+  `store.js`/`patient.js` logic I did not change. Worth a look if Change-then-Stop matters.
 - The system font stack looks different on each OS. The screenshots show Segoe UI on Windows.
 - How a real older patient reads it. The "largest text and largest button" test is my own walk-through.
 
@@ -237,7 +261,8 @@ In the browser pane, at 390 × 844 and at 1280 × 860:
 1. **Merging Program and Egzersiz into one "Egzersizler" tab** (four tabs instead of five), and renaming
    "Geri bildirim" to "Sonuçlar".
 2. **Five recording steps.** One question per screen, at the cost of more taps.
-3. **The tiered attention sort** (flag, then pain ≥ 6, then unread, then score) and the three groups.
+3. **The tiered attention sort** (flag, then pain ≥ 6, then unread, then score) and the three groups. In
+   particular whether high pain should come before unread messages (the old note had them the other way round).
 4. **Orange only for the danger flag.** High pain is dark blue, not orange. If you want high pain orange too,
    that is a one-line change, but orange would then no longer mean one thing.
 5. **Cyan button only on dark blue.** On the light background the main button is dark blue with white text.
