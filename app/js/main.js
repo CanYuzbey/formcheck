@@ -10,6 +10,7 @@ import { initStore, subscribe, state, resetDemo, patient } from './store.js';
 import { go, toast, setRerender } from './ui.js';
 import * as physio from './physio.js';
 import * as patientView from './patient.js';
+import { clearFlows } from './record.js';
 
 const view = $('#view');
 let lastHash = null;
@@ -66,7 +67,7 @@ $('#roleSwitch').addEventListener('click', e => {
 $('#asPatient').addEventListener('change', e => { const r = parse(); go('#/me/' + e.target.value + '/' + (r.parts[2] && !['record', 'session', 'ex'].includes(r.parts[2]) ? r.parts[2] : 'today')); });
 $('#btnReset').addEventListener('click', () => {
   if (!confirm(LANG() === 'en' ? 'Reset all demo data? Everything you added in this browser is replaced by the original mock data.' : 'Tüm demo verisi sıfırlansın mı? Bu tarayıcıda eklediğiniz her şey ilk sahte veriyle değiştirilir.')) return;
-  resetDemo(); toast(LANG() === 'en' ? 'Demo data reset.' : 'Demo verisi sıfırlandı.');
+  clearFlows(); resetDemo(); toast(LANG() === 'en' ? 'Demo data reset.' : 'Demo verisi sıfırlandı.');
 });
 
 // language switch (same behaviour as the demo: saved, mirrored in ?lang, no reload)

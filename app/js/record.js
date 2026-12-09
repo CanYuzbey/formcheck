@@ -8,6 +8,7 @@ import { go, toast, exName, doseText, repTable, sessionSummary } from './ui.js';
 import { SAMPLE_CLIP, SAMPLE_SQUAT_REPS } from './sample-result.js';
 
 const flows = {};   // aid -> { step, result }
+export function clearFlows() { for (const k of Object.keys(flows)) delete flows[k]; }
 
 function simulateResult(a) {
   const e = ex(a.ex), target = a.sets * a.reps;
@@ -53,13 +54,17 @@ export function recordPage(pid, aid) {
         <div class="recbadge">● ${B('KAYIT (simülasyon)', 'REC (simulated)')}</div>
         <div class="reccount"><span id="recN">0</span> <small>${B('tekrar', 'reps')}</small></div>
         <div class="recfb" id="recFb" aria-live="polite"></div></div>
+      ${String(a.ex) === '6' ? '' : `<p class="muted">${B('Yer tutucu klip: veri setinden bir squat. Sayaç simüle edilir.', 'Placeholder clip: a squat from the dataset. The counter is simulated.')}</p>`}
       <div class="row"><button type="button" class="v-btn v-btn--brand" id="recStop">${B('Bitir', 'Finish')}</button>
         <button type="button" class="v-btn v-btn--ghost" id="recCancel">${B('Vazgeç', 'Cancel')}</button></div>
       <p class="muted hint">${B('Klibin sonunu beklemeden "Bitir"e basabilirsin.', 'You can press "Finish" without waiting for the clip to end.')}</p>`,
       bind(root) {
         const v = $('#recVideo', root), r = f.result;
-        const done = () => { f.step = 'send'; go(location.hash); };
+        // the page may be replaced while the clip still plays (Finish, Cancel, navigation, a re-render): stop it then
+        const gone = () => { if (v.isConnected) return false; v.pause(); v.removeAttribute('src'); v.load(); return true; };
+        const done = () => { if (gone()) return; f.step = 'send'; go(location.hash); };
         v.addEventListener('timeupdate', () => {
+          if (gone()) return;
           const t = v.currentTime;
           let n = String(a.ex) === '6' ? ends.filter(x => x <= t).length : Math.min(r.repsCounted, Math.floor(t / (v.duration || 31) * r.repsCounted));
           n = Math.min(n, r.reps.length);
@@ -73,8 +78,8 @@ export function recordPage(pid, aid) {
         });
         v.addEventListener('ended', done);
         v.play().catch(() => {});
-        $('#recStop', root).onclick = done;
-        $('#recCancel', root).onclick = () => { f.step = 'ready'; go(location.hash); };
+        $('#recStop', root).onclick = () => { v.pause(); done(); };
+        $('#recCancel', root).onclick = () => { v.pause(); f.step = 'ready'; go(location.hash); };
       } };
   }
 
@@ -92,6 +97,7 @@ export function recordPage(pid, aid) {
       <fieldset><legend>${B('Ne kadar zordu?', 'How hard was it?')}</legend><div class="diffscale">${diffs}</div></fieldset>
       <div class="field"><label for="sendComment">${B('Fizyoterapistine not (isteğe bağlı)', 'Note to your physiotherapist (optional)')}</label><textarea id="sendComment" rows="3"></textarea></div>
       <label class="inline"><input type="checkbox" id="sendVideo" checked> ${B('Videomu fizyoterapistime gönder', 'Send my video to my physiotherapist')}</label>
+      ${e.validated ? '' : `<p class="muted">${B('Bu egzersizde formunu yalnızca fizyoterapistin videodan değerlendirebilir.', 'For this exercise only your physiotherapist can judge your form, from the video.')}</p>`}
       <p class="placeholder">${B('KVKK aydınlatma metni ve açık rıza: yer tutucu. Gerçek uygulamada video ancak açık rızayla, güvenli şekilde saklanır.', 'KVKK (data-protection) notice and consent: placeholder. In a real app the video would be stored securely and only with explicit consent.')}</p>
       <p id="sendErr" class="error" role="alert"></p>
       <div class="row"><button type="submit" class="v-btn v-btn--brand">${B('Fizyoterapistime gönder', 'Send to my physiotherapist')}</button>

@@ -64,7 +64,8 @@ export function repTable(s, { showLabel = false } = {}) {
 }
 export function sourceNote(s) {
   if (s.source === 'sample-checker') return `<p class="srcnote">${B('Simülasyon: skorlar, FormCheck kontrolcüsünün örnek klip üzerindeki gerçek çıktısı (demo/index.html ile önceden hesaplandı). Hastanın kendi hareketi değil.', 'Simulation: scores are the real FormCheck checker output on the sample clip (precomputed with demo/index.html). Not the patient\'s own movement.')}</p>`;
-  if (s.source === 'sample-mock') return `<p class="srcnote">${B('Simülasyon: tekrar sayısı ve skorlar uydurma (sahte) sayılar; kontrolcü çalıştırılmadı.', 'Simulation: rep count and scores are made-up (mock) numbers; the checker was not run.')}</p>`;
+  if (s.source === 'sample-mock') return `<p class="srcnote">${s.validated ? B('Simülasyon: tekrar sayısı ve skorlar uydurma (sahte) sayılar; kontrolcü çalıştırılmadı.', 'Simulation: rep count and scores are made-up (mock) numbers; the checker was not run.')
+    : B('Simülasyon: tekrar sayısı uydurma (sahte); kontrolcü çalıştırılmadı.', 'Simulation: the rep count is a made-up (mock) number; the checker was not run.')}</p>`;
   return `<p class="srcnote">${B('Sahte veri: bu seansın tekrar sayısı ve skorları rastgele üretildi.', 'Mock data: this session\'s rep count and scores were generated at random.')}</p>`;
 }
 export function videoBox(s) {

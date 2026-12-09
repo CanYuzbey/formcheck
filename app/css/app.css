@@ -186,8 +186,8 @@ table.reps th { color: var(--v-color-ink-muted); font-weight: 500; position: sti
 .chart .axis { stroke: var(--v-color-line-strong); }
 
 /* patient (phone) */
-.tabbar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 0; background: var(--v-color-bg); border-top: 1px solid var(--v-color-line); z-index: 20; }
-.tabbar a { flex: 1 1 auto; max-width: 140px; text-align: center; padding: 10px 2px 12px; text-decoration: none; color: var(--v-color-ink-muted); font-weight: 600; font-size: var(--v-text-md); line-height: 1.2; }
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 560px; margin: 0 auto; background: var(--v-color-bg); border-top: 1px solid var(--v-color-line); z-index: 20; }
+.tabbar a { display: flex; align-items: center; justify-content: center; gap: 2px; flex-wrap: wrap; text-align: center; padding: 8px 2px 10px; text-decoration: none; color: var(--v-color-ink-muted); font-weight: 600; font-size: var(--v-text-md); line-height: 1.15; overflow-wrap: anywhere; }
 .tabbar a.is-active { color: var(--v-color-accent-ink); box-shadow: inset 0 3px 0 var(--v-color-accent); }
 .hello { margin-top: var(--v-space-2); }
 .phone section { margin-bottom: var(--v-space-4); }

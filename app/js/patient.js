@@ -139,7 +139,8 @@ function sessionPage(pid, sid) {
   for (const f of unseen) fresh.add(f.id);
   if (unseen.length || (s.danger && !s.danger.seenByPatient)) setTimeout(() => update(S => { const x = S.sessions.find(q => q.id === sid); x.feedback.forEach(f => { f.seenByPatient = true; }); if (x.danger) x.danger.seenByPatient = true; }), 0);
   const rs = repSummary(s), e = ex(s.ex);
-  const auto = !s.validated ? `<p>${B('Bu egzersiz için otomatik geri bildirim yok (kural doğrulanmadı). Fizyoterapistin videona bakacak.', 'No automatic feedback for this exercise (rule not validated). Your physiotherapist will watch your video.')}</p>`
+  const auto = !s.validated ? `<p>${s.video ? B('Bu egzersiz için otomatik geri bildirim yok (kural doğrulanmadı). Fizyoterapistin videona bakacak.', 'No automatic feedback for this exercise (rule not validated). Your physiotherapist will watch your video.')
+      : B('Bu egzersiz için otomatik geri bildirim yok (kural doğrulanmadı) ve video gönderilmedi; fizyoterapistin formunu değerlendiremez.', 'No automatic feedback for this exercise (rule not validated) and no video was sent, so your physiotherapist cannot judge your form.')}</p>`
     : rs.flagged ? `<p class="txt-flag">${B(`${rs.checked} tekrarın ${rs.flagged} tanesinde: ${esc(e.feedback_tr)}`, `${rs.flagged} of ${rs.checked} reps: ${esc(e.feedback_en)}`)}</p><p class="muted">${B('Yalnızca bir kural kontrol edilir.', 'Only one rule is checked.')}</p>`
     : `<p class="txt-ok">${B('Kontrol edilen kuralda sorun görülmedi (yalnızca bir kural kontrol edilir).', 'No problem found on the one rule checked.')}</p>`;
   return { html: `<a class="back" href="${M(pid)}/feedback">← ${B('Seanslarım', 'My sessions')}</a>
