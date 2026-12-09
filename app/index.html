@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1F3A">
+<title>FormCheck Care: simulation with mock data</title>
+<!--
+  Redesign (branch care-app-redesign), see app/REDESIGN-REPORT.md.
+  VOICE   short, second person, verb first. Turkish first.
+  IDEA    one big thing to do today: the patient opens the app and presses one button.
+  PICTURE the product's own proof: the recording with its rep counter, not illustrations.
+  COLOUR  whitish gray ground with a fine dot texture, dark blue ink and primary, cyan as fill / on dark blue only,
+          orange only for the dangerous-movement flag.
+  TYPE    system UI sans (Segoe UI Variable / SF / Roboto), patient body 20 px, physiotherapist body 16 px.
+  LAYOUT  patient: one column, max 560 px, back button top left, four tabs at the bottom.
+          physiotherapist: left rail on wide screens, list -> patient -> session.
+-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B1F3A'/%3E%3Cpath d='M8 16.5 13.5 22 24 10' fill='none' stroke='%2322D3EE' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+<script>
+/* Language before first paint, same rule and storage key as demo/index.html: ?lang wins, then the saved choice, then the browser. */
+(function () {
+  var d = document.documentElement, q = null, s = null;
+  try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  try { s = localStorage.getItem('formcheck.lang'); } catch (e) {}
+  var l = (q === 'en' || q === 'tr') ? q : (s === 'en' || s === 'tr') ? s : (/^tr\b/i.test(navigator.language || '') ? 'tr' : 'en');
+  d.setAttribute('data-lang', l); d.lang = l;
+  if (q === l) { try { localStorage.setItem('formcheck.lang', l); } catch (e) {} }
+})();
+</script>
+</head>
+<body>
+<header class="strip">
+  <a class="brand" href="#/" aria-label="FormCheck Care">
+    <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#14325C"/><path d="M8 16.5 13.5 22 24 10" fill="none" stroke="#22D3EE" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="brand__word">FormCheck <span class="brand__care">Care</span></span>
+  </a>
+  <button type="button" class="simtag" id="simTag" aria-controls="demoMenu" aria-expanded="false">
+    <span class="simtag__dot"></span><span class="tr">Simülasyon · sahte veri</span><span class="en">Simulation · mock data</span>
+  </button>
+  <div class="strip__right">
+    <div class="seg seg--role" role="group" aria-label="Görünüm / View" id="roleSwitch">
+      <button type="button" data-role="me" aria-pressed="false"><span class="tr">Hasta</span><span class="en">Patient</span></button>
+      <button type="button" data-role="pt" aria-pressed="false"><span class="tr"><span class="lg">Fizyoterapist</span><span class="sm">Fzt.</span></span><span class="en"><span class="lg">Physiotherapist</span><span class="sm">Physio</span></span></button>
+    </div>
+    <div class="seg seg--lang lang" role="group" aria-label="Dil / Language">
+      <button type="button" data-lang="tr" lang="tr" aria-pressed="false">TR</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+<div class="demomenu" id="demoMenu" hidden>
+  <p class="demomenu__text"><b><span class="tr">Simülasyon.</span><span class="en">Simulation.</span></b>
+    <span class="tr">Tüm kişiler ve veriler hayali (sahte veri). Giriş yok, sunucu yok: veriler yalnızca bu tarayıcıda (localStorage) tutulur. Tıbbi cihaz değildir.</span>
+    <span class="en">All people and data are invented (mock data). No sign-in, no server: data stays in this browser (localStorage). Not a medical device.</span></p>
+  <div class="demomenu__row">
+    <label class="as" id="asWrap" hidden><span class="tr">Hangi hasta olarak:</span><span class="en">View as patient:</span> <select id="asPatient"></select></label>
+    <button type="button" class="btn btn--ghost btn--sm" id="btnReset"><span class="tr">Demo verisini sıfırla</span><span class="en">Reset demo data</span></button>
+  </div>
+</div>
+<main id="view" class="view" tabindex="-1"></main>
+<footer class="foot">
+  <p><span class="tr">Örnek klip: REHAB24-6 veri seti (Černek, Sedmidubsky, Budikova, Jánošová, Katzer, Procházka; Zenodo 2024, doi:10.5281/zenodo.13305826), kişi 6, squat, kamera 18; CC BY-NC 4.0, ticari olmayan kullanım, atıfla. Tıbbi cihaz değildir.</span><span class="en">Sample clip: REHAB24-6 dataset (Černek, Sedmidubsky, Budikova, Jánošová, Katzer, Procházka; Zenodo 2024, doi:10.5281/zenodo.13305826), person 6, squat, camera 18; licensed CC BY-NC 4.0, used non-commercially with attribution. Not a medical device.</span></p>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
