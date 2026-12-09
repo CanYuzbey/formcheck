@@ -34,7 +34,9 @@ let listSort = 'attention';
 function list() {
   const S = state();
   let rows = S.patients.map(p => patientSummary(p.id));
-  if (listSort === 'attention') rows.sort((a, b) => b.attention - a.attention);
+  // redesign: an open danger flag always comes first, then high pain, then unread messages; the score breaks ties
+  const tier = r => r.openFlags ? 3 : r.highPain ? 2 : r.unread ? 1 : 0;
+  if (listSort === 'attention') rows.sort((a, b) => tier(b) - tier(a) || b.attention - a.attention);
   else if (listSort === 'appt') rows.sort((a, b) => a.p.nextAppt.localeCompare(b.p.nextAppt));
   else rows.sort((a, b) => a.p.name.localeCompare(b.p.name, 'tr'));
   const why = (n, cls, tr, en) => n ? `<span class="why ${cls}">${cls === 'why--flag' ? icon('flag') : ''}${n} ${B(tr, en)}</span>` : '';
@@ -76,7 +78,7 @@ function list() {
         <option value="appt">${L('Sonraki randevu', 'Next appointment')}</option>
         <option value="name">${L('Ad', 'Name')}</option></select></label></div>
     ${body}
-    <p class="muted small">${B('"Önce ilgilenilmesi gereken" sırası: açık tehlike işaretleri, okunmamış mesajlar, yüksek ağrı, incelenmemiş seanslar, kaçırılan seanslar (ağırlıklar tahmin, bkz. rapor).', '"Needs attention first" orders by open danger flags, unread messages, high pain, unreviewed sessions, then missed sessions (weights are a guess, see the report).')}</p>`,
+    <p class="muted small">${B('"Önce ilgilenilmesi gereken" sırası: önce açık tehlike işareti, sonra yüksek ağrı, sonra okunmamış mesaj; eşitlikte incelenmemiş ve kaçırılan seanslardan bir puan (ağırlıklar tahmin).', '"Needs attention first": open danger flags first, then high pain, then unread messages; ties are broken by a score from unreviewed and missed sessions (the weights are a guess).')}</p>`,
     bind(root) { const s = $('#listSort', root); s.value = listSort; s.onchange = () => { listSort = s.value; go('#/pt'); }; } };
 }
 
