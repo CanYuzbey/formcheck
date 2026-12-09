@@ -8,23 +8,30 @@ Desk research (9 Dec) could not answer one question: would Turkish physiotherapi
 companies already claim camera scoring and none publishes proof of paying clinicians. So we stop building toward a
 product and build one thing: a demo we can show in about ten interviews, starting with the physiotherapist we know.
 
-Decisions already made: about two weeks to the first interview; a web app (patient in the phone browser, clinician on
-a laptop); interviews both in person and by video call.
+Decisions already made (changed on 9 Dec, later the same day): about two weeks to the first interview. The demo is
+**two Android apps installed on our own phones as APKs**, one for the patient and one for the physiotherapist, plus a
+**web interface on a computer** for the physiotherapist. Interviews are both in person and by video call.
 
 ## What the physiotherapist sees, in under five minutes
 
 | # | Screen | Device | What happens |
 |---|---|---|---|
-| 1 | Today's exercise | Phone | One exercise, where to put the camera, one Start button. |
-| 2 | Live check | Phone | Skeleton, rep count, the measured angle next to the threshold, the fault named when a rep breaks the rule. Video is recorded. |
-| 3 | Result and send | Phone | Reps, how many flagged, Send to my physiotherapist. |
-| 4 | Inbox | Laptop | The new session appears, with its score. |
-| 5 | Review | Laptop | The video, a rep table (measured angle, threshold, flagged or not), and three replies: write feedback, swap the exercise, flag a dangerous movement. |
-| 6 | Reply arrives | Phone | The patient sees the feedback, the swap or the stop notice. |
-| 7 | 7-day supervision package | Laptop | The clinician sets a price for their own patient and sees what the patient would get. No payment. |
+| 1 | Today's exercise | Patient phone | One exercise, where to put the camera, one Start button. |
+| 2 | Live check | Patient phone | Skeleton, rep count, the measured angle next to the threshold, the fault named when a rep breaks the rule. Video is recorded. |
+| 3 | Result and send | Patient phone | Reps, how many flagged, Send to my physiotherapist. |
+| 4 | Inbox | Physio phone and computer | The new session appears, with its score. |
+| 5 | Review | Physio phone and computer | The video, a rep table (measured angle, threshold, flagged or not), and three replies: write feedback, swap the exercise, flag a dangerous movement. |
+| 6 | Reply arrives | Patient phone | The patient sees the feedback, the swap or the stop notice. |
+| 7 | 7-day supervision package | Computer | The clinician sets a price for their own patient and sees what the patient would get. No payment. |
 
-Screens 1, 3, 4, 5 and 6 exist in the `care-app-redesign` branch as a simulation. Screen 2 exists in `demo/` as the
-real checker. The work is to join them and make the session travel between two devices.
+Screens 1, 3, 4, 5 and 6 exist in the `care-app-redesign` branch as a web simulation. Screen 2 exists in `demo/` as
+the real checker. The work is to join them, put them in an app, and make the session travel between devices.
+
+**How the apps are made.** Not a native rewrite. The existing web code is wrapped in an Android shell (Capacitor is
+the suggestion), which gives an installable APK that runs the same HTML and JavaScript in the phone's WebView. This
+keeps the rule code that is tested against Python. One code base gives three builds: patient APK, physiotherapist
+APK, and the same physiotherapist screens opened in a browser on a computer. Nothing is published to a store and no
+website needs to be deployed; the APKs are copied to our phones.
 
 ## Which exercises
 
@@ -51,7 +58,8 @@ degrees.
 ## Riskiest piece first: phone video in a normal room
 
 Nothing has ever been tested outside the lab cameras. Do this in the first three days, before any other build work.
-It needs no dataset, only the live demo page and a phone.
+It needs no dataset, only the live demo page and a phone. Part 1 can start today in the phone browser; parts 2 and 4
+need the first APK shell.
 
 1. **Does the rule work on phone video?** Two people, two different phones, two rooms. For each exercise, each person
    films one set of 10 correct reps and one set of 10 reps with the fault done on purpose, camera placed as the app
@@ -64,8 +72,12 @@ It needs no dataset, only the live demo page and a phone.
 2. **Can the phone track and record at the same time?** Run the checker and record the camera stream together
    (MediaRecorder) on both phones. If it stutters, fall back to recording first and analysing the saved video right
    after the set. Then the screen must say "analysed after the set", not "live".
-3. **Can a session cross devices?** The care app keeps everything in one browser's storage. A phone and a laptop
-   need one small shared store for the session record and the video file.
+3. **Can a session cross devices?** The care app keeps everything in one app's storage. Two phones and a computer
+   need one small shared store for the session record, the video file and the replies. Installing APKs removes the
+   need to host a website; it does not remove the need for this store.
+4. **Does the checker run inside the app?** MediaPipe with the GPU and the camera must work in the Android WebView,
+   not only in Chrome. Build an empty shell with the live demo page inside it and repeat one set from part 1. If the
+   WebView is too slow or the camera is refused, the fallback is a browser shortcut on the phone instead of an APK.
 
 This is a sanity check on four people-sets, not a validation. Say so in interviews.
 
@@ -74,36 +86,45 @@ This is a sanity check on four people-sets, not a validation. Say so in intervie
 | Real | Mocked |
 |---|---|
 | Pose tracking, rep counting, the rule, the measured angle, on the phone, on whoever is in front of it | Accounts and sign-in: one fixed patient, one fixed clinician |
-| The recorded video and the session record reaching the laptop | Patient history, schedule and other patients in the list (labelled as sample data) |
-| The clinician's reply reaching the phone | Payments and the package purchase |
+| The recorded video and the session record reaching the physiotherapist's phone and computer | Patient history, schedule and other patients in the list (labelled as sample data) |
+| The physiotherapist's reply reaching the patient's phone | Payments and the package purchase |
 | | Any notification (the page is refreshed or polled) |
 
 Nothing shown as a score is invented, and no recorded analysis is presented as live. The sample-data label stays
 visible on the mocked parts.
 
-**Shared store and hosting (the main technical choice).** A hosted database with file storage on a free tier
-(Supabase is the suggestion: one `sessions` table, one video bucket, open demo keys) and a static deploy from a
-demo branch on a separate host. Not GitHub Pages on `main`: that is the public hackathon demo and stays as it is.
-We film only ourselves, so no patient data is stored; for a real product the video would have to stay in Turkey
-with consent, which is a question for later.
+**Shared store (the main technical choice).** A hosted database with file storage on a free tier (Supabase is the
+suggestion: a `sessions` table, a `messages` table, one video bucket, open demo keys). Both apps and the computer
+page read and write it. The computer page can run from a local server on our laptop; for a video call we share the
+screen. The public hackathon demo on GitHub Pages stays as it is. We film only ourselves, so no patient data is
+stored; for a real product the video would have to stay in Turkey with consent, which is a question for later.
 
 ## Build order and who takes what
 
-Split: **Can takes the patient side on the phone, Emir takes the clinician side and everything between the devices.**
+Split (changed on 9 Dec): **Emir takes the vision side** (the checker on phone video: tracking, counting, the rule
+as it stands, the angle display, recording). **Can takes the messaging and communication layer** (the app shell,
+the shared store, sessions and replies travelling between the three screens, the message thread).
 
-| Days | Can | Emir |
+| Days | Emir (vision) | Can (communication) |
 |---|---|---|
-| 1-3 | Phone test part 1 on his own phone and room. Part 2: tracking plus recording. | Phone test part 1 on his phone and room. Part 3: shared store and host, with a fake session going phone to laptop. |
-| 3 | Together: decide which exercises stay. | |
-| 4-8 | Screen 2 inside the care app: the real checker replaces the simulated recording, with the angle and threshold shown and the video recorded. Screens 1 and 3 trimmed to one path. | Screens 4, 5, 6 on real sessions from the store: video playback, rep table, the three replies reaching the phone. |
-| 9-10 | Camera placement help and the failure cases found in the phone test (body out of frame, wrong view). | Screen 7, the package screen. |
-| 11-12 | Together: full run on two phones and a laptop, timed under five minutes; a recorded backup video of the run; rehearse the interview once on each other. | |
+| 1-3 | Phone test parts 1 and 2 on two phones and rooms. Part 4 as soon as Can's shell exists. | The APK shell with the care app inside (patient build, physio build). Part 3: the shared store, with a fake session going patient phone to physio phone to computer. |
+| 3 | Together: decide which exercises stay, and whether the APK route holds. | |
+| 4-8 | Screen 2 inside the app: the real checker replaces the simulated recording, with the angle and threshold shown and the video recorded. Tracking made steadier on phone video where the test showed problems. | Screens 3 to 6 on real sessions: send, inbox, review with video playback and the rep table, the three replies and a message thread reaching the patient's phone. |
+| 9-10 | Camera placement help for the failure cases found in the phone test (body out of frame, wrong view). | Screen 7, the package screen. The computer web build. |
+| 11-12 | Together: full run on two phones and a computer, timed under five minutes; a recorded backup video of the run; rehearse the interview once on each other. | |
 | 13-14 | First interview (the physiotherapist we know), then fix what broke. | |
 
-Before Can can start on day 4, Emir pushes the `care-app-redesign` branch (it exists only on Emir's machine).
+"Improving the vision" means making the existing check hold up on phone video: steadier tracking, fewer lost frames,
+clearer camera guidance, an honest "not sure" when the body is not visible. It does not mean new rules or moved
+thresholds; those stay frozen so that what we show is what was evaluated. Anything that changes a number the rule
+produces (for example a different MediaPipe model) is written down with before and after results from the phone test.
 
-For video-call interviews we do the patient side ourselves on camera and the physiotherapist opens the clinician
-link on their own computer. In person, they can also try the exercise on our phone.
+The contract between the two halves is one function: the checker hands over a finished session (exercise, per-rep
+measured values, threshold, flags, the video file), and the communication layer stores and delivers it.
+
+For video-call interviews we do the patient side ourselves on camera, show the physiotherapist app by mirroring the
+phone, and share the computer screen. In person, they hold the physiotherapist phone and can try the exercise on the
+patient phone.
 
 ## The package screen
 
@@ -116,11 +137,11 @@ nothing but show the patient's view of the offer.
 
 - Sign-in, real accounts, more than one clinician or one live patient.
 - Payments of any kind.
-- A native app. The patient side on the interviewee's own phone (we bring the phone, or do it on camera).
+- A native rewrite, an iPhone build, a store listing. Installing on the interviewee's own phone (we bring both phones).
 - More exercises, new rules, threshold tuning, per-person calibration.
-- Exercise library editing, recurring schedules, the colleague-cover placeholder, the messaging thread (the reply to
-  a session is the only message).
-- Notifications.
+- Exercise library editing, recurring schedules, the colleague-cover placeholder. The message thread stays, but as
+  plain text between one patient and one physiotherapist.
+- Push notifications (the apps refresh or poll).
 - Accessibility pass and further visual redesign.
 - Anything for real patient data: consent flows, Turkish hosting, retention limits.
 - A lawyer. That comes after the interviews, if they are positive.
@@ -128,7 +149,7 @@ nothing but show the patient's view of the offer.
 ## Dropped from the old backlog
 
 - Validating the four exercises that give no feedback.
-- The heavy MediaPipe model, 3D landmarks, deploying the count fix from Amendment 4.
+- Evaluating tracking changes on the lab dataset. Tracking is now improved against phone video only (Emir's side).
 - New prereg amendments and further evaluation on REHAB24-6.
 - A literature search for all six exercises. For the two demo exercises we ask physiotherapists instead.
 - The `demo/config.json` rounding fix (0.46 against 0.45): cosmetic, needs the dataset, and the demo will show

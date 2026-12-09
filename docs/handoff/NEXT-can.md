@@ -1,56 +1,70 @@
 # Next tasks for Can
 
-Written 2026-12-09 by Emir. **This replaces the first version of this file** (validate four exercises, improve
-tracking, source the thresholds). Those tasks are dropped; the reason and the full plan are in
-[DEMO-PLAN.md](DEMO-PLAN.md). Read that first.
+Written 2026-12-09 by Emir. **This replaces both earlier versions of this file.** The full plan is in
+[DEMO-PLAN.md](DEMO-PLAN.md); read that first.
 
 In short: research on the Turkish market says not to build a product until we know whether physiotherapists would
-pay. So for the next two weeks we build one demo to show in interviews, and nothing else. No new rules, no threshold
-changes, no more evaluation on the dataset. You do not need the REHAB24-6 data for any of this.
+pay. So for the next two weeks we build one demo to show in interviews, and nothing else. The demo is two Android apps
+on our own phones (one patient, one physiotherapist) and a physiotherapist page on a computer.
 
-You take the **patient side on the phone**. Emir takes the clinician side and the link between the devices.
+**You take the messaging and communication layer.** Emir takes the vision side (the checker on phone video). You do
+not need the REHAB24-6 data for any of this, and you do not touch the rule code.
 
-## 1. Phone test (days 1-3, before anything else)
+The starting code is the `care-app-redesign` branch (draft PR #2). It is a web simulation: patient and physiotherapist
+views in one browser, sharing one localStorage, with mock data.
 
-Open the live demo (https://canyuzbey.github.io/formcheck/) on your own phone, in a normal room.
+## 1. The app shell (days 1-2)
 
-- For squat (camera from the side) and for leg abduction (camera from the front): film one set of 10 correct reps
-  and one set of 10 reps with the fault done on purpose. Write down, for each set: reps counted, reps flagged, the
-  phone model, the distance and anything that went wrong (body out of frame, tracking lost).
-- Pass, fixed in advance: count within 1 of 10 in every set, at least 7 of 10 faulty reps flagged, at most 2 of 10
-  correct reps flagged. Emir does the same on his phone. An exercise that fails is out of the demo. Do not change a
-  threshold to make it pass.
-- Then check whether the phone can run the checker and record the camera stream (MediaRecorder) at the same time
-  without stuttering. If it cannot, the fallback is record first, analyse the saved video right after the set.
+Wrap the care app in an Android shell so it installs as an APK. Capacitor is the suggestion: it runs the same HTML
+and JavaScript in the phone's WebView, so nothing is rewritten. Make two builds from the one code base, a patient
+app and a physiotherapist app (the view switch is fixed per build), and keep the physiotherapist view working in a
+desktop browser.
 
-Put the numbers in `docs/handoff/PHONE-TEST.md`, whatever they are.
+Give Emir the first shell as early as you can, even empty: he has to check that the camera and MediaPipe run inside
+it. If they do not, we fall back to the phone browser, and it is better to know on day 2.
 
-## 2. The real checker inside the care app (days 4-8)
+## 2. The shared store (days 1-3)
 
-Emir will push the `care-app-redesign` branch. Its "record" step plays a placeholder clip with a fake counter. Replace
-it with the real checker from `demo/index.html`:
+Today everything lives in one browser. Two phones and a computer need one place to read and write. Suggestion:
+Supabase free tier with a `sessions` table, a `messages` table and one bucket for video files, with open demo keys
+(we film only ourselves; no real patient data ever goes in).
 
-- camera, skeleton, rep count and rule verdict on the person in front of the phone;
-- the measured value shown next to the threshold, in degrees. For the squat, show the shin tilt as the arcsine of the
-  score (threshold 0.559 is about 34 degrees). This is display only;
-- the video recorded and handed, with the per-rep scores, to the function Emir provides for sending a session.
+Done for day 3 means: a fake session created on the patient phone shows up on the physiotherapist phone and on the
+computer, and a reply typed on either shows up on the patient phone, without reinstalling anything. Polling every
+few seconds is fine; no push notifications.
 
-Do not change `frameSignals`, `countSignal`, `ruleScore`, `newState` or `step`. Reuse them as they are.
+## 3. Sessions and replies on real data (days 4-8)
 
-Cut the patient flow to one path: today's exercise, check, result, send.
+Emir's checker hands you one finished session: exercise, per-rep measured values, threshold, flags and the video
+file. Agree the exact shape with him on day 3 and do not let it drift. From there:
 
-## 3. Camera help (days 9-10)
+- the patient sends the session; it appears in the physiotherapist's inbox as unreviewed;
+- the review screen plays the video and shows the rep table (measured value, threshold, flagged or not);
+- three replies reach the patient's phone: written feedback, swap the exercise (with a note), flag a dangerous
+  movement (with a reason, and "stop this exercise until we talk");
+- one plain text message thread between the patient and the physiotherapist.
 
-Whatever went wrong in the phone test (standing too close, wrong view, feet out of frame): make the screen say so in
-one short line before the set starts. Only what the test showed; nothing speculative.
+The care app already has all of these screens working on localStorage. The job is to move them onto the store, not
+to redesign them.
 
-## 4. Together (days 11-12)
+## 4. The package screen and the computer build (days 9-10)
 
-A full run on two phones and a laptop under five minutes, a recorded backup of that run, and one rehearsal of the
+A mock "7-day supervision package" screen on the computer: the physiotherapist sets a price for their own patient
+and sees what the patient would get. A "send offer" button shows the patient's view of the offer and nothing else.
+No payment. It must not look like a public list of clinicians and prices; Turkish promotion rules forbid that.
+
+## 5. Together (days 11-12)
+
+A full run on two phones and a computer under five minutes, a recorded backup of that run, and one rehearsal of the
 interview script on each other.
 
 ## Honesty rules for the demo
 
-- No invented score anywhere. If the checker did not measure it, the screen does not show a number.
-- No recorded analysis presented as live.
+- No invented score anywhere. A session's numbers come from the checker or the screen shows none.
 - The mocked parts (history, other patients, the package purchase) keep a visible "sample data" label.
+- If something is not live (for example a session analysed after recording), the screen says so.
+
+## Not yours, and not now
+
+New rules, thresholds, tracking, anything on the dataset, sign-in, payments, push notifications, an iPhone build,
+recurring schedules, the exercise library.
