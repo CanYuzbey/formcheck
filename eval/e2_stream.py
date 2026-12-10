@@ -80,7 +80,7 @@ def to_md(res):
     lines = ['# E2-stream: demo streaming rep counter vs offline counter (test persons 4-10; exploratory)', '',
              'Streaming = port of the browser counter; smoothed = current demo (0.3 s causal moving average, 1.0 s minimum '
              'period, fixed a priori), raw = earlier demo (no smoothing, no minimum period). Frame drops not modelled. '
-             'min_depth (a) = offline counter\'s dev pick (results/e2_reps.json; the demo uses the values of each exercise's source camera), '
+             'min_depth (a) = offline counter\'s dev pick (results/e2_reps.json; the demo uses the values of each exercise\'s source camera), '
              '(b) = dev pick for the streaming counter. Window = 1 s before first to 1 s after last annotated rep '
              '(derived from annotations, optimistic); full video given alongside.', '']
     cols = ('min_depth', 'count_mae', 'exact', 'within1', 'count_mae_full_video', 'mean_iou')

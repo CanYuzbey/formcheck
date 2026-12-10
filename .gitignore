@@ -9,3 +9,4 @@ results/raw/
 results/cache/mp_full/
 results/cache/log_*
 .pytest_tmp/
+runs/
