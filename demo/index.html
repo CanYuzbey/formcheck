@@ -414,7 +414,7 @@ function buildPicker(){
     p.append(b);
   }
 }
-function reset(){ state = newState(); ov = newOverlay(); disp = null; syncPicker(); $('count').textContent = '0'; $('log').querySelector('tbody').innerHTML = '';
+function reset(){ state = newState(); ov = newOverlay(); syncPicker(); $('count').textContent = '0'; $('log').querySelector('tbody').innerHTML = '';
   const e = CFG.exercises[curEx()];
   $('sidebox').hidden = !e.side_select;
   if (e.side_select) $('sidehint').innerHTML = B(e.side_hint_tr, e.side_hint_en);
@@ -434,31 +434,6 @@ const FRAME_OK_MS = 600, FRAME_BAD_MS = 700, MOVE_WIN_MS = 600, MOVE_LIMIT = 0.2
 let ov = newOverlay();
 function newOverlay(){ return { frame:'bad', okSince:null, badSince:null, mv:[], moveUntil:-Infinity, flash:null, t:0 }; }
 const confident = p => p.visibility >= CFG.visibility_min;
-
-// Display smoothing: a One Euro filter (Casiez, Roussel & Vogel, CHI 2012) on the landmark positions that are DRAWN
-// (skeleton, live value label and its number). Slow movement is smoothed strongly (low cutoff), fast movement less
-// (cutoff rises with speed), so the skeleton stops shivering when the person holds still without trailing behind a rep.
-// The rule score, the counter, and the frame and movement checks keep using the unsmoothed landmarks, so validated
-// numbers do not change. Speed is measured in trunk lengths per second, so the filter acts the same near or far from
-// the camera. ?smooth=0 in the URL turns it off (for side-by-side comparison). Parameters from a grid on the REHAB24-6
-// landmarks (scripts/track_variants.py, one_euro): about 75% of frame-to-frame shiver removed, displayed rep peak within
-// 0.4 deg of the raw value (median; 90th percentile 1.7 deg), no lag measurable at 30 fps. Lab video; re-check on phone video.
-const DISP = { on: new URLSearchParams(location.search).get('smooth') !== '0', minCutoff: 1.0, beta: 1.5, dCutoff: 1.0 };
-const euroAlpha = (cutoff, dt) => 1 / (1 + 1 / (2 * Math.PI * cutoff * dt));
-function oneEuro(f, x, t, scale){   // f = filter state, t in s, scale = trunk length in the same units as x
-  if (f.x === undefined || t < f.t){ f.x = x; f.dx = 0; f.t = t; return x; }
-  const dt = t - f.t; if (dt <= 0) return f.x;
-  f.t = t; f.dx += euroAlpha(DISP.dCutoff, dt) * ((x - f.x) / dt - f.dx);
-  f.x += euroAlpha(DISP.minCutoff + DISP.beta * Math.abs(f.dx) / scale, dt) * (x - f.x);
-  return f.x;
-}
-let disp = null;
-function smoothForDisplay(lms, t){   // t in ms; returns new landmark objects, the input is not changed
-  if (!lms || !DISP.on){ disp = null; return lms; }
-  const trunk = Math.hypot((lms[11].x + lms[12].x - lms[23].x - lms[24].x) / 2, (lms[11].y + lms[12].y - lms[23].y - lms[24].y) / 2) || 0.3;
-  if (!disp) disp = lms.map(() => ({ x: {}, y: {} }));
-  return lms.map((p, i) => ({ ...p, x: oneEuro(disp[i].x, p.x, t / 1000, trunk), y: oneEuro(disp[i].y, p.y, t / 1000, trunk) }));
-}
 
 // Body in frame (live camera only): shoulders, hips, knees and ankles inside the image (1% margin) and, for each
 // left/right pair, at least one side confidently visible (in a side view the far side is hidden). The outline turns
@@ -600,20 +575,13 @@ function processFrame(tDet, tCount, frameNo){
     // live camera: no counting while the body is outside the frame (red) or moving too much (amber); the sample clip is never gated
     if (cam && (ov.frame !== 'ok' || tCount < ov.moveUntil)) pauseCounting();
     else { const res = step(ex, s, visMean, tCount); if (res) logRep(res, frameNo); }
+    const c = countSignal(ex, s, curSide());
+    $('angles').textContent = `${L('diz', 'knee')} L ${s.l_knee.toFixed(0)}° R ${s.r_knee.toFixed(0)}° · ${L('gövde', 'trunk')} ${s.trunk_lean.toFixed(0)}° · ${L('sayım sinyali', 'counting signal')} ${Number.isFinite(c) ? c.toFixed(0) : '—'}`;
   } else if (cam) pauseCounting();
-  // everything below is display only: smoothed landmarks (dl) and the signals computed from them (sd)
-  const dl = smoothForDisplay(lms, tCount);
-  let sd = null;
-  if (dl){
-    const J = {}; for (const [k,i] of Object.entries(MPI)) J[k] = [dl[i].x*w, dl[i].y*h];
-    sd = frameSignals(J);
-    const c = countSignal(curEx(), sd, curSide());
-    $('angles').textContent = `${L('diz', 'knee')} L ${sd.l_knee.toFixed(0)}° R ${sd.r_knee.toFixed(0)}° · ${L('gövde', 'trunk')} ${sd.trunk_lean.toFixed(0)}° · ${L('sayım sinyali', 'counting signal')} ${Number.isFinite(c) ? c.toFixed(0) : '—'}`;
-  }
   ctx.save(); if (cam){ ctx.translate(w, 0); ctx.scale(-1, 1); }
-  ctx.drawImage(video, 0, 0, w, h); if (dl) drawSkeleton(dl, w, h);
+  ctx.drawImage(video, 0, 0, w, h); if (lms) drawSkeleton(lms, w, h);
   ctx.restore();
-  drawHud(dl, sd, w, h, cam);
+  drawHud(lms, s, w, h, cam);
 }
 
 // camera: real time, timestamps = performance.now() (shifted so detector timestamps stay increasing after a sample run)
